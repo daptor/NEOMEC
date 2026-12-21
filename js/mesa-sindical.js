@@ -64,13 +64,14 @@
   }
   async function mesaCargarMatrizFederacion(){
     const c=contexto(),estado=$("mesaAgendaMatrizEstado"),selector=$("mesaTipoMatrizReunion");
-    if(!c||c.tipo!=="FEDERACION"||!c.entidadId)return;
-    if(estado)estado.textContent="Consultando la matriz de esta Federación…";
+    if(!c||!["FEDERACION","SINDICATO"].includes(c.tipo)||!c.entidadId)return;
+    const orgField=c.tipo==="SINDICATO"?"sindicato_id":"federacion_id";
+    if(estado)estado.textContent="Consultando la matriz de esta organización…";
     if(selector)selector.innerHTML='<option value="">Cargando tipos de reunión…</option>';
     try{
-      const {data,error}=await supabaseClient.from("neomec_agenda_matrices").select("estructura,version").eq("federacion_id",c.entidadId).maybeSingle();
+      const {data,error}=await supabaseClient.from("neomec_agenda_matrices").select("estructura,version").eq(orgField,c.entidadId).maybeSingle();
       if(error)throw error;
-      if(!data)throw new Error("Esta Federación aún no tiene una matriz de reuniones guardada.");
+      if(!data)throw new Error("Esta organización aún no tiene una matriz de reuniones guardada.");
       const e=data.estructura||{};
       mesaMatrizFederacion={personas:Array.isArray(e.personas)?e.personas:[],reuniones:Array.isArray(e.reuniones)?e.reuniones:[],version:data.version||1,cargada:true};
       if(!mesaMatrizFederacion.reuniones.length)throw new Error("La matriz no contiene tipos de reunión.");
@@ -193,8 +194,10 @@
       $("mesaTipoReunion").value = isFederationContext ? "ORDINARIA" : "ASAMBLEA_SINDICAL";
     }
     show("mesaTipoSindicalWrap",!isFederationContext);
-    show("mesaAgendaFederacionCampos",isFederationContext);
-    if(isFederationContext){mesaMatrizFederacion={personas:[],reuniones:[],version:0,cargada:false};if($("mesaAgendaFecha"))$("mesaAgendaFecha").value=fechaLocalISO();await mesaCargarMatrizFederacion();}
+    show("mesaAgendaFederacionCampos",isFederationContext||isUnionContext);
+    const alcanceSelect=$("mesaAlcanceFederacion");if(alcanceSelect)alcanceSelect.required=!!isFederationContext;const alcanceField=alcanceSelect?.closest(".mesa-federation-field");if(alcanceField)alcanceField.hidden=!isFederationContext;
+    const matrizLabel=$("mesaTipoMatrizReunion")?.previousElementSibling;if(matrizLabel)matrizLabel.textContent="Tipo de reunión definido por la organización";
+    if(isFederationContext||isUnionContext){mesaMatrizFederacion={personas:[],reuniones:[],version:0,cargada:false};if($("mesaAgendaFecha"))$("mesaAgendaFecha").value=fechaLocalISO();await mesaCargarMatrizFederacion();}
     const header=$("mesaContextoActivo");
     if(header) header.textContent = (c.tipo === "SINDICATO" || isFederationContext) ? (c.nombreEntidad||(isFederationContext?"Federación":"Sindicato")) : (afiliacionesActivas().length+" afiliación(es) activa(s)");
     mostrarPantalla("mesaSindicalCard");
@@ -232,8 +235,8 @@
   }
   function abrirPreparacionTemario(){
     const titulo=$("mesaTitulo")?.value.trim()||"";if(titulo.length<3)return message("Escribe un nombre de reunión de al menos 3 caracteres.",true,"create");
-    if(contexto()?.tipo==="FEDERACION"){
-      if(!mesaMatrizFederacion.cargada)return message("No se pudo cargar la matriz de reuniones de la Federación.",true,"create");
+    if(["SINDICATO","FEDERACION"].includes(contexto()?.tipo)){
+      if(!mesaMatrizFederacion.cargada)return message("No se pudo cargar la matriz de reuniones de la organización.",true,"create");
       if(!$("mesaTipoMatrizReunion")?.value)return message("Selecciona el tipo de reunión definido en la matriz.",true,"create");
       if(!$("mesaAgendaFecha")?.value)return message("Indica la fecha de la reunión.",true,"create");
       if(!document.querySelectorAll("[data-mesa-matriz-persona]:checked").length)return message("Selecciona al menos una persona convocada.",true,"create");
@@ -276,7 +279,7 @@
     try {
       await usuarioAuthId();
       const esFederacion = c.tipo === "FEDERACION";
-      const {data,error}=await supabaseClient.rpc(esFederacion ? "neomec_mesa_crear_reunion_federacion_agenda" : "neomec_mesa_crear_reunion", esFederacion ? {
+      const {data,error}=await supabaseClient.rpc(esFederacion ? "neomec_mesa_crear_reunion_federacion_agenda" : "neomec_mesa_crear_reunion_sindicato_agenda", esFederacion ? {
         p_federacion_id:c.entidadId,
         p_titulo:titulo,
         p_modalidad:$("mesaAlcanceFederacion").value,
@@ -289,7 +292,13 @@
       } : {
         p_sindicato_id:c.entidadId,
         p_titulo:titulo,
-        p_tipo_reunion:$("mesaTipoReunion").value
+        p_tipo_reunion:$("mesaTipoReunion").value,
+        p_tipo_matriz_id:$("mesaTipoMatrizReunion").value,
+        p_fecha:$("mesaAgendaFecha").value,
+        p_hora_inicio:$("mesaAgendaHoraInicio").value||null,
+        p_hora_fin:$("mesaAgendaHoraFin").value||null,
+        p_detalle:$("mesaAgendaDetalle").value.trim()||null,
+        p_participantes:[...document.querySelectorAll("[data-mesa-matriz-persona]:checked")].map(x=>x.value)
       });
       if(error) throw error;
       reunion=data;

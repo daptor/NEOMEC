@@ -1350,9 +1350,9 @@ function mostrarPanelHerramientas(contexto) {
         add("Centro de Comunicaciones","Enviar comunicaciones a Secretaría y seguimiento de respuestas",abrirCentroComunicaciones);
     }
     if(contexto.tipo==="SINDICATO" && puedeAdministrarCentroSindical(contexto.cargo)) add("Centro de Comunicaciones","Gestionar consultas de socios y comunicaciones institucionales con Federación",abrirCentroComunicaciones);
-    if(contexto.tipo==="FEDERACION" && puedeAdministrarCentroFederacion(contexto.cargo)) add("Tesorería","Proyecto de Ingresos y Gastos",function(){ if(window.NEOMECTesoreriaPresupuesto) window.NEOMECTesoreriaPresupuesto.abrir(contexto); else alert("No se pudo cargar Tesorería. Verifica que tesoreria-presupuesto.js se haya cargado correctamente."); });
-    if(contexto.tipo==="FEDERACION" && puedeAdministrarCentroFederacion(contexto.cargo)) add("Rendiciones","Registrar tus gastos y comprobantes como director/a.",function(){ if(window.NEOMECTesoreriaRendiciones) window.NEOMECTesoreriaRendiciones.abrir(contexto); else alert("No se pudo cargar Rendiciones."); });
-    if(contexto.tipo==="FEDERACION") add("Agenda","Matriz de reuniones y agenda institucional de esta Federación",abrirAgendaFederativa);
+    if((contexto.tipo==="FEDERACION" && puedeAdministrarCentroFederacion(contexto.cargo)) || (contexto.tipo==="SINDICATO" && ["PRESIDENTE","SECRETARIO","TESORERO"].includes(normalizarCargoSindical(contexto.cargo)))) add("Tesorería","Proyecto de Ingresos y Gastos",function(){ if(window.NEOMECTesoreriaPresupuesto) window.NEOMECTesoreriaPresupuesto.abrir(contexto); else alert("No se pudo cargar Tesorería. Verifica que tesoreria-presupuesto.js se haya cargado correctamente."); });
+    if((contexto.tipo==="FEDERACION" && puedeAdministrarCentroFederacion(contexto.cargo)) || (contexto.tipo==="SINDICATO" && ["PRESIDENTE","SECRETARIO","TESORERO"].includes(normalizarCargoSindical(contexto.cargo)))) add("Rendiciones","Registrar tus gastos y comprobantes como director/a.",function(){ if(window.NEOMECTesoreriaRendiciones) window.NEOMECTesoreriaRendiciones.abrir(contexto); else alert("No se pudo cargar Rendiciones."); });
+    if(contexto.tipo==="FEDERACION" || contexto.tipo==="SINDICATO") add("Agenda","Matriz de reuniones y agenda institucional de esta organización",abrirAgendaFederativa);
     if(contexto.tipo==="FEDERACION" && puedeAdministrarCentroFederacion(contexto.cargo)) add("Centro de Comunicaciones","Administrar y responder consultas institucionales de sindicatos afiliados",abrirCentroComunicaciones);
     if(contexto.tipo==="SINDICATO") add("Mesa Sindical Digital","Crear reuniones o ingresar por código a reunión Sindical.",abrirMesaSindical);
     if(contexto.tipo==="PERSONA" && socioEsAfiliadoSindicalActivo()) add("Mesa Sindical Digital","Ingresar por código a una reunión Sindical.",abrirMesaSindical);
@@ -2795,14 +2795,18 @@ function reiniciarConsultaSindicatoFederacion() {
     document.getElementById("federacionSindicatoAffiliationSuccess").classList.add("hidden");
     mensajeFederacionSocios("federacionSindicatoAffiliationMessage", "");
 }
+function neomecCampoOrganizacion(contexto) { return contexto?.tipo === "SINDICATO" ? "sindicato_id" : "federacion_id"; }
+function neomecPayloadOrganizacion(contexto) { const campo=neomecCampoOrganizacion(contexto); return { [campo]: contexto?.entidadId || null }; }
+function neomecQueryOrganizacion(query, contexto) { return query.eq(neomecCampoOrganizacion(contexto), contexto.entidadId); }
+
 function abrirAgendaFederativa() {
     const contexto = NEOMEC.contextoActivo;
-    if (!contexto || contexto.tipo !== "FEDERACION") {
-        establecerMensaje("contextMessage", "Agenda está disponible desde el contexto de una Federación.");
+    if (!contexto || !["FEDERACION","SINDICATO"].includes(contexto.tipo)) {
+        establecerMensaje("contextMessage", "Agenda está disponible desde contextos organizacionales.");
         return;
     }
     const linea = document.getElementById("agendaContexto");
-    if (linea) linea.textContent = "Federación activa: " + (contexto.nombreEntidad || "Federación");
+    if (linea) linea.textContent = (contexto.tipo === "SINDICATO" ? "Sindicato activo: " : "Federación activa: ") + (contexto.nombreEntidad || (contexto.tipo === "SINDICATO" ? "Sindicato" : "Federación"));
     mostrarAgendaInicio();
     mostrarPantalla("agendaCard");
 }
@@ -2893,11 +2897,11 @@ function agendaNavegarEvento(direccion){
 }
 
 async function agendaAbrirCalendario() {
-    const c=NEOMEC.contextoActivo; if(!c || c.tipo!=="FEDERACION") return;
+    const c=NEOMEC.contextoActivo; if(!c || !["FEDERACION","SINDICATO"].includes(c.tipo)) return;
     // Secretaría puede crear programaciones desde Agenda. Estas no crean sala ni código;
     // las reuniones operativas siguen naciendo en Mesa Sindical.
     agendaCerrarModal();
-    const federacion=document.getElementById("agendaFederacionActiva"); if(federacion) federacion.textContent=c.nombreEntidad||"Federación activa";
+    const federacion=document.getElementById("agendaFederacionActiva"); if(federacion) federacion.textContent=c.nombreEntidad||(c.tipo==="SINDICATO"?"Sindicato activo":"Federación activa");
     await cargarAgendaMatriz();
     const selector=document.getElementById("agendaEventoTipoReunion");
     selector.innerHTML='<option value="">Selecciona un tipo de la matriz</option>' + agendaMatrizEstado.reuniones.map(r=>'<option value="'+agendaEscapar(r.id)+'">'+agendaEscapar(r.nombre)+'</option>').join("");
@@ -2929,7 +2933,7 @@ function agendaDibujarParticipantesReunion(){
 async function agendaCargarEventos() {
     const c=NEOMEC.contextoActivo; if(!c?.entidadId)return;
     agendaCalendarioMensaje("Cargando calendario…");
-    try { const {data,error}=await supabaseClient.from("neomec_agenda_eventos").select("*").eq("federacion_id",c.entidadId).order("fecha",{ascending:true}).order("hora_inicio",{ascending:true}); if(error)throw error; agendaCalendarioEstado.eventos=data||[]; const ordenados=agendaEventosOrdenados(); if(!ordenados.some(x=>String(x.id)===String(agendaCalendarioEstado.eventoActualId))){const porFecha=ordenados.find(x=>String(x.fecha)===String(agendaCalendarioEstado.fecha));agendaCalendarioEstado.eventoActualId=porFecha?.id??null;} agendaDibujarCalendario(); agendaCalendarioMensaje(agendaCalendarioEstado.eventos.length+" registro(s) en el calendario."); }
+    try { const {data,error}=await neomecQueryOrganizacion(supabaseClient.from("neomec_agenda_eventos").select("*"),c).order("fecha",{ascending:true}).order("hora_inicio",{ascending:true}); if(error)throw error; agendaCalendarioEstado.eventos=data||[]; const ordenados=agendaEventosOrdenados(); if(!ordenados.some(x=>String(x.id)===String(agendaCalendarioEstado.eventoActualId))){const porFecha=ordenados.find(x=>String(x.fecha)===String(agendaCalendarioEstado.fecha));agendaCalendarioEstado.eventoActualId=porFecha?.id??null;} agendaDibujarCalendario(); agendaCalendarioMensaje(agendaCalendarioEstado.eventos.length+" registro(s) en el calendario."); }
     catch(e){agendaCalendarioMensaje("No se pudo cargar el calendario: "+(e.message||e),true);}
 }
 function agendaDibujarCalendario(){
@@ -2988,7 +2992,7 @@ function agendaDibujarEventosDia(){
 }
 async function agendaGuardarEvento(tipo,form){
  const c=NEOMEC.contextoActivo;if(!c?.entidadId)return;const user=(await supabaseClient.auth.getUser()).data.user;if(!user)throw new Error("La sesión expiró.");
- let row={federacion_id:c.entidadId,tipo_registro:tipo,creado_por_auth_user_id:user.id,actualizado_por_auth_user_id:user.id};
+ let row={...neomecPayloadOrganizacion(c),tipo_registro:tipo,creado_por_auth_user_id:user.id,actualizado_por_auth_user_id:user.id};
  if(tipo==="REUNION"){
   const id=document.getElementById("agendaEventoTipoReunion").value,r=agendaMatrizEstado.reuniones.find(x=>x.id===id);if(!r)throw new Error("Selecciona un tipo de reunión definido en la matriz.");
   const ids=[...document.querySelectorAll("[data-agenda-persona]:checked")].map(x=>x.value);const participantes=ids.map(pid=>{const p=agendaMatrizEstado.personas.find(x=>x.id===pid);return p?{id:p.id,nombre:p.nombre,cargo:p.cargo}:null;}).filter(Boolean);
@@ -3016,7 +3020,7 @@ async function agendaEliminarEvento(id){
   if(!agendaPuedeEliminarCompromisos())throw new Error("No tienes permisos para eliminar compromisos de Tesorería.");
   if(!confirm("¿Eliminar definitivamente el compromiso «"+(evento.titulo||"sin nombre")+"»? El registro se borrará de Supabase y no podrá recuperarse."))return;
   agendaCalendarioMensaje("Eliminando compromiso de Tesorería…");
-  const {data,error}=await supabaseClient.from("neomec_agenda_eventos").delete().eq("id",id).eq("federacion_id",c.entidadId).eq("tipo_registro","COMPROMISO_TESORERIA").select("id").maybeSingle();
+  const {data,error}=await supabaseClient.from("neomec_agenda_eventos").delete().eq("id",id).eq(neomecCampoOrganizacion(c),c.entidadId).eq("tipo_registro","COMPROMISO_TESORERIA").select("id").maybeSingle();
   if(error)throw error;
   if(!data?.id)throw new Error("Supabase no confirmó la eliminación. El compromiso puede seguir guardado o no tienes permisos para eliminarlo en esta Federación.");
   await agendaCargarEventos();
@@ -3057,7 +3061,7 @@ async function agendaEliminarEvento(id){
  if(evento.tipo_registro!=="REUNION")throw new Error("Esta acción solo permite eliminar programaciones de reuniones creadas desde Agenda.");
  if(!agendaPuedeReuniones())throw new Error("Solo Secretaría puede eliminar programaciones de reuniones.");
  if(!confirm("¿Eliminar definitivamente esta programación de Agenda? El registro se borrará de Supabase y no podrá reactivarse. Si la reunión se programa nuevamente, deberá crearse un nuevo registro."))return;
- const {data,error}=await supabaseClient.from("neomec_agenda_eventos").delete().eq("id",id).eq("federacion_id",c.entidadId).select("id").maybeSingle();
+ const {data,error}=await supabaseClient.from("neomec_agenda_eventos").delete().eq("id",id).eq(neomecCampoOrganizacion(c),c.entidadId).select("id").maybeSingle();
  if(error)throw error;
  if(!data?.id)throw new Error("Supabase no confirmó la eliminación. El registro puede seguir guardado o no tienes permisos para eliminarlo.");
  await agendaCargarEventos();
@@ -3081,22 +3085,22 @@ function agendaNormalizarEstructura(valor) {
 }
 async function cargarAgendaMatriz() {
     const c = NEOMEC.contextoActivo;
-    if (!c || c.tipo !== "FEDERACION" || !c.entidadId) { agendaMatrizMensaje("No se pudo identificar la Federación activa.", true); return; }
-    agendaMatrizEstado.editable = puedeAdministrarCentroFederacion(c.cargo);
+    if (!c || !["FEDERACION","SINDICATO"].includes(c.tipo) || !c.entidadId) { agendaMatrizMensaje("No se pudo identificar la organización activa.", true); return; }
+    agendaMatrizEstado.editable = ["PRESIDENTE","SECRETARIO","TESORERO"].includes(agendaCargoActual());
     document.getElementById("agendaMatrizEditor")?.classList.toggle("hidden", !agendaMatrizEstado.editable);
     document.getElementById("agendaMatrizSoloLectura")?.classList.toggle("hidden", agendaMatrizEstado.editable);
     document.getElementById("agendaMatrizGuardar").classList.toggle("hidden", !agendaMatrizEstado.editable);
-    agendaMatrizMensaje("Consultando matriz compartida de esta Federación…");
+    agendaMatrizMensaje("Consultando matriz compartida de esta organización…");
     try {
-        const { data, error } = await supabaseClient.from("neomec_agenda_matrices").select("id,estructura,version").eq("federacion_id", c.entidadId).maybeSingle();
+        const { data, error } = await neomecQueryOrganizacion(supabaseClient.from("neomec_agenda_matrices").select("id,estructura,version"),c).maybeSingle();
         if (error) throw error;
         agendaMatrizEstado.id = data?.id || null;
         agendaMatrizEstado.version = data?.version || 1;
         agendaMatrizEstado = { ...agendaMatrizEstado, ...agendaNormalizarEstructura(data?.estructura || {}), cargada: true };
-        const vinculos = await supabaseClient.rpc("neomec_agenda_listar_personas_vinculables", { p_federacion_id: c.entidadId });
+        const vinculos = await supabaseClient.rpc("neomec_agenda_listar_personas_vinculables_contexto", { p_nivel: c.tipo, p_organizacion_id: c.entidadId });
         agendaPersonasVinculables = vinculos.error ? [] : (vinculos.data || []);
         dibujarAgendaMatriz();
-        agendaMatrizMensaje(data ? "Matriz compartida cargada. Versión " + data.version + "." : "Esta Federación aún no tiene una matriz guardada. Agrega personas y tipos de reunión para crearla.");
+        agendaMatrizMensaje(data ? "Matriz compartida cargada. Versión " + data.version + "." : "Esta organización aún no tiene una matriz guardada. Agrega personas y tipos de reunión para crearla.");
     } catch (e) {
         agendaMatrizEstado.cargada = false;
         agendaMatrizMensaje("No se pudo cargar la matriz compartida: " + (e.message || e), true);
@@ -3178,7 +3182,7 @@ function agendaActualizarCelda(input, campo) {
 }
 async function guardarAgendaMatriz() {
     const c = NEOMEC.contextoActivo;
-    if (!agendaMatrizEstado.editable || !c || !puedeAdministrarCentroFederacion(c.cargo)) { agendaMatrizMensaje("No tienes permisos para modificar esta matriz.", true); return; }
+    if (!agendaMatrizEstado.editable || !c || !["PRESIDENTE","SECRETARIO","TESORERO"].includes(agendaCargoActual())) { agendaMatrizMensaje("No tienes permisos para modificar esta matriz.", true); return; }
     const boton = document.getElementById("agendaMatrizGuardar"); boton.disabled = true;
     try {
         const vinculadas = agendaMatrizEstado.personas.map(p => p.persona_id).filter(Boolean);
@@ -3186,12 +3190,12 @@ async function guardarAgendaMatriz() {
         const user = (await supabaseClient.auth.getUser()).data.user;
         if (!user) throw new Error("La sesión expiró. Vuelve a ingresar.");
         const estructura = { personas: agendaMatrizEstado.personas, reuniones: agendaMatrizEstado.reuniones };
-        const registro = { federacion_id: c.entidadId, nombre: "Matriz de reuniones", estructura, version: agendaMatrizEstado.id ? agendaMatrizEstado.version + 1 : 1, actualizado_por_auth_user_id: user.id, actualizada_en: new Date().toISOString() };
+        const registro = { ...neomecPayloadOrganizacion(c), nombre: "Matriz de reuniones", estructura, version: agendaMatrizEstado.id ? agendaMatrizEstado.version + 1 : 1, actualizado_por_auth_user_id: user.id, actualizada_en: new Date().toISOString() };
         if (!agendaMatrizEstado.id) registro.creado_por_auth_user_id = user.id;
-        const { data, error } = await supabaseClient.from("neomec_agenda_matrices").upsert(registro, { onConflict: "federacion_id" }).select("id,version").single();
+        const { data, error } = await supabaseClient.from("neomec_agenda_matrices").upsert(registro, { onConflict: c.tipo === "SINDICATO" ? "sindicato_id" : "federacion_id" }).select("id,version").single();
         if (error) throw error;
         agendaMatrizEstado.id = data.id; agendaMatrizEstado.version = data.version;
-        agendaMatrizMensaje("Matriz guardada y compartida con la Federación. Versión " + data.version + ".");
+        agendaMatrizMensaje("Matriz guardada y compartida con la organización. Versión " + data.version + ".");
     } catch (e) { agendaMatrizMensaje("No se pudo guardar la matriz: " + (e.message || e), true); }
     finally { boton.disabled = false; }
 }
