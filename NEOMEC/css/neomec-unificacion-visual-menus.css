@@ -1,0 +1,586 @@
+/* NEOMEC · Unificación visual de navegación · intervención exclusivamente estética.
+   Tesorería se excluye deliberadamente: sus tarjetas, dimensiones y estados permanecen intactos. */
+:root {
+  --nm-nav-icon-bg: #EAF2FA;
+  --nm-nav-icon-fg: #3975A8;
+}
+html[data-neomec-context="PERSONA"], body[data-neomec-context="PERSONA"] {
+  --nm-nav-icon-bg: #EAF2FA;
+  --nm-nav-icon-fg: #3975A8;
+}
+html[data-neomec-context="SINDICATO"], body[data-neomec-context="SINDICATO"] {
+  --nm-nav-icon-bg: #E8F3EF;
+  --nm-nav-icon-fg: #37836B;
+}
+html[data-neomec-context="FEDERACION"], body[data-neomec-context="FEDERACION"] {
+  --nm-nav-icon-bg: #F5F0E5;
+  --nm-nav-icon-fg: #A27A35;
+}
+
+/* Navegación general: máximo tres columnas en cualquier viewport. */
+.context-card#contextCard .context-options,
+.context-card#contextToolsCard .context-options {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch;
+  gap: 16px !important;
+}
+.context-card#contextCard .context-option--tile:not(.tesoreria-proceso-option),
+.context-card#contextToolsCard .context-option--tile:not(.tesoreria-proceso-option) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 112px !important;
+  height: 100%;
+  padding: 17px 40px 17px 17px !important;
+  gap: 14px !important;
+  align-items: center !important;
+  border: 1px solid var(--nm-principal-border, #dfe5e8) !important;
+  border-radius: 14px !important;
+  background: var(--nm-principal-paper, #fff) !important;
+  box-shadow: 0 2px 7px rgba(30, 48, 56, .035);
+  text-align: left;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.context-card#contextCard .context-option--tile:not(.tesoreria-proceso-option):hover,
+.context-card#contextToolsCard .context-option--tile:not(.tesoreria-proceso-option):hover {
+  border-color: var(--nm-nav-icon-fg) !important;
+  box-shadow: 0 5px 16px rgba(30, 48, 56, .09);
+  transform: translateY(-1px);
+}
+.context-card#contextCard .context-option-icon,
+.context-card#contextToolsCard .context-option-icon,
+#agendaCard .agenda-menu-option .context-option-icon {
+  flex: 0 0 50px;
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  background: var(--nm-nav-icon-bg) !important;
+  color: var(--nm-nav-icon-fg) !important;
+}
+.context-card#contextCard .context-option-icon svg,
+.context-card#contextToolsCard .context-option-icon svg,
+#agendaCard .agenda-menu-option .context-option-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.context-card#contextCard .context-option-copy,
+.context-card#contextToolsCard .context-option-copy { min-width: 0; gap: 5px; }
+.context-card#contextCard .context-option-title,
+.context-card#contextToolsCard .context-option-title {
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+  font-weight: 750 !important;
+  overflow-wrap: anywhere;
+}
+.context-card#contextCard .context-option-description,
+.context-card#contextToolsCard .context-option-description {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere;
+}
+.context-card#contextCard .context-option--tile:not(.tesoreria-proceso-option)::after,
+.context-card#contextToolsCard .context-option--tile:not(.tesoreria-proceso-option)::after {
+  right: 14px !important;
+}
+
+/* Agenda: misma composición de tarjeta, con identidad Federación. */
+#agendaInicio.agenda-menu-options:not(.hidden) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch;
+  gap: 16px !important;
+}
+#agendaInicio .agenda-menu-option {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 112px !important;
+  height: 100%;
+  padding: 17px 40px 17px 17px !important;
+  border: 1px solid var(--nm-principal-border, #dfe5e8) !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  box-shadow: 0 2px 7px rgba(30,48,56,.035);
+  text-align: left;
+}
+#agendaInicio .agenda-matrix-icon,
+#agendaInicio .agenda-calendar-icon {
+  background: #F5F0E5 !important;
+  color: #A27A35 !important;
+}
+
+/* Gestión de Socios: tarjetas principales y de base de datos alineadas al patrón común. */
+#sociosCard .socio-main-menu,
+#sociosCard .socio-base-options {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch;
+  gap: 16px !important;
+}
+#sociosCard .socio-main-card,
+#sociosCard .socio-base-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 112px;
+  height: 100%;
+  padding: 16px !important;
+  gap: 12px;
+  border: 1px solid var(--nm-principal-border, #dfe5e8) !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  color: var(--nm-principal-ink, #263440) !important;
+  box-shadow: 0 2px 7px rgba(30,48,56,.035);
+  text-align: left;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+#sociosCard .socio-main-card:hover,
+#sociosCard .socio-base-card:hover {
+  border-color: var(--nm-nav-icon-fg) !important;
+  box-shadow: 0 5px 16px rgba(30,48,56,.09);
+  transform: translateY(-1px);
+}
+#sociosCard .socio-main-icon {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: var(--nm-nav-icon-bg) !important;
+  color: var(--nm-nav-icon-fg) !important;
+}
+#sociosCard .socio-main-icon svg,
+#sociosCard .socio-base-card::before,
+#sociosCard .socio-option-button::before {
+  width: 25px;
+  height: 25px;
+  display: block;
+}
+#sociosCard .socio-main-copy { gap: 5px; }
+#sociosCard .socio-main-copy strong,
+#sociosCard .socio-base-card strong { font-size: 14px !important; line-height: 1.35; }
+#sociosCard .socio-main-copy small,
+#sociosCard .socio-base-card span { font-size: 12px !important; line-height: 1.5; }
+#sociosCard .socio-base-card::before {
+  content: "";
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 11px;
+  background-color: var(--nm-nav-icon-fg);
+  -webkit-mask: var(--nm-card-icon) center / 24px 24px no-repeat;
+  mask: var(--nm-card-icon) center / 24px 24px no-repeat;
+}
+#sociosCard #socioBaseImportar { --nm-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5'/%3E%3C/svg%3E"); }
+#sociosCard #socioBaseConfigurar { --nm-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.9Z'/%3E%3C/svg%3E"); }
+#sociosCard #socioBaseVisualizar { --nm-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18M3 10h18M3 15h18M3 20h18M8 5v15m8-15v15'/%3E%3C/svg%3E"); }
+#sociosCard #socioBaseEliminar { --nm-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3'/%3E%3C/svg%3E"); }
+#sociosCard #socioBaseRestaurar { --nm-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+#sociosCard #socioBaseAnalizar { --nm-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V11h4v9M10 20V5h4v15M16 20v-8h4v8M2 20h20'/%3E%3C/svg%3E"); }
+#sociosCard .socio-base-card-danger { border-color: var(--nm-principal-border, #dfe5e8) !important; background: #fff !important; }
+#sociosCard .socio-base-card-danger strong { color: var(--nm-principal-ink, #263440) !important; }
+
+/* Otras opciones de navegación estáticas: icono SVG por función, sin tocar ID/eventos. */
+#sociosCard .socio-option-button {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0,1fr);
+  align-items: center !important;
+  justify-content: start !important;
+  gap: 10px 12px !important;
+  min-height: 76px !important;
+  height: auto !important;
+  padding: 13px 15px !important;
+  border: 1px solid var(--nm-principal-border, #dfe5e8) !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  color: var(--nm-principal-ink, #263440) !important;
+  text-align: left !important;
+  white-space: normal !important;
+}
+#sociosCard .socio-option-button::before {
+  content: "";
+  grid-row: 1 / span 3;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--nm-nav-icon-bg) var(--nm-option-icon) center / 23px 23px no-repeat;
+  border: 0;
+}
+#sociosCard .socio-option-button > strong,
+#sociosCard .socio-option-button > span:not(.unused-icon) { min-width: 0; }
+#sociosCard #socioChooseSearchButton { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233975A8' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.8' cy='10.8' r='6.8'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E"); }
+#sociosCard #socioChooseNewButton { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233975A8' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M3 20c.5-3.4 2.5-5 6-5 2 0 3.5.6 4.5 1.7M19 13v7m-3.5-3.5h7'/%3E%3C/svg%3E"); }
+#sociosCard #socioChooseListButton { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233975A8' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'/%3E%3C/svg%3E"); }
+#sociosCard [data-archivo-seccion="documentos"],
+#sociosCard [data-archivo-federativo-seccion="documentos"] { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233975A8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h6l2 2h8v14H4z'/%3E%3C/svg%3E"); }
+#sociosCard [data-archivo-seccion="acta-oficial"],
+#sociosCard [data-archivo-federativo-seccion="actas"],
+#sociosCard #archivoSindicalActasFederativasOpcion { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233975A8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6zM15 3v5h4M9 12h7M9 16h7'/%3E%3C/svg%3E"); }
+#sociosCard #federacionSindicatoListChoiceButton { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233975A8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='7' r='3'/%3E%3Ccircle cx='5' cy='10' r='2'/%3E%3Ccircle cx='19' cy='10' r='2'/%3E%3Cpath d='M6 20c.3-3 2-4.5 6-4.5s5.7 1.5 6 4.5'/%3E%3C/svg%3E"); }
+#sociosCard #federacionSindicatoNewChoiceButton { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233975A8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18M5 21V9h14v12M3 9h18L12 3 3 9Z'/%3E%3Cpath d='M12 12v6m-3-3h6'/%3E%3C/svg%3E"); }
+#sociosCard #federacionBaseConfigDirect,
+#sociosCard #federacionBaseConfigChoice { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233975A8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='m19 15 2 1-2 4-2-1-2 1v2h-5v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V6h5v2l2 1 2-1 2 4-2 1z'/%3E%3C/svg%3E"); }
+#sociosCard #federacionBasePivotDirect,
+#sociosCard #federacionBasePivotChoice { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233975A8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V11h4v9M10 20V5h4v15M16 20v-8h4v8M2 20h20'/%3E%3C/svg%3E"); }
+
+/* Mantener proporciones, legibilidad y navegación por teclado. */
+.context-option--tile:focus-visible,
+#sociosCard .socio-main-card:focus-visible,
+#sociosCard .socio-base-card:focus-visible,
+#sociosCard .socio-option-button:focus-visible {
+  outline: 3px solid var(--nm-nav-icon-fg) !important;
+  outline-offset: 2px;
+}
+.context-option--tile:disabled,
+#sociosCard .socio-main-card:disabled,
+#sociosCard .socio-base-card:disabled,
+#sociosCard .socio-option-button:disabled { opacity: .55; transform: none; }
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .context-card#contextCard .context-options,
+  .context-card#contextToolsCard .context-options,
+  #sociosCard .socio-main-menu,
+  #sociosCard .socio-base-options { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 760px) {
+  .context-card#contextCard .context-options,
+  .context-card#contextToolsCard .context-options,
+  #agendaInicio.agenda-menu-options:not(.hidden),
+  #sociosCard .socio-main-menu,
+  #sociosCard .socio-main-menu { grid-template-columns: minmax(0, 1fr) !important; gap: 11px !important; }
+  #sociosCard .socio-base-options { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 11px !important; }
+  .context-card#contextCard .context-option--tile:not(.tesoreria-proceso-option),
+  .context-card#contextToolsCard .context-option--tile:not(.tesoreria-proceso-option),
+  #agendaInicio .agenda-menu-option { min-height: 88px !important; padding: 13px 36px 13px 13px !important; }
+  #sociosCard .socio-main-card,
+  #sociosCard .socio-base-card { min-height: 88px; height: auto; }
+}
+@media (max-width: 420px) {
+  .context-card#contextCard .context-option-icon,
+  .context-card#contextToolsCard .context-option-icon,
+  #agendaCard .agenda-menu-option .context-option-icon { flex-basis: 44px; width: 44px; height: 44px; }
+  .context-card#contextCard .context-option-icon svg,
+  .context-card#contextToolsCard .context-option-icon svg,
+  #agendaCard .agenda-menu-option .context-option-icon svg { width: 23px; height: 23px; }
+  #sociosCard .socio-main-card,
+  #sociosCard .socio-base-card { padding: 12px !important; }
+}
+
+/* Los iconos de texto que ya existían en las tarjetas principales de socios se conservan intactos. */
+/* Los submenús de archivo y de selección están fuera de #sociosCard: comparten la misma tarjeta. */
+.socio-start-options {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch;
+  gap: 14px !important;
+}
+.socio-option-button {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0,1fr);
+  align-items: center !important;
+  justify-content: start !important;
+  gap: 10px 12px !important;
+  min-width: 0;
+  min-height: 76px !important;
+  height: auto !important;
+  padding: 13px 15px !important;
+  border: 1px solid var(--nm-principal-border, #dfe5e8) !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  color: var(--nm-principal-ink, #263440) !important;
+  text-align: left !important;
+  white-space: normal !important;
+}
+.socio-option-button::before {
+  content: "";
+  grid-row: 1 / span 3;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background-color: var(--nm-nav-icon-fg);
+  -webkit-mask: var(--nm-option-icon) center / 23px 23px no-repeat;
+  mask: var(--nm-option-icon) center / 23px 23px no-repeat;
+}
+.socio-option-button:hover { border-color: var(--nm-nav-icon-fg) !important; box-shadow: 0 5px 16px rgba(30,48,56,.09); }
+.socio-option-button > strong { font-size: 14px !important; line-height: 1.35; }
+.socio-option-button > span { min-width: 0; font-size: 12px !important; line-height: 1.5 !important; }
+.socio-option-button { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v16H4zM8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E"); }
+#socioChooseSearchButton { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.8' cy='10.8' r='6.8'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E"); }
+#socioChooseNewButton, #federacionSindicatoNewChoiceButton { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M3 20c.5-3.4 2.5-5 6-5 2 0 3.5.6 4.5 1.7M19 13v7m-3.5-3.5h7'/%3E%3C/svg%3E"); }
+#socioChooseListButton, #federacionSindicatoListChoiceButton { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'/%3E%3C/svg%3E"); }
+[data-archivo-seccion="documentos"], [data-archivo-federativo-seccion="documentos"] { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h6l2 2h8v14H4z'/%3E%3C/svg%3E"); }
+[data-archivo-seccion="acta-oficial"], [data-archivo-federativo-seccion="actas"], #archivoSindicalActasFederativasOpcion { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6zM15 3v5h4M9 12h7M9 16h7'/%3E%3C/svg%3E"); }
+#federacionBaseConfigDirect, #federacionBaseConfigChoice { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='m19 15 2 1-2 4-2-1-2 1v2h-5v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V6h5v2l2 1 2-1 2 4-2 1z'/%3E%3C/svg%3E"); }
+#federacionBasePivotDirect, #federacionBasePivotChoice { --nm-option-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V11h4v9M10 20V5h4v15M16 20v-8h4v8M2 20h20'/%3E%3C/svg%3E"); }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .socio-start-options { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+}
+@media (max-width: 760px) {
+  .socio-start-options { grid-template-columns: minmax(0,1fr) !important; }
+}
+
+/* Recoloración de los iconos raster heredados de la navegación contextual. */
+html[data-neomec-context="PERSONA"] .context-option-icon-image,
+body[data-neomec-context="PERSONA"] .context-option-icon-image { filter: brightness(0) saturate(100%) invert(42%) sepia(19%) saturate(1431%) hue-rotate(165deg) brightness(91%) contrast(88%); }
+html[data-neomec-context="SINDICATO"] .context-option-icon-image,
+body[data-neomec-context="SINDICATO"] .context-option-icon-image { filter: brightness(0) saturate(100%) invert(47%) sepia(18%) saturate(1020%) hue-rotate(106deg) brightness(91%) contrast(88%); }
+html[data-neomec-context="FEDERACION"] .context-option-icon-image,
+body[data-neomec-context="FEDERACION"] .context-option-icon-image { filter: brightness(0) saturate(100%) invert(49%) sepia(27%) saturate(827%) hue-rotate(7deg) brightness(91%) contrast(87%); }
+
+/* Selector de contexto: cada tarjeta usa su identidad propia, no la del contexto previo. */
+.context-card#contextCard .context-option--tile[data-context="PERSONA"] .context-option-icon {
+  background: #EAF2FA !important;
+  color: #3975A8 !important;
+}
+.context-card#contextCard .context-option--tile[data-context="SINDICATO"] .context-option-icon {
+  background: #E8F3EF !important;
+  color: #37836B !important;
+}
+.context-card#contextCard .context-option--tile[data-context="FEDERACION"] .context-option-icon {
+  background: #F5F0E5 !important;
+  color: #A27A35 !important;
+}
+
+/* Administración de Actas: accesos de etapa con iconografía SVG semántica. */
+.neomec-actas-nav-card { position: relative; }
+.neomec-actas-nav-card::before {
+  content: "";
+  display: block;
+  width: 25px;
+  height: 25px;
+  margin-bottom: 3px;
+  background: currentColor;
+  -webkit-mask: var(--nm-actas-icon) center / contain no-repeat;
+  mask: var(--nm-actas-icon) center / contain no-repeat;
+}
+.neomec-actas-nav-card[data-actas-seccion="ACTAS"] { --nm-actas-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6zM15 3v5h4M9 12h7M9 16h7'/%3E%3C/svg%3E"); }
+.neomec-actas-nav-card[data-actas-seccion="ASAMBLEA"] { --nm-actas-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='7' r='3'/%3E%3Ccircle cx='5' cy='10' r='2'/%3E%3Ccircle cx='19' cy='10' r='2'/%3E%3Cpath d='M6 20c.3-3 2-4.5 6-4.5s5.7 1.5 6 4.5'/%3E%3C/svg%3E"); }
+.neomec-actas-nav-card[data-actas-seccion="PRESIDENTE"] { --nm-actas-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='7' r='3'/%3E%3Cpath d='M5 21c.5-4 2.8-6 7-6s6.5 2 7 6M17 4l2 2 3-3'/%3E%3C/svg%3E"); }
+@media (max-width: 520px) {
+  .neomec-actas-nav { grid-template-columns: minmax(0,1fr) !important; gap: 8px; }
+  .neomec-actas-nav-card { min-height: 66px; padding: 10px 12px; display: grid; grid-template-columns: 30px minmax(0,1fr) auto; grid-template-rows: auto auto; column-gap: 10px; text-align: left; }
+  .neomec-actas-nav-card::before { grid-column: 1; grid-row: 1 / span 2; width: 24px; height: 24px; margin: 0; }
+  .neomec-actas-nav-count { grid-column: 3; grid-row: 1 / span 2; font-size: 20px; }
+  .neomec-actas-nav-title { grid-column: 2; grid-row: 1; font-size: 12px; text-align: left; }
+  .neomec-actas-nav-caption { grid-column: 2; grid-row: 2; font-size: 11px; text-align: left; }
+}
+@media (min-width: 521px) and (max-width: 760px) {
+  .neomec-actas-nav { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+}
+
+/* Administración de Actas: navegación de etapas también en dos columnas. */
+.neomec-actas-nav { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+
+/* Ajustes solicitados: columnas e iconografía específica. */
+/* Administración de Actas: tres etapas en tres columnas en escritorio. */
+.neomec-actas-nav { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+@media (max-width: 760px) {
+  .neomec-actas-nav { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 520px) {
+  .neomec-actas-nav { grid-template-columns: minmax(0, 1fr) !important; }
+}
+/* Archivo Sindical: menú propio de tres columnas, sin alterar otros submenús. */
+#archivoSindicalMenu.socio-start-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch;
+}
+#archivoSindicalMenu [data-archivo-seccion="documentos"] {
+  --nm-option-icon: url("../assets/iconos/documentos sindicales.png");
+}
+#archivoSindicalMenu [data-archivo-seccion="acta-oficial"] {
+  --nm-option-icon: url("../assets/iconos/acta de sindicato.png");
+}
+#archivoSindicalMenu #archivoSindicalActasFederativasOpcion {
+  --nm-option-icon: url("../assets/iconos/acta de federacion.png");
+}
+@media (max-width: 760px) {
+  #archivoSindicalMenu.socio-start-options { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 520px) {
+  #archivoSindicalMenu.socio-start-options { grid-template-columns: minmax(0, 1fr) !important; }
+}
+/* Administración de Actas: iconos del catálogo entregado por el usuario. */
+.neomec-actas-nav-card[data-actas-seccion="ACTAS"] { --nm-actas-icon: url("../assets/iconos/actas.png"); }
+.neomec-actas-nav-card[data-actas-seccion="ASAMBLEA"] { --nm-actas-icon: url("../assets/iconos/asamblea.png"); }
+.neomec-actas-nav-card[data-actas-seccion="PRESIDENTE"] { --nm-actas-icon: url("../assets/iconos/presidente.png"); }
+
+
+/* Correspondencias adicionales del catálogo de iconos: botones con función inequívoca. */
+#socioChooseNewButton { --nm-option-icon: url("../assets/iconos/incorporar socio.png"); }
+#socioChooseListButton { --nm-option-icon: url("../assets/iconos/consultar socios.png"); }
+#federacionSindicatoListChoiceButton { --nm-option-icon: url("../assets/iconos/base de datos.png"); }
+#federacionSindicatoNewChoiceButton { --nm-option-icon: url("../assets/iconos/sindicato.png"); }
+#federacionBaseConfigDirect, #federacionBaseConfigChoice { --nm-option-icon: url("../assets/iconos/base de datos.png"); }
+#federacionBasePivotDirect, #federacionBasePivotChoice { --nm-option-icon: url("../assets/iconos/utilidad base de datos.png"); }
+[data-archivo-federativo-seccion="documentos"] { --nm-option-icon: url("../assets/iconos/documentos.png"); }
+[data-archivo-federativo-seccion="actas"] { --nm-option-icon: url("../assets/iconos/acta de federacion.png"); }
+#archivoSindicalActasFederativasOpcion { --nm-option-icon: url("../assets/iconos/acta de federacion.png"); }
+/* Agenda: matriz de configuración y calendario/agenda utilizan sus iconos nominales. */
+#agendaCrearMatriz .context-option-icon {
+  background-color: var(--nm-nav-icon-fg) !important;
+  -webkit-mask: url("../assets/iconos/matriz.png") center / contain no-repeat !important;
+  mask: url("../assets/iconos/matriz.png") center / contain no-repeat !important;
+}
+#agendaUtilizar .context-option-icon {
+  background-color: var(--nm-nav-icon-fg) !important;
+  -webkit-mask: url("../assets/iconos/agenda.png") center / contain no-repeat !important;
+  mask: url("../assets/iconos/agenda.png") center / contain no-repeat !important;
+}
+
+
+/* Corrección puntual de iconos solicitada: usar los PNG originales del catálogo iconos.zip.
+   Los selectores se limitan a los seis botones identificados; no modifican navegación ni lógica. */
+.neomec-actas-nav-card[data-actas-seccion="ACTAS"] { --nm-actas-icon: url("../assets/iconos/actas.png") !important; }
+.neomec-actas-nav-card[data-actas-seccion="ASAMBLEA"] { --nm-actas-icon: url("../assets/iconos/asamblea.png") !important; }
+.neomec-actas-nav-card[data-actas-seccion="PRESIDENTE"] { --nm-actas-icon: url("../assets/iconos/presidente.png") !important; }
+.neomec-actas-nav-card::before {
+  background-color: currentColor !important;
+  -webkit-mask: var(--nm-actas-icon) center / contain no-repeat !important;
+  mask: var(--nm-actas-icon) center / contain no-repeat !important;
+}
+
+/* Archivo Sindical: la regla antigua estaba limitada a #sociosCard y no alcanzaba estos botones.
+   Se define aquí el pseudo-elemento para el menú real del Archivo Sindical. */
+#archivoSindicalMenu .socio-option-button {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0, 1fr) !important;
+  grid-template-rows: auto auto !important;
+  column-gap: 12px !important;
+  align-content: center !important;
+  align-items: center !important;
+  text-align: left !important;
+  white-space: normal !important;
+}
+#archivoSindicalMenu .socio-option-button::before {
+  content: "" !important;
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+  display: block !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 10px !important;
+  background-color: var(--nm-nav-icon-fg, currentColor) !important;
+  -webkit-mask: var(--nm-option-icon) center / contain no-repeat !important;
+  mask: var(--nm-option-icon) center / contain no-repeat !important;
+}
+#archivoSindicalMenu [data-archivo-seccion="documentos"] { --nm-option-icon: url("../assets/iconos/documentos sindicales.png") !important; }
+#archivoSindicalMenu [data-archivo-seccion="acta-oficial"] { --nm-option-icon: url("../assets/iconos/acta de sindicato.png") !important; }
+#archivoSindicalMenu #archivoSindicalActasFederativasOpcion { --nm-option-icon: url("../assets/iconos/acta de federacion.png") !important; }
+#archivoSindicalMenu .socio-option-button > span {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  min-width: 0 !important;
+}
+
+
+/* Correccion definitiva de iconos del catalogo: usar los PNG como imagen,
+   no como mascara. Asi se evita que un alpha opaco o una mascara no soportada
+   convierta el pseudo-elemento en un cuadrado de color. */
+.neomec-actas-nav-card::before {
+  background-color: transparent !important;
+  background-image: var(--nm-actas-icon) !important;
+  background-position: center !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+#archivoSindicalMenu .socio-option-button::before {
+  background-color: transparent !important;
+  background-image: var(--nm-option-icon) !important;
+  background-position: center !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+
+
+/* Contraste de iconos en etapas seleccionadas de Administración de Actas. */
+.neomec-actas-nav-card.is-active::before,
+.neomec-actas-nav-card[aria-pressed="true"]::before {
+  filter: brightness(0) invert(1) !important;
+}
+
+
+/* Iconografía institucional solicitada: Gestión, Archivo y Actas por nivel. */
+/* Gestión de Socios y Gestión de Sindicatos comparten el icono gestion.png.
+   Archivo Sindical y Archivo Federativo comparten archivo.png; el color lo aporta el contexto. */
+/* Documentos sindicales utiliza el icono documental singular del catálogo. */
+#archivoSindicalMenu [data-archivo-seccion="documentos"] {
+  --nm-option-icon: url("../assets/iconos/documento.png") !important;
+}
+
+/* Actas sindicales: verde institucional. Se usa el alfa del PNG como máscara
+   para aplicar el color exacto sin alterar el archivo original. */
+#archivoSindicalMenu [data-archivo-seccion="acta-oficial"]::before {
+  background-color: #37836B !important;
+  background-image: none !important;
+  -webkit-mask: url("../assets/iconos/biblioteca/acta de sindicato.png") center / contain no-repeat !important;
+  mask: url("../assets/iconos/biblioteca/acta de sindicato.png") center / contain no-repeat !important;
+}
+
+/* Actas federativas: ocre/dorado institucional, donde aparezcan en Archivo Sindical
+   o en el menú propio de Archivo Federativo. */
+#archivoSindicalMenu #archivoSindicalActasFederativasOpcion::before,
+#archivoFederativoMenu [data-archivo-federativo-seccion="actas"]::before {
+  background-color: #A27A35 !important;
+  background-image: none !important;
+  -webkit-mask: url("../assets/iconos/biblioteca/acta de federacion.png") center / contain no-repeat !important;
+  mask: url("../assets/iconos/biblioteca/acta de federacion.png") center / contain no-repeat !important;
+}
+
+
+/* NEOMEC — corrección precisa de iconografía del Archivo Sindical/Federativo.
+   Los botones usan los archivos iconográficos específicos del catálogo del proyecto. */
+#archivoSindicalMenu [data-archivo-seccion="documentos"] {
+  --nm-option-icon: url("../assets/iconos/actas.png") !important;
+}
+#archivoSindicalMenu [data-archivo-seccion="acta-oficial"] {
+  --nm-option-icon: url("../assets/iconos/acta de sindicato.png") !important;
+}
+#archivoSindicalMenu #archivoSindicalActasFederativasOpcion {
+  --nm-option-icon: url("../assets/iconos/acta de federacion.png") !important;
+}
+#archivoFederativoMenu [data-archivo-federativo-seccion="actas"] {
+  --nm-option-icon: url("../assets/iconos/acta de federacion.png") !important;
+}
+
+/* Herramientas Laborales: dos columnas en el menú MEC, cualquiera sea
+   el contexto NEOMEC desde el que se abra (Persona, Sindicato o Federación). */
+#menu-principal.pantalla-activa {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-auto-flow: row;
+  align-content: start !important;
+  justify-content: stretch !important;
+}
+#menu-principal.pantalla-activa > .logo-container {
+  grid-column: 1 / -1 !important;
+}
+#menu-principal.pantalla-activa > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+@media (max-width: 420px) {
+  #menu-principal.pantalla-activa {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    padding: 14px !important;
+  }
+  #menu-principal.pantalla-activa > button {
+    padding: 12px 10px !important;
+    min-height: 58px !important;
+  }
+  #menu-principal > button .mec-menu-icon {
+    width: 28px !important;
+    height: 28px !important;
+    flex-basis: 28px !important;
+    margin-right: 8px !important;
+  }
+}
