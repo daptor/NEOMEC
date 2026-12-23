@@ -1,0 +1,23 @@
+NEOMEC - PROTOTIPO WEB COMERCIAL
+
+CONTENIDO
+- index.html: página única con navegación por secciones.
+- styles.css: diseño adaptable a escritorio, tablet y teléfono.
+- script.js: menú móvil, navegación activa y mensajes demostrativos.
+- assets/hero.jpg: imagen de portada incluida en el prototipo.
+
+CÓMO VERLO
+1. Extrae todo el ZIP en una carpeta.
+2. Abre index.html con Chrome, Edge o Firefox.
+3. Usa el menú superior y los enlaces para recorrer la página.
+
+IMPORTANTE
+Este es un prototipo visual e interactivo independiente. No está conectado a NEOMEC,
+Supabase, Mercado Pago, correo electrónico ni autenticación. El formulario y el botón
+Ingresar muestran avisos demostrativos y no envían datos.
+
+PRECISIÓN COMERCIAL
+- Persona: precios incluidos según las cantidades y modalidades conversadas.
+- Sindicato: tramos mostrados como propuesta en revisión; no se presentan como oferta final.
+- Federación: no se publica un precio porque todavía no está definido.
+- No se ha definido en este prototipo un procedimiento de incorporación de socios.
