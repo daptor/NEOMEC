@@ -4602,3 +4602,47 @@ body[data-neomec-context="FEDERACION"] #archivoFederativoCard #archivoFederativo
 
 /* V113: identificación visual del evento activo al navegar con las flechas. */
 #agendaCard .agenda-event-item.is-current-event{border:2px solid #a27a35;background:#fbf8f0;box-shadow:0 0 0 2px rgba(162,122,53,.10);}
+
+
+/* Acceso permanente a la WEB comercial: viaja junto a la cabecera compartida
+   cuando NEOMEC cambia entre sus pantallas. */
+.neomec-global-actions .neomec-home-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  min-height:34px;
+  box-sizing:border-box;
+  padding:8px 11px;
+  border:1px solid rgba(255,255,255,.48);
+  border-radius:9px;
+  color:#f5f8f6 !important;
+  background:rgba(255,255,255,.055);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.2;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .16s ease,border-color .16s ease;
+}
+.neomec-global-actions .neomec-home-link:hover {
+  background:rgba(255,255,255,.14);
+  border-color:#a4b6ad;
+}
+.neomec-global-actions .neomec-home-link:focus-visible {
+  outline:2px solid var(--nm-principal-color-9bcbcc);
+  outline-offset:3px;
+}
+@media(max-width:520px) {
+  .neomec-global-actions .neomec-home-link {
+    min-height:30px;
+    padding:7px 8px;
+    font-size:10px;
+  }
+}
+@media(max-width:380px) {
+  .neomec-global-actions .neomec-home-link {
+    padding:6px 6px;
+    font-size:9px;
+  }
+}
