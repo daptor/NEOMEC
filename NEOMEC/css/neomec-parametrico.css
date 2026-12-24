@@ -3769,7 +3769,7 @@ a { color: var(--neo-green) !important; }
 @media(max-width:560px){#sociosCard .socio-config-field-row{grid-template-columns:minmax(0,1fr)}#sociosCard .socio-config-field-info{grid-column:auto}#sociosCard .socio-config-actions{justify-content:flex-start}}
 
 
-/* NEOMEC · Muro de publicaciones públicas de Instagram en Accesos disponibles. */
+/* NEOMEC · Publicaciones oficiales de Instagram incrustadas en Accesos disponibles. */
 .context-card#contextCard .neomec-instagram-wall {
   margin: 30px 0 24px;
   padding: 22px;
@@ -3789,46 +3789,22 @@ a { color: var(--neo-green) !important; }
 .neomec-instagram-posts {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start;
 }
-.neomec-instagram-post { min-width: 0; overflow: hidden; border-radius: 13px; background: #fff; }
-.neomec-instagram-link {
-  min-height: 148px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column;
-  justify-content: center; align-items: flex-start; gap: 12px; padding: 22px;
-  color: var(--nm-principal-text, #243b3b); text-decoration: none;
-  border: 1px solid var(--nm-principal-border, #dce5e3); border-radius: 13px;
-  background: #fff; transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+.neomec-instagram-post {
+  min-width: 0; overflow: hidden; border: 1px solid var(--nm-principal-border, #dce5e3);
+  border-radius: 13px; background: #fff; padding: 10px;
 }
-.neomec-instagram-link:hover, .neomec-instagram-link:focus-visible {
-  border-color: var(--nm-principal-brand, #246a62); box-shadow: 0 5px 16px rgba(30, 70, 62, .10);
-  transform: translateY(-2px); outline: none;
+.neomec-instagram-post__number {
+  display: block; margin: 2px 8px 9px; color: var(--nm-principal-muted, #647574);
+  font-size: .72rem; font-weight: 800; letter-spacing: .08em;
 }
-.neomec-instagram-link__number { color: var(--nm-principal-muted, #647574); font-size: .72rem; font-weight: 800; letter-spacing: .08em; }
-.neomec-instagram-link__text { font-weight: 750; line-height: 1.35; }
-.neomec-instagram-link__icon { align-self: flex-end; color: var(--nm-principal-brand, #246a62); font-size: 1.35rem; font-weight: 800; }
-.neomec-instagram-carousel__arrow { display: none; }
-@media (min-width: 701px) {
-  .neomec-instagram-posts {
-    display: flex; gap: 18px; overflow-x: auto; overflow-y: hidden; scroll-behavior: smooth;
-    scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px 2px 10px;
-  }
-  .neomec-instagram-posts::-webkit-scrollbar { display: none; }
-  .neomec-instagram-post { flex: 0 0 calc((100% - 36px) / 3); scroll-snap-align: start; }
-  .neomec-instagram-carousel__arrow {
-    display: inline-flex; position: absolute; z-index: 2; top: 50%; align-items: center; justify-content: center;
-    width: 42px; height: 42px; padding: 0; border: 1px solid #d5dfdc; border-radius: 50%; transform: translateY(-50%);
-    background: #fff; color: #245d55; box-shadow: 0 3px 12px rgba(20, 45, 40, .18);
-    font-size: 21px; line-height: 1; cursor: pointer;
-  }
-  .neomec-instagram-carousel__arrow--prev { left: -15px; }
-  .neomec-instagram-carousel__arrow--next { right: -15px; }
-  .neomec-instagram-carousel__arrow:disabled { opacity: .35; cursor: default; box-shadow: none; }
-  .neomec-instagram-carousel__arrow:focus-visible { outline: 3px solid #78aaa0; outline-offset: 3px; }
-}
-@media (min-width: 701px) and (max-width: 1050px) {
-  .neomec-instagram-post { flex-basis: calc((100% - 18px) / 2); }
-}
-@media (max-width: 700px) {
+.neomec-instagram-post blockquote.instagram-media { box-sizing: border-box !important; min-width: 0 !important; width: 100% !important; }
+.neomec-instagram-post__fallback { margin: 10px 8px; color: var(--nm-principal-muted, #647574); font-size: .88rem; line-height: 1.45; }
+.neomec-instagram-post__fallback[hidden] { display: none; }
+.neomec-instagram-post__fallback a { color: var(--nm-principal-brand, #246a62); font-weight: 700; }
+.neomec-instagram-carousel__arrow { display: none !important; }
+@media (max-width: 760px) {
   .context-card#contextCard .neomec-instagram-wall { margin: 24px 0 18px; padding: 15px 10px; }
-  .neomec-instagram-posts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; overflow: visible; }
+  .neomec-instagram-posts { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .neomec-instagram-wall__heading { align-items: flex-start; }
 }
 
