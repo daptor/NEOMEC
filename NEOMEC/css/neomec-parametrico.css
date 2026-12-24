@@ -3767,3 +3767,819 @@ a { color: var(--neo-green) !important; }
 #sociosCard .socio-config-actions button{white-space:nowrap;font-size:11px;padding:7px 9px}
 @media(max-width:1100px){#sociosCard .socio-config-field-row{grid-template-columns:repeat(2,minmax(0,1fr))}#sociosCard .socio-config-field-info{grid-column:1/-1}}
 @media(max-width:560px){#sociosCard .socio-config-field-row{grid-template-columns:minmax(0,1fr)}#sociosCard .socio-config-field-info{grid-column:auto}#sociosCard .socio-config-actions{justify-content:flex-start}}
+
+
+/* Base de datos federativa de sindicatos: paneles acotados al contexto Federación. */
+.federacion-base-opciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0;}
+.federacion-base-opciones .socio-option-button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;min-height:94px;}
+.federacion-base-opciones .socio-option-button strong{font-size:.96rem;}
+.federacion-base-opciones .socio-option-button span{font-size:.83rem;line-height:1.45;}
+.federacion-base-config-fields{display:flex;flex-direction:column;gap:9px;margin:14px 0;}
+.federacion-base-config-row{display:grid;grid-template-columns:minmax(180px,1fr) minmax(110px,.45fr) minmax(170px,.7fr);gap:12px;align-items:center;border:1px solid var(--nm-principal-border-soft);border-radius:10px;padding:11px;background:#fff;}
+.federacion-base-config-row>label{display:flex;flex-direction:column;gap:5px;font-size:.8rem;color:var(--nm-principal-muted-warm);}
+.federacion-base-config-row input[type=text]{width:100%;min-width:0;box-sizing:border-box;}
+.federacion-base-field-type{font-size:.8rem;color:var(--nm-principal-muted-warm);}
+.federacion-base-visible{display:flex;align-items:center;gap:7px;font-size:.82rem;color:var(--nm-principal-label);}
+.federacion-base-visible input{width:auto;}
+.federacion-base-config-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;}
+.federacion-base-config-actions button{width:auto;}
+.federacion-base-custom-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0;}
+.federacion-base-value-card{display:flex;flex-direction:column;gap:9px;border:1px solid var(--nm-principal-border-soft);border-radius:10px;padding:12px;background:#fff;min-width:0;}
+.federacion-base-value-card>strong{color:var(--nm-principal-label);}
+.federacion-base-value-card label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--nm-principal-muted-warm);}
+.federacion-base-value-card input{box-sizing:border-box;width:100%;min-width:0;}
+.federacion-base-value-card input[type=checkbox]{width:auto;align-self:flex-start;}
+.federacion-base-value-card button{width:auto;margin-top:4px;}
+.federacion-base-pivot-builder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0;}
+.federacion-base-pivot-builder>label{display:flex;flex-direction:column;gap:5px;font-size:.84rem;color:var(--nm-principal-label);min-width:0;}
+.federacion-base-pivot-builder select{width:100%;min-width:0;min-height:42px;}
+.federacion-base-pivot-builder select[multiple]{min-height:118px;}
+.federacion-base-pivot-builder button{width:auto;margin:0;}
+.federacion-base-pivot-result{overflow:auto;margin:12px 0;}
+@media(max-width:700px){.federacion-base-opciones,.federacion-base-custom-values{grid-template-columns:minmax(0,1fr);}.federacion-base-config-row{grid-template-columns:minmax(0,1fr);}.federacion-base-pivot-builder{grid-template-columns:minmax(0,1fr);}}
+
+/* Iconos institucionales incorporados desde Biblioteca NEOMEC. */
+.context-option-icon-image{display:block;width:100%;height:100%;object-fit:contain;}
+
+
+/* Iconos institucionales: conservar el color original NEOMEC (verde azulado). */
+.context-tool-option .context-option-icon{background:var(--nm-principal-blue-soft,#e8eef3)!important;color:var(--nm-principal-brand,#247c83)!important;}
+.context-tool-option .context-option-icon-image{filter:brightness(0) saturate(100%) invert(35%) sepia(18%) saturate(1240%) hue-rotate(137deg) brightness(91%) contrast(91%);}
+
+/* Iconos de Persona, Sindicato y Federación en Accesos disponibles: color institucional NEOMEC. */
+.context-card#contextCard .context-option-icon-image{filter:brightness(0) saturate(100%) invert(35%) sepia(18%) saturate(1240%) hue-rotate(137deg) brightness(91%) contrast(91%);}
+
+
+/* Identidad visual por nivel: solo iconos de las tarjetas de selección de contexto. */
+.context-card#contextCard .context-option[data-context="PERSONA"] .context-option-icon {
+  background: #EAF2FA !important;
+  color: #3975A8 !important;
+}
+.context-card#contextCard .context-option[data-context="PERSONA"] .context-option-icon-image {
+  filter: brightness(0) saturate(100%) invert(40%) sepia(17%) saturate(1574%) hue-rotate(171deg) brightness(91%) contrast(88%) !important;
+}
+.context-card#contextCard .context-option[data-context="SINDICATO"] .context-option-icon {
+  background: #E8F3EF !important;
+  color: #37836B !important;
+}
+.context-card#contextCard .context-option[data-context="SINDICATO"] .context-option-icon-image {
+  filter: brightness(0) saturate(100%) invert(43%) sepia(17%) saturate(1002%) hue-rotate(108deg) brightness(91%) contrast(88%) !important;
+}
+.context-card#contextCard .context-option[data-context="FEDERACION"] .context-option-icon {
+  background: #F5F0E5 !important;
+  color: #A27A35 !important;
+}
+.context-card#contextCard .context-option[data-context="FEDERACION"] .context-option-icon-image {
+  filter: brightness(0) saturate(100%) invert(49%) sepia(27%) saturate(747%) hue-rotate(2deg) brightness(91%) contrast(89%) !important;
+}
+
+
+/* Identidad cromática de iconos durante toda la sesión del contexto activo.
+   Se aplica al menú de herramientas compartido, sin alterar fondos ni permisos. */
+html[data-neomec-context="PERSONA"] .context-tool-option .context-option-icon,
+body[data-neomec-context="PERSONA"] .context-tool-option .context-option-icon { background:#EAF2FA !important; color:#3975A8 !important; }
+html[data-neomec-context="PERSONA"] .context-tool-option .context-option-icon-image,
+body[data-neomec-context="PERSONA"] .context-tool-option .context-option-icon-image { filter:brightness(0) saturate(100%) invert(40%) sepia(17%) saturate(1574%) hue-rotate(171deg) brightness(91%) contrast(88%) !important; }
+
+html[data-neomec-context="SINDICATO"] .context-tool-option .context-option-icon,
+body[data-neomec-context="SINDICATO"] .context-tool-option .context-option-icon { background:#E8F3EF !important; color:#37836B !important; }
+html[data-neomec-context="SINDICATO"] .context-tool-option .context-option-icon-image,
+body[data-neomec-context="SINDICATO"] .context-tool-option .context-option-icon-image { filter:brightness(0) saturate(100%) invert(43%) sepia(17%) saturate(1002%) hue-rotate(108deg) brightness(91%) contrast(88%) !important; }
+
+html[data-neomec-context="FEDERACION"] .context-tool-option .context-option-icon,
+body[data-neomec-context="FEDERACION"] .context-tool-option .context-option-icon { background:#F5F0E5 !important; color:#A27A35 !important; }
+html[data-neomec-context="FEDERACION"] .context-tool-option .context-option-icon-image,
+body[data-neomec-context="FEDERACION"] .context-tool-option .context-option-icon-image { filter:brightness(0) saturate(100%) invert(49%) sepia(27%) saturate(747%) hue-rotate(2deg) brightness(91%) contrast(89%) !important; }
+
+
+/* Acción destructiva disponible solo dentro del modo de edición de la ficha. */
+#sociosCard .socio-ficha-delete-button{border:1px solid #b42318;color:#b42318;background:transparent}
+#sociosCard .socio-ficha-delete-button:hover{background:#fff1f0}
+#sociosCard .socio-ficha-delete-button:disabled{opacity:.55;cursor:wait}
+
+
+/* Confirmación explícita SÍ/NO para eliminar un socio desde su ficha. */
+.socio-delete-confirm-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.58)}
+.socio-delete-confirm-dialog{width:min(100%,460px);padding:24px;border-radius:16px;background:var(--card-bg,#fff);color:var(--text-primary,#172033);box-shadow:0 20px 60px rgba(0,0,0,.28)}
+.socio-delete-confirm-dialog h2{margin:0 0 14px;font-size:1.15rem;font-weight:700}
+.socio-delete-confirm-dialog p{margin:0 0 12px;line-height:1.5}
+.socio-delete-confirm-dialog .socio-delete-confirm-note{font-size:.92rem;color:var(--text-secondary,#64748b)}
+.socio-delete-confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.socio-delete-confirm-actions button{box-sizing:border-box;flex:0 0 88px;width:88px;min-width:88px;max-width:88px;height:42px;padding:8px 12px;border-radius:9px;font-weight:700;line-height:1;white-space:nowrap;writing-mode:horizontal-tb;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.socio-delete-confirm-actions .danger-button{border:1px solid #b42318;background:#b42318;color:#fff}
+.socio-delete-confirm-actions .secondary-button{border:1px solid #cbd5e1;background:transparent;color:inherit}
+
+
+/* Historial de socios: movimientos institucionales y auditoría técnica separados. */
+.socio-historial-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;}
+.socio-historial-list{display:grid;gap:12px;}
+.socio-historial-card{border:1px solid var(--border-color,#d8dee8);border-radius:12px;background:var(--surface,#fff);padding:16px;}
+.socio-historial-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;}
+.socio-historial-card-head strong{font-size:1rem;color:var(--text-primary,#243044);}
+.socio-historial-card-head time{font-size:.86rem;color:var(--text-secondary,#64748b);}
+.socio-historial-person{font-weight:600;margin:8px 0 4px;}
+.socio-historial-detail{font-size:.9rem;color:var(--text-secondary,#596579);overflow-wrap:anywhere;margin:6px 0;}
+.socio-historial-raw{margin-top:12px;border-top:1px solid var(--border-color,#e1e6ee);padding-top:10px;font-size:.86rem;}
+.socio-historial-raw summary{cursor:pointer;font-weight:600;color:var(--primary,#176b75);}
+.socio-historial-raw p{margin:8px 0;overflow-wrap:anywhere;color:var(--text-secondary,#596579);}
+.socio-historial-tech{margin-top:12px;}
+.socio-historial-tech .socio-database-table-wrap{max-width:100%;overflow:auto;}
+
+/* Administración del historial de socios: controles compactos y claros. */
+.socio-historial-admin{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;padding:12px;border:1px solid var(--border-color,#d8dee8);border-radius:12px;background:var(--surface,#fff)}
+.socio-historial-admin button:disabled{opacity:.5;cursor:not-allowed}
+.socio-historial-admin .danger-button{background:var(--danger,#b42318);color:#fff;border:1px solid var(--danger,#b42318)}
+.socio-historial-admin input[type=checkbox]{width:18px;height:18px;cursor:pointer}
+.socio-historial-list td:first-child,.socio-historial-tech td:first-child{width:38px;text-align:center}
+
+/* Agenda: matriz cruzada parametrizable por Federación. */
+.agenda-matrix-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.agenda-matrix-heading h2{margin:0 0 8px}
+.agenda-matrix-adders{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:16px 0}
+.agenda-matrix-add-form{display:flex;align-items:end;gap:10px;flex-wrap:wrap;padding:14px;border:1px solid var(--border-color,#d8dee8);border-radius:12px;background:var(--surface,#fff)}
+.agenda-matrix-add-form strong{flex-basis:100%;color:var(--text-primary,#243044)}
+.agenda-matrix-add-form label{display:grid;gap:5px;flex:1 1 150px;font-size:.85rem;color:var(--text-secondary,#596579)}
+.agenda-matrix-add-form input{width:100%;min-width:0;box-sizing:border-box;padding:9px;border:1px solid var(--border-color,#cbd5e1);border-radius:8px;background:var(--surface,#fff);color:inherit}
+.agenda-matrix-table-wrap{max-width:100%;overflow:auto;border:1px solid var(--border-color,#d8dee8);border-radius:12px;margin:16px 0}
+.agenda-matrix-table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:.88rem}
+.agenda-matrix-table th,.agenda-matrix-table td{padding:9px;border-right:1px solid var(--border-color,#e1e6ee);border-bottom:1px solid var(--border-color,#e1e6ee);vertical-align:top;background:var(--surface,#fff)}
+.agenda-matrix-table thead th{position:sticky;top:0;z-index:2;background:var(--surface-alt,#f1f5f9);min-width:145px;text-align:center}
+.agenda-matrix-table thead th:first-child{left:0;z-index:3;min-width:190px}
+.agenda-matrix-table tbody th{position:sticky;left:0;z-index:1;text-align:left;min-width:190px;background:var(--surface-alt,#f8fafc)}
+.agenda-matrix-person{display:grid;gap:4px}.agenda-matrix-person strong{font-size:.9rem}.agenda-matrix-person small{color:var(--text-secondary,#64748b);font-weight:500}
+.agenda-matrix-cell{display:grid;gap:7px;min-width:115px}.agenda-matrix-cell input[type=number]{width:100%;box-sizing:border-box;padding:7px;border:1px solid var(--border-color,#cbd5e1);border-radius:7px;background:var(--surface,#fff);color:inherit}
+.agenda-matrix-auth{display:flex;align-items:center;gap:6px;font-size:.8rem;white-space:nowrap}.agenda-matrix-auth input{width:17px;height:17px}
+.agenda-matrix-remove{border:0;background:transparent;color:#b42318;cursor:pointer;font-size:.78rem;padding:3px}.agenda-matrix-notice{padding:11px 14px;border-radius:9px;background:var(--surface-alt,#f1f5f9);margin:12px 0}
+.agenda-matrix-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0}.agenda-matrix-actions button:disabled{opacity:.55;cursor:not-allowed}
+.agenda-matrix-person input,.agenda-matrix-table tbody th input{width:100%;max-width:180px;box-sizing:border-box;padding:6px;border:1px solid var(--border-color,#cbd5e1);border-radius:6px;background:var(--surface,#fff);color:inherit;font:inherit}
+.agenda-matrix-person input+input{font-size:.78rem;font-weight:500}
+
+
+/* Agenda · accesos principales con la misma estética del menú Herramientas */
+#agendaInicio.agenda-menu-options:not(.hidden) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px !important;
+  margin-top: 20px;
+}
+#agendaInicio .agenda-menu-option { min-height: 88px !important; }
+/* Agenda pertenece al nivel FEDERACIÓN: ambos accesos heredan su identidad dorada.
+   Se mantiene el mismo componente visual context-tool-option del menú Herramientas. */
+#agendaInicio .agenda-matrix-icon,
+#agendaInicio .agenda-calendar-icon { background:#F5F0E5 !important; color:#A27A35 !important; }
+#agendaInicio .agenda-menu-option { border-color:var(--nm-principal-border,#d9e1e8); }
+#agendaInicio .context-option-title { text-transform: uppercase; }
+@media (min-width: 760px) {
+  #agendaInicio.agenda-menu-options:not(.hidden) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px !important; }
+  #agendaInicio .agenda-menu-option { min-height: 108px !important; }
+}
+@media (max-width: 520px) {
+  #agendaInicio .agenda-menu-option { min-height: 78px !important; }
+}
+
+/* Agenda: una sola vista activa; .hidden prevalece sobre cualquier display. */
+#agendaCard #agendaInicio.agenda-menu-options.hidden,
+#agendaCard #agendaMatrizAcceso.hidden,
+#agendaCard #agendaUsoAcceso.hidden {
+  display: none !important;
+}
+
+/* Agenda institucional: calendario compartido con responsables diferenciados. */
+.agenda-calendar-toolbar{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0}.agenda-calendar-toolbar strong{min-width:180px;text-align:center;text-transform:capitalize;font-size:1.05rem}
+.agenda-calendar-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:16px;align-items:start}.agenda-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.agenda-calendar-weekday{text-align:center;font-size:.78rem;font-weight:700;color:var(--text-secondary,#64748b);padding:7px 2px}.agenda-calendar-day{min-height:68px;border:1px solid var(--border-color,#d8dee8);border-radius:9px;background:var(--surface,#fff);color:inherit;text-align:left;padding:7px;cursor:pointer}.agenda-calendar-day.is-outside{opacity:.42}.agenda-calendar-day.is-selected{outline:2px solid #a27a35;background:#f8f4eb}.agenda-calendar-day.is-today{border-color:#a27a35}.agenda-calendar-day-number{font-weight:700}.agenda-calendar-dot{display:block;width:7px;height:7px;border-radius:50%;background:#a27a35;margin-top:7px}.agenda-calendar-dot.is-treasury{background:#39745b}.agenda-day-events,.agenda-event-form-panel{padding:14px;border:1px solid var(--border-color,#d8dee8);border-radius:12px;background:var(--surface,#fff)}.agenda-day-events h3,.agenda-event-form-panel h3{margin:0 0 12px;font-size:1rem}.agenda-event-item{padding:10px 0;border-bottom:1px solid var(--border-color,#e1e6ee)}.agenda-event-item:last-child{border-bottom:0}.agenda-event-item strong{display:block}.agenda-event-meta{font-size:.8rem;color:var(--text-secondary,#64748b);margin:4px 0}.agenda-event-tag{display:inline-block;font-size:.72rem;border-radius:20px;padding:3px 8px;background:#f5f0e5;color:#80602b}.agenda-event-tag.treasury{background:#eaf3ee;color:#286044}.agenda-event-item button{margin:6px 6px 0 0}.agenda-event-form-panel{margin-top:16px}.agenda-event-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.agenda-event-form label{display:grid;gap:5px;font-size:.84rem;color:var(--text-secondary,#596579)}.agenda-event-form input,.agenda-event-form select,.agenda-event-form textarea{width:100%;box-sizing:border-box;padding:9px;border:1px solid var(--border-color,#cbd5e1);border-radius:8px;background:var(--surface,#fff);color:inherit;font:inherit}.agenda-form-wide{grid-column:1/-1}.agenda-calendar-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:15px}.agenda-calendar-actions span{font-size:.84rem;color:var(--text-secondary,#64748b)}
+@media(max-width:760px){.agenda-calendar-layout{grid-template-columns:1fr}.agenda-calendar-day{min-height:52px;padding:5px}.agenda-event-form{grid-template-columns:1fr}.agenda-form-wide{grid-column:auto}}
+
+.agenda-event-participants{display:flex;gap:10px;flex-wrap:wrap}.agenda-event-participants label{display:flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid var(--border-color,#d8dee8);border-radius:7px}.agenda-event-participants input{width:auto}
+
+/* Agenda institucional: composición alineada con la referencia aprobada. */
+#agendaCard #agendaUsoAcceso.agenda-uso-vista{padding:0 0 18px!important}
+.agenda-uso-encabezado{padding:0 0 14px;border-bottom:1px solid var(--border-color,#d8dee8)}
+.agenda-uso-kicker{margin:0 0 12px;color:#39766f;font-size:.78rem;letter-spacing:.045em}
+.agenda-uso-encabezado h2{margin:0 0 12px;font-size:1.45rem;color:#263238}
+.agenda-uso-encabezado .socio-step-description{margin:0}
+.agenda-uso-subtitulo{padding:18px 0 4px}
+.agenda-uso-subtitulo h3{margin:0 0 8px;font-size:1rem;color:#35434a}
+.agenda-uso-subtitulo p{margin:0}
+.agenda-uso-barra{display:grid;grid-template-columns:auto minmax(170px,1fr) auto auto;align-items:center;gap:10px;margin:16px 0 10px}
+.agenda-uso-barra .agenda-calendar-toolbar{justify-content:flex-start;gap:10px;margin:0}
+.agenda-uso-barra .agenda-calendar-toolbar strong{min-width:122px;text-align:center;font-size:1rem;color:#303a40}
+.agenda-uso-barra .secondary-button{min-height:44px}
+.agenda-reunion-workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);column-gap:16px;row-gap:14px;align-items:start;margin:0}
+.agenda-calendario-columna{min-width:0}
+.agenda-calendario-columna .agenda-day-events{min-height:72px;margin-bottom:10px;padding:12px 14px}
+.agenda-calendario-columna .agenda-day-events h3{font-size:.84rem;margin:0 0 12px;text-transform:none}
+.agenda-calendario-columna .agenda-day-events p{margin:0;font-size:.78rem}
+.agenda-calendar-grid{gap:5px}
+.agenda-calendar-weekday{padding:7px 2px 5px;font-size:.76rem}
+.agenda-calendar-day{min-height:68px;border-radius:9px;border-color:#2b7775;padding:7px;background:#fff}
+.agenda-calendar-day.is-selected{outline:2px solid #b08a43;outline-offset:0;background:#f8f4eb}
+.agenda-calendar-day.is-outside{border-color:#b9c8c7}
+.agenda-event-form-panel{margin:0;padding:20px;border-radius:14px;min-width:0}
+.agenda-event-form-panel h3{margin:0 0 16px;font-size:.92rem;color:#35434a}
+.agenda-event-form{display:grid;grid-template-columns:1fr;gap:11px}
+.agenda-event-form label{gap:6px;font-size:.8rem}
+.agenda-event-form input,.agenda-event-form select,.agenda-event-form textarea{min-height:41px;padding:10px 12px;border-radius:9px;font-size:.82rem}
+.agenda-event-form textarea{min-height:68px}
+.agenda-event-form .agenda-form-wide{grid-column:1}
+.agenda-event-form .access-button{width:100%;min-height:44px;background:#287f83;border-color:#287f83}
+.agenda-participantes-fila{grid-column:1/-1;min-width:0;padding-top:2px}
+.agenda-participantes-fila>label{display:block;margin:0 0 8px;font-size:.8rem;color:#596579}
+.agenda-event-participants{gap:8px 10px}
+.agenda-event-participants label{display:flex;flex-direction:row;align-items:center;gap:7px;padding:7px 10px;border:1px solid #d8dee8;border-radius:7px;background:#fff;font-size:.72rem;white-space:nowrap}
+.agenda-event-participants input{width:13px;height:13px;margin:0;accent-color:#287f83}
+.agenda-calendar-actions{margin-top:10px}
+.agenda-compromiso-panel{margin-top:14px}
+@media(max-width:900px){.agenda-reunion-workspace{grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr)}.agenda-uso-barra{grid-template-columns:auto 1fr auto;}}
+@media(max-width:700px){.agenda-uso-barra{grid-template-columns:1fr 1fr}.agenda-uso-barra .agenda-calendar-toolbar{grid-column:1/-1;justify-content:center}.agenda-uso-barra #agendaUsoVolver{grid-column:auto}.agenda-reunion-workspace{grid-template-columns:1fr}.agenda-calendar-day{min-height:54px}.agenda-participantes-fila{grid-column:1}.agenda-event-participants label{white-space:normal}}
+
+/* Agenda V3: calendario a ancho completo y creación contextual en ventana flotante. */
+#agendaCard .agenda-calendar-full{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:100%;margin:0;}
+#agendaCard .agenda-calendar-full .agenda-calendar-day{min-height:clamp(76px,8vw,112px);padding:10px;border-radius:10px;}
+#agendaCard .agenda-day-events-full{margin-top:14px;min-height:76px;}
+#agendaCard .agenda-uso-barra{grid-template-columns:auto minmax(170px,1fr) auto auto;}
+#agendaCard .agenda-create-modal{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:22px;}
+#agendaCard .agenda-create-modal.hidden{display:none!important;}
+#agendaCard .agenda-create-modal-backdrop{position:absolute;inset:0;background:rgba(20,30,34,.56);backdrop-filter:blur(2px);}
+#agendaCard .agenda-create-modal-card{position:relative;z-index:1;width:min(820px,calc(100vw - 36px));max-height:calc(100vh - 44px);overflow:auto;background:#fff;border:1px solid #d8dee8;border-radius:16px;box-shadow:0 22px 70px rgba(0,0,0,.28);padding:22px 24px;}
+#agendaCard .agenda-create-modal-header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:14px;border-bottom:1px solid #e2e7e9;margin-bottom:16px;}
+#agendaCard .agenda-create-modal-header h3{margin:0;color:#303a40;font-size:1.2rem;}
+#agendaCard .agenda-modal-date{margin:6px 0 0;color:#69767b;font-size:.84rem;text-transform:capitalize;}
+#agendaCard .agenda-modal-close{width:38px;height:38px;border:1px solid #d8dee8;border-radius:9px;background:#fff;font-size:1.55rem;line-height:1;cursor:pointer;color:#445257;}
+#agendaCard .agenda-modal-form{display:block;margin:0;padding:0;border:0;background:transparent;}
+#agendaCard .agenda-modal-form .agenda-event-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;}
+#agendaCard .agenda-participantes-fila{margin-top:18px;padding-top:14px;border-top:1px solid #e2e7e9;}
+#agendaCard .agenda-participantes-titulo{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;color:#35434a;font-size:.88rem;}
+#agendaCard .agenda-participantes-titulo span,.agenda-participantes-ayuda{font-size:.78rem;color:#68777c;font-weight:400;margin:0;}
+#agendaCard .agenda-event-participants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+#agendaCard .agenda-event-participants .agenda-participante-opcion{display:flex;align-items:flex-start;gap:9px;min-width:0;padding:9px 10px;border:1px solid #d8e0e2;border-radius:9px;background:#fff;white-space:normal;}
+#agendaCard .agenda-event-participants .agenda-participante-opcion.is-definido{border-color:#b99a5b;background:#fbf8f1;}
+#agendaCard .agenda-event-participants .agenda-participante-opcion input{flex:0 0 auto;margin-top:3px;}
+#agendaCard .agenda-participante-datos{display:flex;flex-direction:column;gap:2px;min-width:0;}
+#agendaCard .agenda-participante-datos strong{font-size:.76rem;color:#34434a;}
+#agendaCard .agenda-participante-datos small{font-size:.7rem;color:#68777c;}
+#agendaCard .agenda-participante-datos em{font-size:.65rem;font-style:normal;color:#8a6b31;}
+#agendaCard .agenda-participante-opcion.is-adicional .agenda-participante-datos em{color:#55746a;}
+#agendaCard .agenda-modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #e2e7e9;}
+#agendaCard .agenda-modal-actions .access-button{min-width:190px;}
+body.agenda-modal-open{overflow:hidden;}
+@media(max-width:760px){#agendaCard .agenda-calendar-full .agenda-calendar-day{min-height:58px;padding:6px;}#agendaCard .agenda-create-modal{padding:10px;}#agendaCard .agenda-create-modal-card{width:100%;max-height:calc(100vh - 20px);padding:16px;}#agendaCard .agenda-modal-form .agenda-event-form{grid-template-columns:1fr;}#agendaCard .agenda-modal-form .agenda-form-wide{grid-column:1;}#agendaCard .agenda-event-participants{grid-template-columns:repeat(2,minmax(0,1fr));}#agendaCard .agenda-uso-barra{grid-template-columns:1fr 1fr;}#agendaCard .agenda-uso-barra .agenda-calendar-toolbar{grid-column:1/-1;justify-content:center;}}
+
+
+/* Agenda V4: controles de cambio de mes más visibles y consistentes. */
+#agendaCard .agenda-calendar-toolbar{gap:14px;}
+#agendaCard .agenda-month-nav{display:inline-flex;align-items:center;justify-content:center;flex:0 0 52px;width:52px;height:48px;padding:0;border:1.5px solid #287f83;border-radius:11px;background:#fff;color:#287f83;cursor:pointer;box-shadow:0 1px 2px rgba(25,55,58,.08);transition:background .15s ease,color .15s ease,border-color .15s ease,transform .15s ease;}
+#agendaCard .agenda-month-nav span{display:block;font-family:Arial,sans-serif;font-size:2.45rem;font-weight:500;line-height:.75;margin-top:-4px;}
+#agendaCard .agenda-month-nav:hover{background:#287f83;color:#fff;border-color:#287f83;transform:translateY(-1px);}
+#agendaCard .agenda-month-nav:focus-visible{outline:3px solid rgba(176,138,67,.55);outline-offset:3px;}
+#agendaCard .agenda-month-nav:active{transform:translateY(0);}
+@media(max-width:700px){#agendaCard .agenda-calendar-toolbar{gap:10px;}#agendaCard .agenda-month-nav{flex-basis:46px;width:46px;height:44px;}#agendaCard .agenda-month-nav span{font-size:2.2rem;}}
+
+/* Agenda V5: visor de actividades sobre la grilla y señalización de días ocupados. */
+#agendaCard .agenda-day-events-above{margin:12px 0 14px;padding:13px 16px;border-color:#d7e2e1;background:#fbfcfc;}
+#agendaCard .agenda-day-events-above h3{margin:0 0 8px;font-size:.9rem;text-transform:capitalize;color:#35434a;}
+#agendaCard .agenda-calendar-full .agenda-calendar-day{display:flex;flex-direction:column;align-items:flex-start;gap:5px;}
+#agendaCard .agenda-calendar-status{display:inline-flex;align-items:center;max-width:100%;padding:3px 7px;border-radius:5px;background:#e8f2ef;color:#24645c;font-size:clamp(.58rem,.72vw,.7rem);font-weight:700;line-height:1.15;white-space:nowrap;}
+#agendaCard .agenda-calendar-status.is-treasury{background:#edf3e9;color:#426b3e;}
+#agendaCard .agenda-calendar-day.has-agenda{border-color:#76a7a0;background:#fbfdfc;}
+#agendaCard .agenda-calendar-day.is-selected.has-agenda{background:#f8f4eb;border-color:#b08a43;}
+@media(max-width:600px){#agendaCard .agenda-calendar-status{padding:2px 4px;font-size:.55rem;white-space:normal;}#agendaCard .agenda-day-events-above{padding:10px;}}
+/* V6: el calendario identifica cada reunión por su tipo, no con una etiqueta genérica */
+#agendaCard .agenda-calendar-status{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:3px 4px;white-space:normal;overflow-wrap:anywhere;text-align:left;font-size:clamp(.54rem,.66vw,.66rem);}
+
+/* V7: calendario más legible y visor de actividades compacto. */
+#agendaCard .agenda-calendar-status{font-size:clamp(.64rem,.78vw,.76rem);line-height:1.2;padding:4px 5px;}
+#agendaCard #agendaEventosDia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px;align-items:stretch;}
+#agendaCard .agenda-event-item{min-width:0;margin:0;padding:9px 11px;border:1px solid #e0e7e6;border-radius:9px;background:#fff;display:flex;flex-direction:column;gap:5px;}
+#agendaCard .agenda-event-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+#agendaCard .agenda-event-heading strong{font-size:.88rem;line-height:1.25;min-width:0;}
+#agendaCard .agenda-event-heading .agenda-event-tag{flex:0 0 auto;margin:0;font-size:.67rem;}
+#agendaCard .agenda-event-item .agenda-event-meta{font-size:.73rem;line-height:1.25;margin:0;}
+#agendaCard .agenda-event-people{font-size:.76rem;line-height:1.3;color:#344b50;overflow-wrap:anywhere;}
+#agendaCard .agenda-event-detail{font-size:.74rem;line-height:1.3;margin:0;color:#5d6b70;}
+#agendaCard .agenda-event-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;margin-top:2px;}
+#agendaCard .agenda-event-actions button{margin:0;padding:5px 9px;font-size:.72rem;}
+@media(max-width:600px){#agendaCard .agenda-calendar-status{font-size:.61rem;}#agendaCard #agendaEventosDia{grid-template-columns:1fr;}#agendaCard .agenda-event-item{padding:8px 9px;}}
+
+/* Agenda · vínculo explícito entre la persona parametrizada y su identidad institucional */
+.agenda-matrix-person select{width:100%;max-width:190px;box-sizing:border-box;padding:6px;border:1px solid var(--border-color,#cbd5e1);border-radius:6px;background:var(--surface,#fff);color:inherit;font:inherit;font-size:.76rem}
+
+/* Agenda: código de acceso originado exclusivamente en Mesa Sindical */
+#agendaCard .agenda-meeting-access{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 11px;border:1px solid #d8e3ec;border-left:3px solid #54738b;border-radius:8px;background:#f5f8fa;}
+#agendaCard .agenda-meeting-access-copy{display:flex;flex-direction:column;gap:3px;min-width:0;}
+#agendaCard .agenda-meeting-access-copy strong{font-size:.75rem;color:#38566c;}
+#agendaCard .agenda-meeting-access-copy span{font-size:.78rem;color:#536474;}
+#agendaCard .agenda-meeting-access-copy b{font-size:.92rem;letter-spacing:.09em;color:#203e53;}
+#agendaCard .agenda-copy-code{margin:0;padding:5px 10px;font-size:.72rem;white-space:nowrap;}
+
+/* Distingue recordatorios creados en Agenda de reuniones operativas de Mesa Sindical. */
+#agendaCard .agenda-calendar-status.is-agenda-planned{background:#f6f0e4;color:#785c2e;border-left:3px solid #b08a4b;}
+#agendaCard .agenda-calendar-status.is-mesa-meeting{background:#e8f2ef;color:#24645c;border-left:3px solid #4f8b7c;}
+#agendaCard .agenda-meeting-planned{border-left-color:#b08a4b;background:#faf7f0;}
+#agendaCard .agenda-meeting-planned .agenda-meeting-access-copy strong{color:#785c2e;}
+
+
+/* Iconografía explícita de las opciones de Archivo Sindical y Federativo. */
+#archivoSindicalCard .socio-option-button::before,
+#archivoFederativoCard .socio-option-button::before {
+  display: none !important;
+  content: none !important;
+}
+#archivoSindicalCard .socio-option-button,
+#archivoFederativoCard .socio-option-button {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0, 1fr) !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+  row-gap: 4px !important;
+}
+#archivoSindicalCard .archivo-menu-icon,
+#archivoFederativoCard .archivo-menu-icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: block !important;
+  width: 38px !important;
+  height: 38px !important;
+  object-fit: contain !important;
+  align-self: center;
+}
+#archivoSindicalCard .socio-option-button > strong,
+#archivoFederativoCard .socio-option-button > strong {
+  grid-column: 2;
+  grid-row: 1;
+}
+#archivoSindicalCard .socio-option-button > span:not(.unused-icon),
+#archivoFederativoCard .socio-option-button > span:not(.unused-icon) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+
+/* Archivo Sindical y Federativo: opciones en dos columnas, sin afectar otros menús. */
+#archivoSindicalCard #archivoSindicalMenu,
+#archivoFederativoCard #archivoFederativoMenu {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch;
+  gap: 12px !important;
+}
+#archivoSindicalCard #archivoSindicalMenu > .socio-option-button,
+#archivoFederativoCard #archivoFederativoMenu > .socio-option-button {
+  min-width: 0;
+  width: 100%;
+}
+
+
+/* Identidad cromática uniforme de Herramientas Sindicales.
+   Cada icono de las opciones del contexto Sindicato adopta el verde institucional. */
+html[data-neomec-context="SINDICATO"] #contextToolsCard .context-tool-option .context-option-icon,
+body[data-neomec-context="SINDICATO"] #contextToolsCard .context-tool-option .context-option-icon {
+  background-color: #E8F3EF !important;
+  color: #37836B !important;
+}
+html[data-neomec-context="SINDICATO"] #contextToolsCard .context-tool-option .context-option-icon svg,
+body[data-neomec-context="SINDICATO"] #contextToolsCard .context-tool-option .context-option-icon svg {
+  stroke: #37836B !important;
+}
+html[data-neomec-context="SINDICATO"] #contextToolsCard .context-tool-option .context-option-icon-image,
+body[data-neomec-context="SINDICATO"] #contextToolsCard .context-tool-option .context-option-icon-image {
+  filter: brightness(0) saturate(100%) invert(43%) sepia(17%) saturate(1002%) hue-rotate(108deg) brightness(91%) contrast(88%) !important;
+}
+
+/* Gestión de Sindicatos: iconos nominales del catálogo institucional.
+   Los cuatro accesos pertenecen al contexto Federación y comparten su color ocre. */
+#federacionSociosCard #federacionSociosStartOptions .socio-option-button {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0, 1fr) !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  justify-content: start !important;
+  gap: 4px 12px !important;
+  text-align: left !important;
+  padding: 13px 15px !important;
+}
+#federacionSociosCard #federacionSociosStartOptions .socio-option-button::before {
+  content: "" !important;
+  display: block !important;
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+  width: 38px !important;
+  height: 38px !important;
+  background: url("../assets/iconos/contextual/sindicato.png") center / contain no-repeat !important;
+  filter: brightness(0) saturate(100%) invert(49%) sepia(27%) saturate(747%) hue-rotate(2deg) brightness(91%) contrast(89%) !important;
+}
+#federacionSociosCard #federacionSociosStartOptions #federacionSindicatoListChoiceButton::before {
+  background-image: url("../assets/iconos/contextual/sindicato.png") !important;
+}
+#federacionSociosCard #federacionSociosStartOptions #federacionSindicatoNewChoiceButton::before {
+  background-image: url("../assets/iconos/contextual/consultar socios.png") !important;
+}
+#federacionSociosCard #federacionSociosStartOptions #federacionBaseConfigDirect::before {
+  background-image: url("../assets/iconos/contextual/base de datos.png") !important;
+}
+#federacionSociosCard #federacionSociosStartOptions #federacionBasePivotDirect::before {
+  background-image: url("../assets/iconos/contextual/utilidad base de datos.png") !important;
+}
+#federacionSociosCard #federacionSociosStartOptions .socio-option-button > strong {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  min-width: 0;
+}
+#federacionSociosCard #federacionSociosStartOptions .socio-option-button > span {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  min-width: 0;
+  margin-top: 0 !important;
+}
+
+/* Archivo Sindical y Federativo: tintado del ICONO por nivel.
+   Los fondos, bordes, textos y estados de los botones conservan su estilo original. */
+html[data-neomec-context="PERSONA"] #archivoSindicalCard #archivoSindicalMenu .archivo-menu-icon,
+body[data-neomec-context="PERSONA"] #archivoSindicalCard #archivoSindicalMenu .archivo-menu-icon {
+  filter: brightness(0) saturate(100%) invert(40%) sepia(17%) saturate(1574%) hue-rotate(171deg) brightness(91%) contrast(88%) !important;
+}
+html[data-neomec-context="SINDICATO"] #archivoSindicalCard #archivoSindicalMenu .archivo-menu-icon,
+body[data-neomec-context="SINDICATO"] #archivoSindicalCard #archivoSindicalMenu .archivo-menu-icon {
+  filter: brightness(0) saturate(100%) invert(43%) sepia(17%) saturate(1002%) hue-rotate(108deg) brightness(91%) contrast(88%) !important;
+}
+html[data-neomec-context="FEDERACION"] #archivoFederativoCard #archivoFederativoMenu .archivo-menu-icon,
+html[data-neomec-context="FEDERACION"] #archivoFederativoCard #archivoFederativoMenu .socio-option-image,
+body[data-neomec-context="FEDERACION"] #archivoFederativoCard #archivoFederativoMenu .archivo-menu-icon,
+body[data-neomec-context="FEDERACION"] #archivoFederativoCard #archivoFederativoMenu .socio-option-image {
+  filter: brightness(0) saturate(100%) invert(49%) sepia(27%) saturate(747%) hue-rotate(2deg) brightness(91%) contrast(89%) !important;
+}
+
+/* Administración de Actas: en estado seleccionado, el icono debe igualar
+   el color del texto para conservar contraste sobre el fondo activo. */
+#administracionActasCard .neomec-actas-nav-card.is-active .neomec-actas-nav-icon,
+#administracionActasCard .neomec-actas-nav-card[aria-pressed="true"] .neomec-actas-nav-icon,
+#administracionActasCard .neomec-actas-nav-card.is-active::before,
+#administracionActasCard .neomec-actas-nav-card[aria-pressed="true"]::before {
+  filter: brightness(0) invert(1) !important;
+}
+
+
+/* Archivo Federativo: al entrar a una opción, mostrarla como pantalla independiente. */
+#archivoFederativoCard.vista-detalle-activa > .access-content > .mesa-historial-kicker,
+#archivoFederativoCard.vista-detalle-activa > .access-content > #archivoFederativoTitle,
+#archivoFederativoCard.vista-detalle-activa > .access-content > .access-description,
+#archivoFederativoCard.vista-detalle-activa > .access-content > #archivoFederativoMenu,
+#archivoFederativoCard.vista-detalle-activa > .access-content > #archivoFederativoMessage,
+#archivoFederativoCard.vista-detalle-activa > .access-footer {
+  display: none !important;
+}
+#archivoFederativoCard.vista-detalle-activa > .access-content > #archivoFederativoDetalle {
+  display: block !important;
+  margin-top: 0 !important;
+  border-top: 0 !important;
+  padding-top: 0 !important;
+}
+/* Navegación directa del calendario de Agenda */
+#agendaCard .agenda-navegacion-directa{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:11px 13px;margin:0 0 14px;border:1px solid var(--border-color,#d8dee8);border-radius:11px;background:var(--surface-alt,#f8fafc)}
+#agendaCard .agenda-eventos-nav{display:flex;align-items:center;gap:10px;min-width:230px}
+#agendaCard .agenda-eventos-nav span{font-size:.82rem;font-weight:600;color:#35434a;min-width:170px;text-align:center}
+#agendaCard .agenda-month-nav:disabled{opacity:.35;cursor:not-allowed}
+#agendaCard .agenda-ir-fecha{display:grid;grid-template-columns:auto minmax(130px,165px) auto;align-items:center;gap:8px}
+#agendaCard .agenda-ir-fecha label{font-size:.8rem;font-weight:600;color:#35434a}
+#agendaCard .agenda-ir-fecha input{width:100%;min-height:38px;box-sizing:border-box;padding:8px 10px;border:1px solid var(--border-color,#cbd5e1);border-radius:8px;background:#fff;color:inherit;font:inherit}
+#agendaCard .agenda-ir-fecha small{grid-column:2/-1;font-size:.7rem;color:var(--text-secondary,#64748b)}
+@media(max-width:700px){#agendaCard .agenda-navegacion-directa{align-items:stretch}#agendaCard .agenda-eventos-nav{justify-content:space-between}#agendaCard .agenda-ir-fecha{grid-template-columns:1fr 1fr}#agendaCard .agenda-ir-fecha label{grid-column:1/-1}#agendaCard .agenda-ir-fecha input{grid-column:1}#agendaCard .agenda-ir-fecha button{grid-column:2}#agendaCard .agenda-ir-fecha small{grid-column:1/-1}}
+
+
+/* Agenda: barra de navegación unificada, alineada con el diseño de referencia. */
+#agendaCard .agenda-uso-barra.agenda-toolbar-unificada{
+  display:flex;align-items:center;gap:14px;flex-wrap:nowrap;width:100%;box-sizing:border-box;
+  margin:14px 0 16px;padding:0;border:0;background:transparent;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-mes-grupo{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 446px;
+  min-width:0;height:44px;margin:0;padding:0 14px;border:1px solid #d5dadd;border-radius:12px;background:#fff;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-mes-grupo strong{
+  flex:1;min-width:0;text-align:center;color:#303a40;font-size:1rem;font-weight:700;text-transform:capitalize;white-space:nowrap;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-month-nav{
+  flex:0 0 52px;width:52px;height:34px;border:1.4px solid #287f83;border-radius:12px;background:#fff;color:#287f83;box-shadow:none;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-month-nav span{font-size:2rem;line-height:.7;margin-top:-3px}
+#agendaCard .agenda-toolbar-unificada .agenda-eventos-nav{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex:0 0 94px;min-width:94px;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-event-nav-btn{flex-basis:52px;width:52px;height:34px;border-color:#d94a55;color:#d94a55}
+#agendaCard .agenda-toolbar-unificada .agenda-event-nav-btn:hover{background:#d94a55;border-color:#d94a55;color:#fff}
+#agendaCard .agenda-toolbar-unificada .agenda-evento-posicion-oculta,
+#agendaCard .agenda-toolbar-unificada .agenda-ayuda-oculta{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#agendaCard .agenda-toolbar-unificada .agenda-ir-fecha{
+  display:flex;align-items:center;gap:8px;flex:0 0 auto;margin:0;padding:0;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-ir-fecha input{
+  width:148px;min-width:148px;height:44px;box-sizing:border-box;padding:0 14px;border:1px solid #d5dadd;border-radius:12px;background:#fff;color:#35434a;font-size:.84rem;text-align:center;
+}
+#agendaCard .agenda-toolbar-unificada .secondary-button{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;height:44px;padding:0 18px;border:1px solid #d5dadd;border-radius:12px;background:#fff;color:#287f83;white-space:nowrap;font-size:.82rem;
+}
+#agendaCard .agenda-toolbar-unificada #agendaUsoVolver{flex:0 0 auto}
+@media(max-width:1050px){
+ #agendaCard .agenda-uso-barra.agenda-toolbar-unificada{flex-wrap:wrap;gap:9px}
+ #agendaCard .agenda-toolbar-unificada .agenda-mes-grupo{flex:1 1 390px}
+}
+@media(max-width:620px){
+ #agendaCard .agenda-uso-barra.agenda-toolbar-unificada{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ #agendaCard .agenda-toolbar-unificada .agenda-mes-grupo{grid-column:1/-1;flex-basis:auto;width:100%;box-sizing:border-box}
+ #agendaCard .agenda-toolbar-unificada .agenda-eventos-nav{grid-column:1/-1;justify-content:center}
+ #agendaCard .agenda-toolbar-unificada .agenda-ir-fecha{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto}
+ #agendaCard .agenda-toolbar-unificada .agenda-ir-fecha input{width:100%;min-width:0}
+}
+
+
+/* Agenda: distribución ajustada a la captura de referencia.
+   Los cuatro controles de navegación quedan dentro del mismo grupo visual. */
+#agendaCard .agenda-uso-barra.agenda-toolbar-unificada{
+  display:flex !important;
+  flex-flow:row nowrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:14px !important;
+  width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  margin:14px 0 16px !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-mes-grupo{
+  display:flex !important;
+  flex:0 0 446px !important;
+  width:446px !important;
+  min-width:446px !important;
+  height:46px !important;
+  box-sizing:border-box !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:10px !important;
+  margin:0 !important;
+  padding:0 14px !important;
+  border:1px solid #d5dadd !important;
+  border-radius:12px !important;
+  background:#fff !important;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-mes-grupo > .agenda-month-nav{
+  flex:0 0 52px !important;
+  width:52px !important;
+  height:34px !important;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-mes-grupo > strong{
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  text-align:center !important;
+  white-space:nowrap !important;
+  font-size:1rem !important;
+  font-weight:700 !important;
+  color:#303a40 !important;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-eventos-nav{
+  display:flex !important;
+  flex:0 0 116px !important;
+  width:116px !important;
+  min-width:116px !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:8px !important;
+  margin:0 !important;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-evento-posicion-oculta{
+  position:absolute !important;
+  width:1px !important;height:1px !important;padding:0 !important;margin:-1px !important;
+  overflow:hidden !important;clip:rect(0,0,0,0) !important;white-space:nowrap !important;border:0 !important;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-event-nav-btn{
+  flex:0 0 52px !important;
+  width:52px !important;
+  height:34px !important;
+  border:1.4px solid #d94a55 !important;
+  border-radius:12px !important;
+  background:#fff !important;
+  color:#d94a55 !important;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-ir-fecha{
+  display:flex !important;
+  flex:0 0 246px !important;
+  width:246px !important;
+  min-width:246px !important;
+  align-items:center !important;
+  gap:16px !important;
+  margin:0 !important;padding:0 !important;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-ir-fecha input{
+  flex:0 0 148px !important;
+  width:148px !important;min-width:148px !important;
+  height:44px !important;box-sizing:border-box !important;
+  padding:0 12px !important;border:1px solid #d5dadd !important;
+  border-radius:12px !important;background:#fff !important;
+  text-align:center !important;font-size:.84rem !important;
+}
+#agendaCard .agenda-toolbar-unificada .agenda-ir-fecha button{
+  flex:0 0 82px !important;
+  width:82px !important;min-width:82px !important;
+  height:44px !important;min-height:44px !important;
+  padding:0 8px !important;white-space:nowrap !important;
+}
+#agendaCard .agenda-toolbar-unificada #agendaUsoVolver{
+  display:inline-flex !important;
+  flex:0 0 130px !important;
+  width:130px !important;min-width:130px !important;
+  height:44px !important;min-height:44px !important;
+  box-sizing:border-box !important;padding:0 10px !important;
+  white-space:nowrap !important;
+}
+@media(max-width:1100px){
+  #agendaCard .agenda-uso-barra.agenda-toolbar-unificada{
+    flex-wrap:wrap !important;
+    row-gap:10px !important;
+  }
+  #agendaCard .agenda-toolbar-unificada .agenda-mes-grupo{
+    flex:1 1 446px !important;
+  }
+}
+@media(max-width:620px){
+  #agendaCard .agenda-uso-barra.agenda-toolbar-unificada{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+    gap:9px !important;
+  }
+  #agendaCard .agenda-toolbar-unificada .agenda-mes-grupo{
+    grid-column:1/-1 !important;
+    flex:none !important;width:100% !important;min-width:0 !important;
+    gap:6px !important;padding:0 8px !important;
+  }
+  #agendaCard .agenda-toolbar-unificada .agenda-mes-grupo > .agenda-month-nav,
+  #agendaCard .agenda-toolbar-unificada .agenda-event-nav-btn{
+    flex:0 0 38px !important;width:38px !important;
+  }
+  #agendaCard .agenda-toolbar-unificada .agenda-eventos-nav{
+    flex:0 0 82px !important;width:82px !important;min-width:82px !important;gap:6px !important;
+  }
+  #agendaCard .agenda-toolbar-unificada .agenda-ir-fecha{
+    grid-column:1/-1 !important;display:grid !important;
+    grid-template-columns:minmax(0,1fr) 82px !important;
+    width:100% !important;min-width:0 !important;flex:none !important;
+  }
+  #agendaCard .agenda-toolbar-unificada .agenda-ir-fecha input{
+    width:100% !important;min-width:0 !important;flex:none !important;
+  }
+  #agendaCard .agenda-toolbar-unificada .agenda-ir-fecha button{
+    width:82px !important;min-width:82px !important;flex:none !important;
+  }
+  #agendaCard .agenda-toolbar-unificada #agendaUsoVolver{
+    width:100% !important;min-width:0 !important;max-width:none !important;
+    flex:none !important;padding:0 7px !important;font-size:.76rem !important;
+  }
+}
+
+/* V99: acciones de creación junto a la fecha del visor existente; calendario y actividades conservan su ubicación original. */
+#agendaCard .agenda-day-events-above{margin:12px 0 14px;padding:13px 16px;border-color:#d7e2e1;background:#fbfcfc;}
+#agendaCard .agenda-day-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px;}
+#agendaCard .agenda-day-header h3{margin:0;font-size:.95rem;text-transform:capitalize;color:#35434a;}
+#agendaCard .agenda-day-events-above #agendaEventosDia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px;align-items:stretch;}
+#agendaCard .agenda-calendar-day-cell{box-sizing:border-box;min-width:0;min-height:clamp(76px,8vw,112px);padding:8px;border:1px solid var(--border-color,#d8dee8);border-radius:10px;background:var(--surface,#fff);display:flex;flex-direction:column;align-items:stretch;gap:4px;}
+#agendaCard .agenda-calendar-day-cell.is-outside{opacity:.42;}
+#agendaCard .agenda-calendar-day-cell.is-today{border-color:#a27a35;}
+#agendaCard .agenda-calendar-day-cell.has-agenda{border-color:#76a7a0;background:#fbfdfc;}
+#agendaCard .agenda-calendar-day-cell.is-selected{outline:2px solid #a27a35;background:#f8f4eb;opacity:1;}
+#agendaCard .agenda-calendar-date{align-self:flex-start;min-width:28px;min-height:26px;padding:2px 5px;border:0;border-radius:6px;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;}
+#agendaCard .agenda-calendar-date:focus-visible{outline:2px solid #287f83;outline-offset:2px;}
+#agendaCard .agenda-calendar-day-number{font-weight:800;}
+#agendaCard .agenda-calendar-status{display:block;width:100%;box-sizing:border-box;margin-top:2px;padding:4px 5px;border:0;border-radius:5px;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:clamp(.58rem,.68vw,.72rem);line-height:1.2;cursor:pointer;}
+#agendaCard .agenda-calendar-status.is-treasury{background:#edf3e9;color:#426b3e;}
+#agendaCard .agenda-calendar-status.is-mesa-meeting{background:#e9eef8;color:#36557e;}
+#agendaCard .agenda-calendar-status.is-agenda-planned{background:#e8f2ef;color:#24645c;}
+#agendaCard .agenda-uso-barra.agenda-toolbar-unificada{display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:14px 0 16px!important;padding:0!important;border:0!important;background:transparent!important;}
+#agendaCard .agenda-toolbar-unificada .agenda-mes-grupo{display:flex!important;flex:1 1 390px!important;width:auto!important;min-width:320px!important;height:46px!important;box-sizing:border-box!important;align-items:center!important;justify-content:space-between!important;gap:9px!important;margin:0!important;padding:0 12px!important;border:1px solid #d5dadd!important;border-radius:12px!important;background:#fff!important;}
+#agendaCard .agenda-toolbar-unificada .agenda-mes-grupo>.agenda-month-nav{flex:0 0 46px!important;width:46px!important;height:36px!important;}
+#agendaCard .agenda-toolbar-unificada .agenda-mes-grupo>strong{flex:1 1 auto!important;min-width:0!important;margin:0!important;text-align:center!important;white-space:nowrap!important;font-size:1rem!important;font-weight:700!important;color:#303a40!important;}
+#agendaCard .agenda-toolbar-unificada .agenda-eventos-nav{display:flex!important;flex:0 0 100px!important;width:100px!important;min-width:100px!important;align-items:center!important;justify-content:space-between!important;gap:7px!important;margin:0!important;}
+#agendaCard .agenda-toolbar-unificada .agenda-event-nav-btn{flex:0 0 44px!important;width:44px!important;height:36px!important;border:1.4px solid #d94a55!important;border-radius:10px!important;background:#fff!important;color:#d94a55!important;}
+#agendaCard .agenda-toolbar-unificada .agenda-ir-fecha{display:flex!important;flex:0 1 246px!important;width:auto!important;min-width:220px!important;align-items:center!important;gap:8px!important;margin:0!important;padding:0!important;}
+#agendaCard .agenda-toolbar-unificada .agenda-ir-fecha input{flex:1 1 148px!important;width:148px!important;min-width:110px!important;height:44px!important;box-sizing:border-box!important;padding:0 10px!important;border:1px solid #d5dadd!important;border-radius:10px!important;background:#fff!important;text-align:center!important;font-size:.84rem!important;}
+#agendaCard .agenda-toolbar-unificada .agenda-ir-fecha button,#agendaCard .agenda-toolbar-unificada #agendaUsoVolver{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-height:44px!important;height:44px!important;padding:0 14px!important;border:1px solid #d5dadd!important;border-radius:10px!important;background:#fff!important;color:#287f83!important;white-space:nowrap!important;font-size:.82rem!important;}
+#agendaCard .agenda-toolbar-unificada #agendaUsoVolver{min-width:120px!important;}
+@media(max-width:700px){#agendaCard .agenda-day-header{align-items:flex-start;}#agendaCard .agenda-uso-barra.agenda-toolbar-unificada{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:9px!important;}#agendaCard .agenda-toolbar-unificada .agenda-mes-grupo{grid-column:1/-1!important;min-width:0!important;width:100%!important;gap:5px!important;padding:0 7px!important;}#agendaCard .agenda-toolbar-unificada .agenda-mes-grupo>.agenda-month-nav{flex-basis:38px!important;width:38px!important;}#agendaCard .agenda-toolbar-unificada .agenda-eventos-nav{flex-basis:82px!important;width:82px!important;min-width:82px!important;gap:5px!important;}#agendaCard .agenda-toolbar-unificada .agenda-event-nav-btn{flex-basis:36px!important;width:36px!important;}#agendaCard .agenda-toolbar-unificada .agenda-ir-fecha{grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(0,1fr) 92px!important;width:100%!important;min-width:0!important;}#agendaCard .agenda-toolbar-unificada .agenda-ir-fecha input{width:100%!important;min-width:0!important;}#agendaCard .agenda-toolbar-unificada .agenda-ir-fecha button{width:92px!important;padding:0 7px!important;}#agendaCard .agenda-toolbar-unificada #agendaUsoVolver{grid-column:2!important;width:100%!important;min-width:0!important;padding:0 8px!important;}}
+
+
+/* V100: acciones breves dentro de la casilla del día seleccionado. */
+#agendaCard .agenda-calendar-day-cell .agenda-day-create-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px;width:100%;margin:1px 0 2px;}
+#agendaCard .agenda-calendar-day-cell .agenda-day-create-button{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-width:0;min-height:22px;padding:2px 5px;border:1px solid #287f83;border-radius:5px;background:#eef6f5;color:#24645c;font-size:clamp(.55rem,.64vw,.68rem);font-weight:700;line-height:1.1;white-space:nowrap;cursor:pointer;}
+#agendaCard .agenda-calendar-day-cell .agenda-day-create-button.is-treasury{border-color:#7b9b77;background:#f2f7ef;color:#35603b;}
+#agendaCard .agenda-calendar-day-cell .agenda-day-create-button:hover{filter:brightness(.96);}
+#agendaCard .agenda-calendar-day-cell .agenda-day-create-button:focus-visible{outline:2px solid #287f83;outline-offset:2px;}
+@media(max-width:600px){#agendaCard .agenda-calendar-day-cell .agenda-day-create-actions{gap:3px;}#agendaCard .agenda-calendar-day-cell .agenda-day-create-button{min-height:20px;padding:2px 4px;font-size:.54rem;}}
+
+
+/* V101: acciones verticales y legibles dentro del día seleccionado. */
+#agendaCard .agenda-calendar-day-cell .agenda-day-create-actions{
+  display:flex;
+  flex-direction:column;
+  flex-wrap:nowrap;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:4px;
+  width:100%;
+  margin:4px 0 2px;
+}
+#agendaCard .agenda-calendar-day-cell .agenda-day-create-button{
+  display:flex;
+  width:100%;
+  min-width:0;
+  min-height:32px;
+  padding:6px 4px;
+  border:1px solid #287f83;
+  border-radius:5px;
+  background:#eef6f5;
+  color:#24645c;
+  font-size:.88rem;
+  font-weight:800;
+  line-height:1.2;
+  white-space:normal;
+  text-align:center;
+  cursor:pointer;
+}
+#agendaCard .agenda-calendar-day-cell .agenda-day-create-button.is-treasury{
+  border-color:#7b9b77;
+  background:#f2f7ef;
+  color:#35603b;
+}
+#agendaCard .agenda-calendar-day-cell .agenda-calendar-day-number{
+  display:inline-block;
+  font-size:1rem;
+  line-height:1.2;
+  font-weight:800;
+}
+#agendaCard .agenda-calendar-day-cell .agenda-calendar-date{
+  min-width:32px;
+  min-height:30px;
+  padding:3px 6px;
+}
+@media(max-width:700px){
+  #agendaCard .agenda-calendar-day-cell .agenda-day-create-button{
+    min-height:30px;
+    padding:5px 3px;
+    font-size:.78rem;
+    font-weight:800;
+  }
+  #agendaCard .agenda-calendar-day-cell .agenda-calendar-day-number{font-size:.95rem;}
+}
+
+
+/* V103: hover informativo en el numero; la seleccion y las acciones solo se activan al hacer clic. */
+#agendaCard .agenda-calendar-date .agenda-calendar-day-number{display:inline-block;transition:color .14s ease,transform .14s ease,font-weight .14s ease;transform-origin:left center;}
+#agendaCard .agenda-calendar-date:hover .agenda-calendar-day-number{color:#c62828;font-weight:900;transform:scale(1.38);}
+#agendaCard .agenda-calendar-date:active .agenda-calendar-day-number{color:#a61f1f;}
+
+/* V113: identificación visual del evento activo al navegar con las flechas. */
+#agendaCard .agenda-event-item.is-current-event{border:2px solid #a27a35;background:#fbf8f0;box-shadow:0 0 0 2px rgba(162,122,53,.10);}
+
+
+/* Acceso permanente a la WEB comercial: viaja junto a la cabecera compartida
+   cuando NEOMEC cambia entre sus pantallas. */
+.neomec-global-actions .neomec-home-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  min-height:34px;
+  box-sizing:border-box;
+  padding:8px 11px;
+  border:1px solid rgba(255,255,255,.48);
+  border-radius:9px;
+  color:#f5f8f6 !important;
+  background:rgba(255,255,255,.055);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.2;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .16s ease,border-color .16s ease;
+}
+.neomec-global-actions .neomec-home-link:hover {
+  background:rgba(255,255,255,.14);
+  border-color:#a4b6ad;
+}
+.neomec-global-actions .neomec-home-link:focus-visible {
+  outline:2px solid var(--nm-principal-color-9bcbcc);
+  outline-offset:3px;
+}
+@media(max-width:520px) {
+  .neomec-global-actions .neomec-home-link {
+    min-height:30px;
+    padding:7px 8px;
+    font-size:10px;
+  }
+}
+@media(max-width:380px) {
+  .neomec-global-actions .neomec-home-link {
+    padding:6px 6px;
+    font-size:9px;
+  }
+}
