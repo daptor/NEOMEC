@@ -1137,7 +1137,7 @@ function crearIconoNavegacion(tipo) {
     return span;
 }
 
-// Muro de Instagram de la Federación: publicaciones públicas incrustadas oficialmente.
+// Muro de Instagram de la Federación: enlaces externos a publicaciones públicas.
 const NEOMEC_INSTAGRAM_PUBLICACIONES = [
     "https://www.instagram.com/p/Df8HI1hSkWP/",
     "https://www.instagram.com/p/DfFe-4JGzJr/",
@@ -1149,92 +1149,98 @@ const NEOMEC_INSTAGRAM_PUBLICACIONES = [
     "https://www.instagram.com/p/DYf-ZbuDaUB/"
 ];
 
-function cargarScriptEmbedsInstagramNEOMEC() {
-    if (window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === "function") {
-        window.instgrm.Embeds.process();
-        return Promise.resolve();
-    }
-    if (window.NEOMEC_INSTAGRAM_EMBED_PROMISE) return window.NEOMEC_INSTAGRAM_EMBED_PROMISE;
-
-    window.NEOMEC_INSTAGRAM_EMBED_PROMISE = new Promise(function(resolve, reject) {
-        const existente = document.querySelector('script[data-neomec-instagram-embed="true"]');
-        const script = existente || document.createElement("script");
-        let finalizado = false;
-        const completar = function(error) {
-            if (finalizado) return;
-            finalizado = true;
-            if (error) reject(error);
-            else resolve();
-        };
-        script.addEventListener("load", function() { completar(); }, { once: true });
-        script.addEventListener("error", function() { completar(new Error("No se pudo cargar el visor oficial de Instagram.")); }, { once: true });
-        if (!existente) {
-            script.async = true;
-            script.src = "https://www.instagram.com/embed.js";
-            script.dataset.neomecInstagramEmbed = "true";
-            document.head.appendChild(script);
-        } else if (window.instgrm && window.instgrm.Embeds) {
-            completar();
-        }
-    });
-    return window.NEOMEC_INSTAGRAM_EMBED_PROMISE;
-}
-
 function prepararMuroInstagramNEOMEC() {
     const contenedor = document.getElementById("neomecInstagramPosts");
     if (!contenedor) return;
     contenedor.replaceChildren();
 
+    const botonAnterior = document.getElementById("neomecInstagramPrev");
+    const botonSiguiente = document.getElementById("neomecInstagramNext");
+    const actualizarFlechas = function() {
+        if (!botonAnterior || !botonSiguiente) return;
+        const maximo = Math.max(0, contenedor.scrollWidth - contenedor.clientWidth);
+        botonAnterior.disabled = contenedor.scrollLeft <= 2;
+        botonSiguiente.disabled = contenedor.scrollLeft >= maximo - 2;
+    };
+
+    if (botonAnterior && botonSiguiente && contenedor.dataset.carouselReady !== "true") {
+        botonAnterior.addEventListener("click", function() {
+            const tarjeta = contenedor.querySelector(".neomec-instagram-post");
+            const paso = tarjeta ? tarjeta.getBoundingClientRect().width + 16 : contenedor.clientWidth * 0.85;
+            contenedor.scrollBy({ left: -paso * 3, behavior: "smooth" });
+        });
+        botonSiguiente.addEventListener("click", function() {
+            const tarjeta = contenedor.querySelector(".neomec-instagram-post");
+            const paso = tarjeta ? tarjeta.getBoundingClientRect().width + 16 : contenedor.clientWidth * 0.85;
+            contenedor.scrollBy({ left: paso * 3, behavior: "smooth" });
+        });
+        contenedor.addEventListener("scroll", actualizarFlechas, { passive: true });
+        contenedor.addEventListener("keydown", function(evento) {
+            if (evento.key === "ArrowLeft") {
+                evento.preventDefault(); botonAnterior.click();
+            } else if (evento.key === "ArrowRight") {
+                evento.preventDefault(); botonSiguiente.click();
+            }
+        });
+        window.addEventListener("resize", actualizarFlechas);
+        if (typeof ResizeObserver !== "undefined") {
+            const observador = new ResizeObserver(actualizarFlechas);
+            observador.observe(contenedor);
+        }
+        contenedor.dataset.carouselReady = "true";
+    }
+
     NEOMEC_INSTAGRAM_PUBLICACIONES.forEach(function(url, indice) {
         const tarjeta = document.createElement("article");
         tarjeta.className = "neomec-instagram-post";
 
-        const numero = document.createElement("span");
-        numero.className = "neomec-instagram-post__number";
-        numero.textContent = "PUBLICACIÓN " + String(indice + 1).padStart(2, "0");
-
         const insercion = document.createElement("blockquote");
-        insercion.className = "instagram-media";
+        insercion.className = "instagram-media neomec-instagram-embed";
         insercion.setAttribute("data-instgrm-permalink", url);
         insercion.setAttribute("data-instgrm-version", "14");
-        insercion.style.cssText = "background:#fff;border:0;border-radius:12px;box-shadow:none;margin:0 auto;max-width:540px;min-width:280px;padding:0;width:calc(100% - 2px);";
+        insercion.setAttribute("aria-label", "Publicación " + (indice + 1) + " de Instagram");
 
-        const enlace = document.createElement("a");
-        enlace.href = url;
-        enlace.target = "_blank";
-        enlace.rel = "noopener noreferrer";
-        enlace.textContent = "Ver esta publicación en Instagram";
-        insercion.appendChild(enlace);
-
-        const respaldo = document.createElement("p");
-        respaldo.className = "neomec-instagram-post__fallback";
-        respaldo.hidden = true;
-        respaldo.append("No se pudo mostrar esta publicación aquí. ");
         const enlaceRespaldo = document.createElement("a");
         enlaceRespaldo.href = url;
         enlaceRespaldo.target = "_blank";
         enlaceRespaldo.rel = "noopener noreferrer";
-        enlaceRespaldo.textContent = "Abrir en Instagram";
-        respaldo.appendChild(enlaceRespaldo);
+        enlaceRespaldo.textContent = "Ver esta publicación en Instagram";
+        insercion.appendChild(enlaceRespaldo);
 
-        tarjeta.append(numero, insercion, respaldo);
+        const pie = document.createElement("a");
+        pie.className = "neomec-instagram-post__fallback";
+        pie.href = url;
+        pie.target = "_blank";
+        pie.rel = "noopener noreferrer";
+        pie.textContent = "Abrir en Instagram ↗";
+        pie.setAttribute("aria-label", "Abrir publicación " + (indice + 1) + " en Instagram");
+
+        tarjeta.append(insercion, pie);
         contenedor.appendChild(tarjeta);
-        window.setTimeout(function() {
-            if (insercion.isConnected && !insercion.querySelector("iframe")) respaldo.hidden = false;
-        }, 15000);
     });
 
-    cargarScriptEmbedsInstagramNEOMEC().then(function() {
+    const procesarEmbeds = function() {
         if (window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === "function") {
             window.instgrm.Embeds.process();
         }
-    }).catch(function() {
-        contenedor.querySelectorAll(".neomec-instagram-post__fallback").forEach(function(mensaje) {
-            mensaje.hidden = false;
-        });
-    });
+        actualizarFlechas();
+    };
+    const scriptExistente = document.getElementById("neomecInstagramEmbedScript");
+    if (window.instgrm && window.instgrm.Embeds) {
+        procesarEmbeds();
+    } else if (scriptExistente) {
+        scriptExistente.addEventListener("load", procesarEmbeds, { once: true });
+    } else {
+        const script = document.createElement("script");
+        script.id = "neomecInstagramEmbedScript";
+        script.async = true;
+        script.src = "https://www.instagram.com/embed.js";
+        script.onload = procesarEmbeds;
+        script.onerror = actualizarFlechas;
+        document.body.appendChild(script);
+    }
+    actualizarFlechas();
 }
-
 function prepararContextosDisponibles() {
     const contextOptions = document.getElementById("contextOptions");
     if (!contextOptions) {
