@@ -3769,45 +3769,51 @@ a { color: var(--neo-green) !important; }
 @media(max-width:560px){#sociosCard .socio-config-field-row{grid-template-columns:minmax(0,1fr)}#sociosCard .socio-config-field-info{grid-column:auto}#sociosCard .socio-config-actions{justify-content:flex-start}}
 
 
-/* NEOMEC · Publicaciones oficiales de Instagram incrustadas en Accesos disponibles. */
+/* NEOMEC · Muro de publicaciones públicas de Instagram en Accesos disponibles. */
 .context-card#contextCard .neomec-instagram-wall {
-  margin: 30px 0 24px;
-  padding: 22px;
-  border: 1px solid var(--nm-principal-border, #dce5e3);
-  border-radius: 18px;
+  margin: 30px 0 24px; padding: 22px;
+  border: 1px solid var(--nm-principal-border, #dce5e3); border-radius: 18px;
   background: linear-gradient(180deg, #fbfdfc 0%, #f5f8f7 100%);
 }
-.neomec-instagram-wall__heading {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  margin-bottom: 18px;
-}
-.neomec-instagram-wall__heading h2 { margin: 0 0 5px; font-size: 1.18rem; color: var(--nm-principal-text, #243b3b); }
-.neomec-instagram-wall__heading p { margin: 0; color: var(--nm-principal-muted, #647574); }
-.neomec-instagram-wall__heading a { color: var(--nm-principal-brand, #246a62); font-weight: 700; text-decoration: none; }
-.neomec-instagram-wall__readonly { flex: 0 0 auto; padding: 6px 10px; border-radius: 999px; background: #e8efed; color: #385650; font-size: .78rem; font-weight: 700; }
-.neomec-instagram-carousel { position: relative; min-width: 0; }
+.neomec-instagram-wall__heading { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:18px; }
+.neomec-instagram-wall__heading h2 { margin:0 0 5px; font-size:1.18rem; color:var(--nm-principal-text,#243b3b); }
+.neomec-instagram-wall__heading p { margin:0; color:var(--nm-principal-muted,#647574); }
+.neomec-instagram-wall__heading a { color:var(--nm-principal-brand,#246a62); font-weight:700; text-decoration:none; }
+.neomec-instagram-wall__readonly { flex:0 0 auto; padding:6px 10px; border-radius:999px; background:#e8efed; color:#385650; font-size:.78rem; font-weight:700; }
+.neomec-instagram-carousel { position:relative; min-width:0; }
 .neomec-instagram-posts {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start;
+  display:flex; flex-flow:row nowrap; gap:16px; align-items:flex-start; min-width:0;
+  overflow-x:auto; overflow-y:hidden; scroll-behavior:smooth; scroll-snap-type:x mandatory;
+  scrollbar-width:thin; scrollbar-color:#aabbb6 transparent; padding:4px 2px 12px;
+  -webkit-overflow-scrolling:touch;
 }
-.neomec-instagram-post {
-  min-width: 0; overflow: hidden; border: 1px solid var(--nm-principal-border, #dce5e3);
-  border-radius: 13px; background: #fff; padding: 10px;
+.neomec-instagram-post { flex:0 0 calc((100% - 32px) / 3); min-width:0; scroll-snap-align:start; overflow:hidden; border-radius:13px; background:#fff; }
+.neomec-instagram-embed {
+  box-sizing:border-box !important; width:100% !important; min-width:0 !important; max-width:100% !important;
+  margin:0 !important; border:1px solid var(--nm-principal-border,#dce5e3) !important;
+  border-radius:13px !important; box-shadow:none !important; background:#fff !important;
 }
-.neomec-instagram-post__number {
-  display: block; margin: 2px 8px 9px; color: var(--nm-principal-muted, #647574);
-  font-size: .72rem; font-weight: 800; letter-spacing: .08em;
+.neomec-instagram-embed iframe { max-width:100% !important; min-width:0 !important; width:100% !important; }
+.neomec-instagram-embed > a { display:block; padding:18px; color:var(--nm-principal-brand,#246a62); font-weight:700; text-align:center; }
+.neomec-instagram-post__fallback { display:block; padding:8px 10px; color:var(--nm-principal-brand,#246a62); font-size:.82rem; font-weight:700; text-align:right; text-decoration:none; }
+.neomec-instagram-carousel__arrow { display:inline-flex; position:absolute; z-index:3; top:50%; align-items:center; justify-content:center; width:40px; height:40px; padding:0; border:1px solid #d5dfdc; border-radius:50%; transform:translateY(-50%); background:#fff; color:#245d55; box-shadow:0 3px 12px rgba(20,45,40,.18); font-size:21px; line-height:1; cursor:pointer; }
+.neomec-instagram-carousel__arrow--prev { left:-14px; }
+.neomec-instagram-carousel__arrow--next { right:-14px; }
+.neomec-instagram-carousel__arrow:disabled { opacity:.3; cursor:default; box-shadow:none; }
+.neomec-instagram-carousel__arrow:focus-visible { outline:3px solid #78aaa0; outline-offset:3px; }
+@media (min-width: 701px) and (max-width: 1050px) {
+  .context-card#contextCard .neomec-instagram-wall { margin:24px 0 18px; padding:15px 10px; }
+  .neomec-instagram-post { flex-basis: calc((100% - 32px) / 3); }
+  .neomec-instagram-wall__heading { align-items:flex-start; }
 }
-.neomec-instagram-post blockquote.instagram-media { box-sizing: border-box !important; min-width: 0 !important; width: 100% !important; }
-.neomec-instagram-post__fallback { margin: 10px 8px; color: var(--nm-principal-muted, #647574); font-size: .88rem; line-height: 1.45; }
-.neomec-instagram-post__fallback[hidden] { display: none; }
-.neomec-instagram-post__fallback a { color: var(--nm-principal-brand, #246a62); font-weight: 700; }
-.neomec-instagram-carousel__arrow { display: none !important; }
-@media (max-width: 760px) {
-  .context-card#contextCard .neomec-instagram-wall { margin: 24px 0 18px; padding: 15px 10px; }
-  .neomec-instagram-posts { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .neomec-instagram-wall__heading { align-items: flex-start; }
+@media (max-width: 700px) {
+  .context-card#contextCard .neomec-instagram-wall { margin:24px 0 18px; padding:15px 10px; }
+  .neomec-instagram-post { flex-basis: min(82%, 326px); }
+  .neomec-instagram-carousel__arrow { display:none; }
+  .neomec-instagram-posts { scrollbar-width:none; }
+  .neomec-instagram-posts::-webkit-scrollbar { display:none; }
+  .neomec-instagram-wall__heading { align-items:flex-start; }
 }
-
 /* Base de datos federativa de sindicatos: paneles acotados al contexto Federación. */
 .federacion-base-opciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0;}
 .federacion-base-opciones .socio-option-button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;min-height:94px;}
