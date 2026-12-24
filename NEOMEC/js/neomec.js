@@ -30,10 +30,24 @@ const supabaseClient = window.supabase.createClient(
 // Compartir el cliente autenticado con módulos nativos de NEOMEC.
 window.NEOMEC_SUPABASE = supabaseClient;
 
-async function probarConexionSupabase() {
-    const { error } = await supabaseClient.auth.getSession();
-    if (error) {
-        console.error("NEOMEC - Error de conexión con Supabase:", error);
+async function restaurarSesionNEOMEC() {
+    try {
+        // getSession recupera la sesión persistida en sessionStorage y renueva
+        // el token si corresponde. getUser confirma la identidad ante Auth.
+        const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionData || !sessionData.session) return;
+
+        const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+        if (userError) throw userError;
+        if (!userData || !userData.user) return;
+
+        await cargarPerfilNEOMECDesdeUsuario(userData.user);
+    } catch (error) {
+        console.error("NEOMEC - No fue posible restaurar la sesión vigente:", error);
+        const mensaje = document.getElementById("accessMessage");
+        if (mensaje) mensaje.textContent = "No fue posible recuperar tu sesión. Puedes ingresar nuevamente con tus credenciales.";
+        mostrarPantalla("accessCard");
     }
 }
 
@@ -792,6 +806,47 @@ function volverBienvenida() {
     mostrarPantalla("welcomeCard");
 }
 
+async function cargarPerfilNEOMECDesdeUsuario(authUser) {
+    let etapa = "lectura de public.cuentas por auth_user_id";
+    if (!authUser || !authUser.id) throw new Error("Supabase no devolvió una identidad válida.");
+
+    const authUserId = authUser.id;
+    const { data: cuentaData, error: cuentaError } = await supabaseClient.from("cuentas").select("*").eq("auth_user_id", authUserId).maybeSingle();
+    if (cuentaError) throw new Error(etapa + ": " + cuentaError.message + (cuentaError.code ? " [" + cuentaError.code + "]" : ""));
+    if (!cuentaData) throw new Error(etapa + ": consulta sin error, pero no devolvió filas. Revisar existencia de cuenta y política RLS SELECT.");
+    if (String(cuentaData.estado || "").toUpperCase() !== "ACTIVA") {
+        throw new Error("La cuenta existe, pero no está ACTIVA. No se habilitaron las herramientas.");
+    }
+
+    etapa = "lectura de public.cuentas_personas por cuenta_id";
+    const { data: relacionData, error: relacionError } = await supabaseClient.from("cuentas_personas").select("*").eq("cuenta_id", cuentaData.id).maybeSingle();
+    if (relacionError) throw new Error(etapa + ": " + relacionError.message + (relacionError.code ? " [" + relacionError.code + "]" : ""));
+    if (!relacionData) throw new Error(etapa + ": consulta sin error, pero no devolvió filas. Revisar relación registrada y política RLS.");
+
+    etapa = "lectura de public.personas por id";
+    const { data: personaData, error: personaError } = await supabaseClient.from("personas").select("*").eq("id", relacionData.persona_id).maybeSingle();
+    if (personaError) throw new Error(etapa + ": " + personaError.message + (personaError.code ? " [" + personaError.code + "]" : ""));
+    if (!personaData) throw new Error(etapa + ": consulta sin error, pero no devolvió filas. Revisar persona vinculada y política RLS.");
+
+    NEOMEC.persona = new Persona(personaData.id, personaData.nombre, personaData.rut);
+    NEOMEC.cuenta = new Cuenta(cuentaData.id, cuentaData.identificador, cuentaData.estado, personaData.id);
+    NEOMEC.relaciones = [new Relacion(relacionData.id, relacionData.persona_id, "CUENTA", relacionData.cuenta_id, "CUENTA_PERSONA", "ACTIVA")];
+    NEOMEC.organizaciones = [];
+    NEOMEC.errorContextosOrganizacionales = "";
+    NEOMEC.contextoActivo = null;
+
+    // Se reconstruyen los mismos contextos y permisos que en el ingreso normal.
+    await cargarRelacionesSindicales(personaData);
+    await cargarRelacionesFederaciones(personaData);
+    await cargarAfiliacionesSindicalesPersona();
+
+    const password = document.getElementById("accessPassword");
+    const accessMessage = document.getElementById("accessMessage");
+    if (password) password.value = "";
+    if (accessMessage) accessMessage.textContent = "";
+    ejecutarMotorNEOMEC();
+}
+
 async function iniciarAcceso(evento) {
     evento.preventDefault();
     const identifier = document.getElementById("accessIdentifier").value.trim();
@@ -808,39 +863,8 @@ async function iniciarAcceso(evento) {
     try {
         const { data: authData, error: authError } = await supabaseClient.auth.signInWithPassword({ email: identifier, password });
         if (authError || !authData || !authData.user) throw new Error("Autenticación: " + (authError?.message || "Supabase no devolvió el usuario."));
-        const authUserId = authData.user.id;
-        etapa = "lectura de public.cuentas por auth_user_id";
-        const { data: cuentaData, error: cuentaError } = await supabaseClient.from("cuentas").select("*").eq("auth_user_id", authUserId).maybeSingle();
-        if (cuentaError) throw new Error(etapa + ": " + cuentaError.message + (cuentaError.code ? " [" + cuentaError.code + "]" : ""));
-        if (!cuentaData) throw new Error(etapa + ": consulta sin error, pero no devolvió filas. Revisar existencia de cuenta y política RLS SELECT.");
-        if (String(cuentaData.estado || "").toUpperCase() !== "ACTIVA") {
-            throw new Error("La cuenta existe, pero no está ACTIVA. No se habilitaron las herramientas.");
-        }
-        etapa = "lectura de public.cuentas_personas por cuenta_id";
-        const { data: relacionData, error: relacionError } = await supabaseClient.from("cuentas_personas").select("*").eq("cuenta_id", cuentaData.id).maybeSingle();
-        if (relacionError) throw new Error(etapa + ": " + relacionError.message + (relacionError.code ? " [" + relacionError.code + "]" : ""));
-        if (!relacionData) throw new Error(etapa + ": consulta sin error, pero no devolvió filas. Revisar relación registrada y política RLS.");
-        etapa = "lectura de public.personas por id";
-        const { data: personaData, error: personaError } = await supabaseClient.from("personas").select("*").eq("id", relacionData.persona_id).maybeSingle();
-        if (personaError) throw new Error(etapa + ": " + personaError.message + (personaError.code ? " [" + personaError.code + "]" : ""));
-        if (!personaData) throw new Error(etapa + ": consulta sin error, pero no devolvió filas. Revisar persona vinculada y política RLS.");
-        NEOMEC.persona = new Persona(personaData.id, personaData.nombre, personaData.rut);
-        NEOMEC.cuenta = new Cuenta(cuentaData.id, cuentaData.identificador, cuentaData.estado, personaData.id);
-        NEOMEC.relaciones = [new Relacion(relacionData.id, relacionData.persona_id, "CUENTA", relacionData.cuenta_id, "CUENTA_PERSONA", "ACTIVA")];
-        NEOMEC.organizaciones = [];
-        NEOMEC.errorContextosOrganizacionales = "";
-        NEOMEC.contextoActivo = null;
-
-        // El esquema actual relaciona a los dirigentes con el sindicato por
-        // sindicato_id y los identifica frente a Persona mediante el RUT.
-        // No se crean personas ni cuentas nuevas durante esta lectura.
-        await cargarRelacionesSindicales(personaData);
-        await cargarRelacionesFederaciones(personaData);
-        await cargarAfiliacionesSindicalesPersona();
-
-        document.getElementById("accessPassword").value = "";
-        accessMessage.textContent = "";
-        ejecutarMotorNEOMEC();
+        etapa = "carga del perfil y contextos de NEOMEC";
+        await cargarPerfilNEOMECDesdeUsuario(authData.user);
     } catch (error) {
         console.error("NEOMEC - Fallo de acceso en etapa " + etapa + ":", error);
         accessMessage.textContent = "No fue posible completar el ingreso. " + (error.message || "Error desconocido.");
@@ -5386,7 +5410,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 
-    probarConexionSupabase();
+    restaurarSesionNEOMEC();
 
     document.getElementById("loginChoiceButton").addEventListener(
         "click",
