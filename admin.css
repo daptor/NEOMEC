@@ -1,1 +1,22 @@
 .admin-body{background:#f4f7fa;color:#14243a}.admin-shell{max-width:1180px;margin:48px auto;padding:0 22px 70px}.admin-login{max-width:480px;margin:8vh auto;background:#fff;padding:36px;border:1px solid #e2e8ef;border-radius:18px;box-shadow:0 14px 45px #12243a12}.admin-login h1,.admin-welcome h1{font-size:clamp(28px,4vw,42px);margin:8px 0}.admin-login form,.admin-login label{display:grid;gap:10px}.admin-login form{gap:18px;margin-top:24px}.admin-login input,.admin-editor input,.admin-editor select,.admin-editor textarea,.invite-form input{width:100%;padding:12px;border:1px solid #cbd5df;border-radius:8px;font:inherit;background:white}.admin-login label,.admin-editor label,.invite-form label{font-weight:650;font-size:14px}.admin-tabs{display:flex;gap:8px;border-bottom:1px solid #d8e0e8;margin:26px 0}.admin-tabs button{border:0;background:transparent;padding:14px 18px;font:inherit;font-weight:700;color:#586779;cursor:pointer;border-bottom:3px solid transparent}.admin-tabs button.active{color:#12314c;border-color:#b8d92c}.admin-welcome,.admin-toolbar,.admin-actions{display:flex;align-items:center;justify-content:space-between;gap:18px}.admin-section{background:white;border:1px solid #e0e7ee;border-radius:14px;padding:24px;margin-top:18px}.admin-toolbar{margin-bottom:22px}.admin-toolbar h2{margin:0 0 5px}.admin-toolbar p,.admin-welcome p{color:#687789;margin:0}.admin-list{display:grid;gap:10px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:15px;border:1px solid #e2e8ef;padding:15px;border-radius:10px}.admin-item strong{display:block}.admin-item small{color:#687789}.admin-item-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-item button,.admin-actions button,.invite-form button{cursor:pointer}.admin-editor{margin-top:24px;padding:22px;background:#f7f9fb;border:1px solid #e0e7ee;border-radius:12px}.admin-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}.admin-fields label{display:grid;gap:7px}.admin-fields .wide{grid-column:1/-1}.admin-actions{justify-content:flex-start;flex-wrap:wrap}.admin-msg{font-size:13px;color:#536476}.invite-form{display:flex;align-items:end;gap:14px;flex-wrap:wrap;padding:18px;background:#f7f9fb;border-radius:10px;margin-bottom:20px}.invite-form label{min-width:260px;flex:1}.check-label{display:flex!important;align-items:center;gap:10px}.check-label input{width:auto}.status-pill{font-size:12px;padding:5px 9px;border-radius:20px;background:#edf2f6}.status-pill.live{background:#eaf4d3;color:#355300}.danger-btn{border:1px solid #e5b9b9;background:#fff6f6;color:#9b2929;border-radius:7px;padding:8px 11px}.small-btn{border:1px solid #cad5df;background:white;border-radius:7px;padding:8px 11px}.admin-body [hidden]{display:none!important}@media(max-width:680px){.admin-fields{grid-template-columns:1fr}.admin-fields .wide{grid-column:auto}.admin-toolbar,.admin-welcome,.admin-item{align-items:flex-start;flex-direction:column}.admin-section{padding:16px}.admin-tabs{overflow:auto}.admin-tabs button{white-space:nowrap}}
+/* V132: contraste accesible para acciones secundarias de administracion */
+.admin-body #logoutBtn.btn.btn-outline,
+.admin-body .admin-actions button.btn.btn-outline {
+  background-color: #17324d !important;
+  color: #ffffff !important;
+  border: 1px solid #17324d !important;
+  border-radius: 8px;
+  font-weight: 650;
+  opacity: 1;
+}
+.admin-body #logoutBtn.btn.btn-outline:hover,
+.admin-body .admin-actions button.btn.btn-outline:hover {
+  background-color: #254b6b !important;
+  border-color: #254b6b !important;
+  color: #ffffff !important;
+}
+.admin-body #logoutBtn.btn.btn-outline:focus-visible,
+.admin-body .admin-actions button.btn.btn-outline:focus-visible {
+  outline: 3px solid #b8d92c;
+  outline-offset: 2px;
+}
