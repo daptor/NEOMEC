@@ -806,7 +806,7 @@ body.cartola-dialog-open{overflow:hidden}
 .cartola-table-actions{flex-wrap:wrap}
 
 .cartola-floating-predata-menu{right:22px;bottom:82px;z-index:1201}
-.cartola-floating-predata-trigger{background:#176b70;border-color:#176b70}
+.cartola-floating-predata-trigger{background:#0878c9;border-color:#0878c9}
 .cartola-floating-predata-panel{width:min(390px,calc(100vw - 28px));max-height:min(70vh,620px)}
 .cartola-floating-predata-content{display:grid;gap:10px}
 .cartola-floating-predata-group{padding-top:8px;border-top:1px solid #e5eaf0}
@@ -818,7 +818,7 @@ body.cartola-dialog-open{overflow:hidden}
 .cartola-floating-predata-item.is-dragging{opacity:.55}
 @media(max-width:620px){.cartola-floating-predata-menu{right:12px;bottom:70px}.cartola-floating-predata-panel{max-height:58vh}}
 
-.cartola-floating-predata-section>h3{margin:0 0 7px;color:#176b70;font-size:13px;font-weight:800}
+.cartola-floating-predata-section>h3{margin:0 0 7px;color:#0878c9;font-size:13px;font-weight:800}
 .cartola-floating-predata-section+.cartola-floating-predata-section{margin-top:12px;padding-top:10px;border-top:1px solid #dfe7eb}
 
 /* V19 · Arrastre real de ambos selectores flotantes con ratón y pantalla táctil */

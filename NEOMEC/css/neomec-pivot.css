@@ -8,21 +8,21 @@
 #sociosCard .socio-pivot-heading p{margin:0;max-width:760px;}
 #sociosCard .socio-pivot-workspace{display:grid;grid-template-columns:minmax(210px,.78fr) minmax(0,2fr);gap:14px;align-items:start;margin:14px 0;}
 #sociosCard .socio-pivot-library,#sociosCard .socio-pivot-builder,#sociosCard .socio-pivot-results{min-width:0;border:1px solid var(--nm-principal-border,#dfe5e8);border-radius:14px;background:var(--nm-surface,#fff);padding:14px;}
-#sociosCard .socio-pivot-library h3,#sociosCard .socio-pivot-zone h3,#sociosCard .socio-pivot-results h3{margin:0 0 10px;font-size:15px;color:var(--nm-principal-label,#263440);}
+#sociosCard .socio-pivot-library h3,#sociosCard .socio-pivot-zone h3,#sociosCard .socio-pivot-results h3{margin:0 0 10px;font-size:15px;color:var(--nm-principal-label,#102747);}
 #sociosCard .socio-pivot-library>p{margin:0 0 12px;font-size:12px;color:var(--nm-principal-color-5c646d,#5c646d);}
 #sociosCard .socio-pivot-presets{display:flex;flex-direction:column;gap:8px;}
 #sociosCard .socio-pivot-presets{display:grid;gap:8px;}
-#sociosCard .socio-pivot-presets select,#sociosCard .socio-pivot-personal-models select{display:block;width:100%;min-width:0;min-height:40px;padding:9px 34px 9px 11px;border:1px solid var(--nm-principal-border,#dfe5e8);border-radius:8px;appearance:none;-webkit-appearance:none;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%235c646d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:12px 8px;color:var(--nm-principal-ink,#263440);font:inherit;font-size:12px;line-height:1.35;cursor:pointer;}
-#sociosCard .socio-pivot-presets select:focus-visible,#sociosCard .socio-pivot-personal-models select:focus-visible{outline:0;border-color:var(--nm-principal-brand,#247c83);box-shadow:0 0 0 2px rgba(36,124,131,.12);}
+#sociosCard .socio-pivot-presets select,#sociosCard .socio-pivot-personal-models select{display:block;width:100%;min-width:0;min-height:40px;padding:9px 34px 9px 11px;border:1px solid var(--nm-principal-border,#dfe5e8);border-radius:8px;appearance:none;-webkit-appearance:none;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%235c646d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:12px 8px;color:var(--nm-principal-ink,#102747);font:inherit;font-size:12px;line-height:1.35;cursor:pointer;}
+#sociosCard .socio-pivot-presets select:focus-visible,#sociosCard .socio-pivot-personal-models select:focus-visible{outline:0;border-color:var(--nm-principal-brand,#0878c9);box-shadow:0 0 0 2px rgba(36,124,131,.12);}
 #sociosCard .socio-pivot-presets button{width:100%;min-height:39px;}
-#sociosCard .socio-pivot-model-label{font-size:12px;font-weight:600;color:var(--nm-principal-label,#263440);}
+#sociosCard .socio-pivot-model-label{font-size:12px;font-weight:600;color:var(--nm-principal-label,#102747);}
 #sociosCard .socio-pivot-builder-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;}
 #sociosCard .socio-pivot-builder-column{display:flex;flex-direction:column;gap:10px;min-width:0;}
 #sociosCard .socio-pivot-zone{position:relative;min-width:0;border:1px solid var(--nm-principal-border,#cbd5dc);border-radius:11px;padding:11px;background:var(--nm-surface-subtle,#f8fafb);}
 #sociosCard .socio-pivot-zone-add{display:flex;flex-direction:column;gap:7px;align-items:stretch;}
-#sociosCard .socio-pivot-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;min-height:40px;padding:9px 11px;border:1px solid var(--nm-principal-border,#dfe5e8);border-radius:8px;background:#fff;color:var(--nm-principal-ink,#263440);text-align:left;cursor:pointer;font:inherit;font-size:12px;}
+#sociosCard .socio-pivot-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;min-height:40px;padding:9px 11px;border:1px solid var(--nm-principal-border,#dfe5e8);border-radius:8px;background:#fff;color:var(--nm-principal-ink,#102747);text-align:left;cursor:pointer;font:inherit;font-size:12px;}
 #sociosCard .socio-pivot-select-trigger::after{content:"▾";flex:0 0 auto;color:var(--nm-principal-color-5c646d,#5c646d);}
-#sociosCard .socio-pivot-select-trigger[aria-expanded="true"]{border-color:var(--nm-principal-brand,#247c83);box-shadow:0 0 0 2px rgba(36,124,131,.12);}
+#sociosCard .socio-pivot-select-trigger[aria-expanded="true"]{border-color:var(--nm-principal-brand,#0878c9);box-shadow:0 0 0 2px rgba(36,124,131,.12);}
 #sociosCard .socio-pivot-zone-add [data-pivot-add]{width:100%;min-width:0;min-height:40px;padding:9px 11px;white-space:normal;font-size:12px;}
 #sociosCard .socio-pivot-zone-add [data-pivot-add]:disabled{opacity:.55;cursor:not-allowed;}
 #sociosCard .socio-pivot-dropdown{position:absolute;top:78px;left:10px;right:10px;z-index:30;padding:10px;border:1px solid var(--nm-principal-border,#cbd5dc);border-radius:10px;background:#fff;box-shadow:0 12px 28px rgba(25,45,55,.18);}
@@ -31,9 +31,9 @@
 #sociosCard .socio-pivot-dropdown-list{max-height:270px;overflow:auto;overscroll-behavior:contain;}
 #sociosCard .socio-pivot-field-group{border-bottom:1px solid #e7ecef;}
 #sociosCard .socio-pivot-field-group:last-child{border-bottom:0;}
-#sociosCard .socio-pivot-field-group summary{padding:9px 5px;color:var(--nm-principal-label,#263440);font-size:12px;font-weight:700;cursor:pointer;}
-#sociosCard .socio-pivot-field-option{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:8px 9px;border:0;border-radius:7px;background:#fff;color:var(--nm-principal-ink,#263440);text-align:left;cursor:pointer;}
-#sociosCard .socio-pivot-field-option:hover,#sociosCard .socio-pivot-field-option:focus-visible{background:#edf5f5;outline:1px solid var(--nm-principal-brand,#247c83);}
+#sociosCard .socio-pivot-field-group summary{padding:9px 5px;color:var(--nm-principal-label,#102747);font-size:12px;font-weight:700;cursor:pointer;}
+#sociosCard .socio-pivot-field-option{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:8px 9px;border:0;border-radius:7px;background:#fff;color:var(--nm-principal-ink,#102747);text-align:left;cursor:pointer;}
+#sociosCard .socio-pivot-field-option:hover,#sociosCard .socio-pivot-field-option:focus-visible{background:#edf5f5;outline:1px solid var(--nm-principal-brand,#0878c9);}
 #sociosCard .socio-pivot-field-option span{font-size:14px;font-weight:600;}
 #sociosCard .socio-pivot-field-option small{color:var(--nm-principal-color-5c646d,#5c646d);font-size:11px;}
 #sociosCard .socio-pivot-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;min-height:28px;}
@@ -76,7 +76,7 @@
 #sociosCard .socio-pivot-personal-models button{width:100%;}
 #sociosCard #socioPivotChart{width:100%;overflow-x:auto;min-height:110px;padding:12px 0;}
 #sociosCard #socioPivotChart svg{display:block;max-width:100%;min-width:320px;}
-#sociosCard #socioPivotChart text{fill:var(--nm-principal-label,#263440);font-family:inherit;}
+#sociosCard #socioPivotChart text{fill:var(--nm-principal-label,#102747);font-family:inherit;}
 #sociosCard .socio-pivot-chart-panel{margin-top:14px;}
 @media(max-width:620px){#sociosCard .socio-pivot-model-actions{grid-template-columns:1fr;}}
 
@@ -109,7 +109,7 @@
   padding: 7px;
   box-sizing: border-box;
   border-radius: 10px;
-  background-color: var(--nm-nav-icon-fg, var(--nm-principal-brand, #247c83));
+  background-color: var(--nm-nav-icon-fg, var(--nm-principal-brand, #0878c9));
   -webkit-mask: var(--nm-card-icon) center / var(--nm-card-icon-size, 32px) var(--nm-card-icon-size, 32px) no-repeat;
   mask: var(--nm-card-icon) center / var(--nm-card-icon-size, 32px) var(--nm-card-icon-size, 32px) no-repeat;
 }
@@ -147,7 +147,7 @@
   height: 56px !important;
   padding: 0 !important;
   border-radius: 0 !important;
-  background-color: var(--nm-nav-icon-fg, var(--nm-principal-brand, #247c83)) !important;
+  background-color: var(--nm-nav-icon-fg, var(--nm-principal-brand, #0878c9)) !important;
   -webkit-mask-image: var(--nm-card-icon) !important;
   mask-image: var(--nm-card-icon) !important;
   -webkit-mask-position: center !important;

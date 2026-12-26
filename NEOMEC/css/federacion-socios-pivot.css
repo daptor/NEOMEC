@@ -8,21 +8,21 @@
 #federacionSociosCard .socio-pivot-heading p{margin:0;max-width:760px;}
 #federacionSociosCard .socio-pivot-workspace{display:grid;grid-template-columns:minmax(210px,.78fr) minmax(0,2fr);gap:14px;align-items:start;margin:14px 0;}
 #federacionSociosCard .socio-pivot-library,#federacionSociosCard .socio-pivot-builder,#federacionSociosCard .socio-pivot-results{min-width:0;border:1px solid var(--nm-principal-border,#dfe5e8);border-radius:14px;background:var(--nm-surface,#fff);padding:14px;}
-#federacionSociosCard .socio-pivot-library h3,#federacionSociosCard .socio-pivot-zone h3,#federacionSociosCard .socio-pivot-results h3{margin:0 0 10px;font-size:15px;color:var(--nm-principal-label,#263440);}
+#federacionSociosCard .socio-pivot-library h3,#federacionSociosCard .socio-pivot-zone h3,#federacionSociosCard .socio-pivot-results h3{margin:0 0 10px;font-size:15px;color:var(--nm-principal-label,#102747);}
 #federacionSociosCard .socio-pivot-library>p{margin:0 0 12px;font-size:12px;color:var(--nm-principal-color-5c646d,#5c646d);}
 #federacionSociosCard .socio-pivot-presets{display:flex;flex-direction:column;gap:8px;}
 #federacionSociosCard .socio-pivot-presets{display:grid;gap:8px;}
-#federacionSociosCard .socio-pivot-presets select,#federacionSociosCard .socio-pivot-personal-models select{display:block;width:100%;min-width:0;min-height:40px;padding:9px 34px 9px 11px;border:1px solid var(--nm-principal-border,#dfe5e8);border-radius:8px;appearance:none;-webkit-appearance:none;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%235c646d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:12px 8px;color:var(--nm-principal-ink,#263440);font:inherit;font-size:12px;line-height:1.35;cursor:pointer;}
-#federacionSociosCard .socio-pivot-presets select:focus-visible,#federacionSociosCard .socio-pivot-personal-models select:focus-visible{outline:0;border-color:var(--nm-principal-brand,#247c83);box-shadow:0 0 0 2px rgba(36,124,131,.12);}
+#federacionSociosCard .socio-pivot-presets select,#federacionSociosCard .socio-pivot-personal-models select{display:block;width:100%;min-width:0;min-height:40px;padding:9px 34px 9px 11px;border:1px solid var(--nm-principal-border,#dfe5e8);border-radius:8px;appearance:none;-webkit-appearance:none;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%235c646d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:12px 8px;color:var(--nm-principal-ink,#102747);font:inherit;font-size:12px;line-height:1.35;cursor:pointer;}
+#federacionSociosCard .socio-pivot-presets select:focus-visible,#federacionSociosCard .socio-pivot-personal-models select:focus-visible{outline:0;border-color:var(--nm-principal-brand,#0878c9);box-shadow:0 0 0 2px rgba(36,124,131,.12);}
 #federacionSociosCard .socio-pivot-presets button{width:100%;min-height:39px;}
-#federacionSociosCard .socio-pivot-model-label{font-size:12px;font-weight:600;color:var(--nm-principal-label,#263440);}
+#federacionSociosCard .socio-pivot-model-label{font-size:12px;font-weight:600;color:var(--nm-principal-label,#102747);}
 #federacionSociosCard .socio-pivot-builder-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;}
 #federacionSociosCard .socio-pivot-builder-column{display:flex;flex-direction:column;gap:10px;min-width:0;}
 #federacionSociosCard .socio-pivot-zone{position:relative;min-width:0;border:1px solid var(--nm-principal-border,#cbd5dc);border-radius:11px;padding:11px;background:var(--nm-surface-subtle,#f8fafb);}
 #federacionSociosCard .socio-pivot-zone-add{display:flex;flex-direction:column;gap:7px;align-items:stretch;}
-#federacionSociosCard .socio-pivot-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;min-height:40px;padding:9px 11px;border:1px solid var(--nm-principal-border,#dfe5e8);border-radius:8px;background:#fff;color:var(--nm-principal-ink,#263440);text-align:left;cursor:pointer;font:inherit;font-size:12px;}
+#federacionSociosCard .socio-pivot-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;min-height:40px;padding:9px 11px;border:1px solid var(--nm-principal-border,#dfe5e8);border-radius:8px;background:#fff;color:var(--nm-principal-ink,#102747);text-align:left;cursor:pointer;font:inherit;font-size:12px;}
 #federacionSociosCard .socio-pivot-select-trigger::after{content:"▾";flex:0 0 auto;color:var(--nm-principal-color-5c646d,#5c646d);}
-#federacionSociosCard .socio-pivot-select-trigger[aria-expanded="true"]{border-color:var(--nm-principal-brand,#247c83);box-shadow:0 0 0 2px rgba(36,124,131,.12);}
+#federacionSociosCard .socio-pivot-select-trigger[aria-expanded="true"]{border-color:var(--nm-principal-brand,#0878c9);box-shadow:0 0 0 2px rgba(36,124,131,.12);}
 #federacionSociosCard .socio-pivot-zone-add [data-pivot-add]{width:100%;min-width:0;min-height:40px;padding:9px 11px;white-space:normal;font-size:12px;}
 #federacionSociosCard .socio-pivot-zone-add [data-pivot-add]:disabled{opacity:.55;cursor:not-allowed;}
 #federacionSociosCard .socio-pivot-dropdown{position:absolute;top:78px;left:10px;right:10px;z-index:30;padding:10px;border:1px solid var(--nm-principal-border,#cbd5dc);border-radius:10px;background:#fff;box-shadow:0 12px 28px rgba(25,45,55,.18);}
@@ -31,9 +31,9 @@
 #federacionSociosCard .socio-pivot-dropdown-list{max-height:270px;overflow:auto;overscroll-behavior:contain;}
 #federacionSociosCard .socio-pivot-field-group{border-bottom:1px solid #e7ecef;}
 #federacionSociosCard .socio-pivot-field-group:last-child{border-bottom:0;}
-#federacionSociosCard .socio-pivot-field-group summary{padding:9px 5px;color:var(--nm-principal-label,#263440);font-size:12px;font-weight:700;cursor:pointer;}
-#federacionSociosCard .socio-pivot-field-option{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:8px 9px;border:0;border-radius:7px;background:#fff;color:var(--nm-principal-ink,#263440);text-align:left;cursor:pointer;}
-#federacionSociosCard .socio-pivot-field-option:hover,#federacionSociosCard .socio-pivot-field-option:focus-visible{background:#edf5f5;outline:1px solid var(--nm-principal-brand,#247c83);}
+#federacionSociosCard .socio-pivot-field-group summary{padding:9px 5px;color:var(--nm-principal-label,#102747);font-size:12px;font-weight:700;cursor:pointer;}
+#federacionSociosCard .socio-pivot-field-option{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:8px 9px;border:0;border-radius:7px;background:#fff;color:var(--nm-principal-ink,#102747);text-align:left;cursor:pointer;}
+#federacionSociosCard .socio-pivot-field-option:hover,#federacionSociosCard .socio-pivot-field-option:focus-visible{background:#edf5f5;outline:1px solid var(--nm-principal-brand,#0878c9);}
 #federacionSociosCard .socio-pivot-field-option span{font-size:14px;font-weight:600;}
 #federacionSociosCard .socio-pivot-field-option small{color:var(--nm-principal-color-5c646d,#5c646d);font-size:11px;}
 #federacionSociosCard .socio-pivot-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;min-height:28px;}
@@ -76,7 +76,7 @@
 #federacionSociosCard .socio-pivot-personal-models button{width:100%;}
 #federacionSociosCard #federacionPivotChart{width:100%;overflow-x:auto;min-height:110px;padding:12px 0;}
 #federacionSociosCard #federacionPivotChart svg{display:block;max-width:100%;min-width:320px;}
-#federacionSociosCard #federacionPivotChart text{fill:var(--nm-principal-label,#263440);font-family:inherit;}
+#federacionSociosCard #federacionPivotChart text{fill:var(--nm-principal-label,#102747);font-family:inherit;}
 #federacionSociosCard .socio-pivot-chart-panel{margin-top:14px;}
 @media(max-width:620px){#federacionSociosCard .socio-pivot-model-actions{grid-template-columns:1fr;}}
 

@@ -14,7 +14,7 @@ html[data-neomec-context="SINDICATO"], body[data-neomec-context="SINDICATO"] {
 }
 html[data-neomec-context="FEDERACION"], body[data-neomec-context="FEDERACION"] {
   --nm-nav-icon-bg: #F5F0E5;
-  --nm-nav-icon-fg: #A27A35;
+  --nm-nav-icon-fg: #0878C9;
 }
 
 /* Navegación general: máximo tres columnas en cualquier viewport. */
@@ -107,7 +107,7 @@ html[data-neomec-context="FEDERACION"], body[data-neomec-context="FEDERACION"] {
 #agendaInicio .agenda-matrix-icon,
 #agendaInicio .agenda-calendar-icon {
   background: #F5F0E5 !important;
-  color: #A27A35 !important;
+  color: #0878C9 !important;
 }
 
 /* Gestión de Socios: tarjetas principales y de base de datos alineadas al patrón común. */
@@ -130,7 +130,7 @@ html[data-neomec-context="FEDERACION"], body[data-neomec-context="FEDERACION"] {
   border: 1px solid var(--nm-principal-border, #dfe5e8) !important;
   border-radius: 14px !important;
   background: #fff !important;
-  color: var(--nm-principal-ink, #263440) !important;
+  color: var(--nm-principal-ink, #102747) !important;
   box-shadow: 0 2px 7px rgba(30,48,56,.035);
   text-align: left;
   transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
@@ -180,7 +180,7 @@ html[data-neomec-context="FEDERACION"], body[data-neomec-context="FEDERACION"] {
 #sociosCard #socioBaseRestaurar { --nm-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
 #sociosCard #socioBaseAnalizar { --nm-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V11h4v9M10 20V5h4v15M16 20v-8h4v8M2 20h20'/%3E%3C/svg%3E"); }
 #sociosCard .socio-base-card-danger { border-color: var(--nm-principal-border, #dfe5e8) !important; background: #fff !important; }
-#sociosCard .socio-base-card-danger strong { color: var(--nm-principal-ink, #263440) !important; }
+#sociosCard .socio-base-card-danger strong { color: var(--nm-principal-ink, #102747) !important; }
 
 /* Otras opciones de navegación estáticas: icono SVG por función, sin tocar ID/eventos. */
 #sociosCard .socio-option-button {
@@ -195,7 +195,7 @@ html[data-neomec-context="FEDERACION"], body[data-neomec-context="FEDERACION"] {
   border: 1px solid var(--nm-principal-border, #dfe5e8) !important;
   border-radius: 13px !important;
   background: #fff !important;
-  color: var(--nm-principal-ink, #263440) !important;
+  color: var(--nm-principal-ink, #102747) !important;
   text-align: left !important;
   white-space: normal !important;
 }
@@ -289,7 +289,7 @@ html[data-neomec-context="FEDERACION"], body[data-neomec-context="FEDERACION"] {
   border: 1px solid var(--nm-principal-border, #dfe5e8) !important;
   border-radius: 13px !important;
   background: #fff !important;
-  color: var(--nm-principal-ink, #263440) !important;
+  color: var(--nm-principal-ink, #102747) !important;
   text-align: left !important;
   white-space: normal !important;
 }
@@ -340,7 +340,7 @@ body[data-neomec-context="FEDERACION"] .context-option-icon-image { filter: brig
 }
 .context-card#contextCard .context-option--tile[data-context="FEDERACION"] .context-option-icon {
   background: #F5F0E5 !important;
-  color: #A27A35 !important;
+  color: #0878C9 !important;
 }
 
 /* Administración de Actas: accesos de etapa con iconografía SVG semántica. */
@@ -528,7 +528,7 @@ body[data-neomec-context="FEDERACION"] .context-option-icon-image { filter: brig
    o en el menú propio de Archivo Federativo. */
 #archivoSindicalMenu #archivoSindicalActasFederativasOpcion::before,
 #archivoFederativoMenu [data-archivo-federativo-seccion="actas"]::before {
-  background-color: #A27A35 !important;
+  background-color: #0878C9 !important;
   background-image: none !important;
   -webkit-mask: url("../assets/iconos/biblioteca/acta de federacion.png") center / contain no-repeat !important;
   mask: url("../assets/iconos/biblioteca/acta de federacion.png") center / contain no-repeat !important;

@@ -1,20 +1,20 @@
 /* NEOMEC · Tesorería federativa · esqueleto presupuestario inicial */
 .tes-presupuesto-card{width:min(100%,1240px)!important;max-width:1240px!important;padding:0!important;overflow:hidden}
-.tes-presupuesto-shell{padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:22px;color:var(--nm-principal-ink,#263440)}
+.tes-presupuesto-shell{padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:22px;color:var(--nm-principal-ink,#102747)}
 .tes-presupuesto-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.tes-eyebrow,.tes-section-kicker{margin:0 0 7px;color:#247c83;font-size:.72rem;font-weight:800;letter-spacing:.11em}
-.tes-presupuesto-heading h1{margin:0;font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.15;color:#263440}
+.tes-eyebrow,.tes-section-kicker{margin:0 0 7px;color:#0878c9;font-size:.72rem;font-weight:800;letter-spacing:.11em}
+.tes-presupuesto-heading h1{margin:0;font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.15;color:#102747}
 .tes-context-line{margin:8px 0 0;color:#52616c;font-weight:650}
 .tes-intro{max-width:760px;margin:10px 0 0;color:#5e6b75;line-height:1.55}
 .tes-draft-state,.tes-source-tag,.tes-summary-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid #dce5e5;border-radius:999px;padding:8px 12px;background:#f7faf9;color:#52616c;font-size:.78rem;font-weight:700}
 .tes-state-dot{width:8px;height:8px;border-radius:50%;background:#c28a36;display:inline-block}
 .tes-reference-panel,.tes-summary-panel{border:1px solid #dfe7e8;border-radius:15px;padding:18px;background:#fbfcfc}
 .tes-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.tes-panel-heading h2{margin:0;font-size:1.08rem;color:#263440}
+.tes-panel-heading h2{margin:0;font-size:1.08rem;color:#102747}
 .tes-panel-heading p{margin:5px 0 0;color:#687680;font-size:.88rem;line-height:1.45}
 .tes-reference-add label{display:block;margin-bottom:6px;font-size:.82rem;font-weight:700;color:#35434c}
 .tes-inline-add{display:flex;gap:8px;max-width:680px}
-.tes-inline-add input,.tes-budget-table input,.tes-budget-table select{min-width:0;width:100%;border:1px solid #d5dfe1;border-radius:8px;background:white;padding:9px 10px;color:#263440;font:inherit;font-size:.86rem;box-sizing:border-box}
+.tes-inline-add input,.tes-budget-table input,.tes-budget-table select{min-width:0;width:100%;border:1px solid #d5dfe1;border-radius:8px;background:white;padding:9px 10px;color:#102747;font:inherit;font-size:.86rem;box-sizing:border-box}
 .tes-inline-add input:focus,.tes-budget-table input:focus,.tes-budget-table select:focus{outline:2px solid #9bcaca;outline-offset:1px}
 .tes-reference-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .tes-reference-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid #dbe5e5;border-radius:9px;background:#fff;color:#40515a;font-size:.82rem}
@@ -26,10 +26,10 @@
 .tes-budget-tab span{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border-radius:9px;background:#eef3f4;color:#61717a;font-size:.75rem;font-weight:800}
 .tes-budget-tab strong{font-size:.87rem;line-height:1.3}
 .tes-budget-tab.is-active{border-color:#72aeb0;background:#f0f8f7;box-shadow:0 0 0 2px rgba(36,124,131,.08)}
-.tes-budget-tab.is-active span{background:#247c83;color:white}
+.tes-budget-tab.is-active span{background:#0878c9;color:white}
 .tes-budget-section{border:1px solid #dfe6e8;border-radius:15px;padding:18px;background:white;min-width:0}
 .tes-section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:15px}
-.tes-section-heading h2{margin:0;color:#263440;font-size:1.22rem}
+.tes-section-heading h2{margin:0;color:#102747;font-size:1.22rem}
 .tes-section-heading p:not(.tes-section-kicker){margin:5px 0 0;color:#6b7880;font-size:.87rem;line-height:1.45}
 .tes-section-kicker{font-size:.68rem;margin-bottom:5px}
 .tes-table-wrap{width:100%;overflow-x:auto;border:1px solid #e4e9eb;border-radius:10px}
@@ -42,7 +42,7 @@
 .tes-budget-table .tes-row-remove-cell{text-align:center;width:34px}
 .tes-budget-table .tes-row-remove{font-size:1.1rem}
 .tes-section-total{display:flex;justify-content:flex-end;align-items:center;gap:22px;padding:14px 4px 0;color:#42515a;font-size:.9rem;font-weight:700}
-.tes-section-total strong{font-size:1.13rem;color:#174b50;font-variant-numeric:tabular-nums}
+.tes-section-total strong{font-size:1.13rem;color:#09264b;font-variant-numeric:tabular-nums}
 .tes-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .tes-summary-grid article{padding:14px;border:1px solid #e1e8e9;border-radius:11px;background:white;min-width:0}
 .tes-summary-grid article span{display:block;color:#687680;font-size:.76rem;line-height:1.35;min-height:2.1em}
@@ -56,10 +56,10 @@
 @media(max-width:430px){.tes-summary-grid{grid-template-columns:1fr}.tes-presupuesto-shell{padding:15px}.tes-budget-section,.tes-reference-panel,.tes-summary-panel{padding:13px}}
 .tes-period-fields{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
 .tes-period-fields label{display:flex;flex-direction:column;gap:5px;color:#53616a;font-size:.76rem;font-weight:750;min-width:145px}
-.tes-period-fields input{border:1px solid #d5dfe1;border-radius:8px;padding:9px 10px;background:white;color:#263440;font:inherit;font-size:.84rem;min-width:0}
+.tes-period-fields input{border:1px solid #d5dfe1;border-radius:8px;padding:9px 10px;background:white;color:#102747;font:inherit;font-size:.84rem;min-width:0}
 .tes-period-fields label:first-child{min-width:220px}
 .tes-section-name-label{display:block;margin:0 0 5px;color:#6b7880;font-size:.75rem;font-weight:700}
-.tes-section-name-input{display:block;width:min(100%,460px);border:1px solid #d5dfe1;border-radius:8px;padding:9px 10px;background:#fff;color:#263440;font:inherit;font-size:1.08rem;font-weight:750;box-sizing:border-box}
+.tes-section-name-input{display:block;width:min(100%,460px);border:1px solid #d5dfe1;border-radius:8px;padding:9px 10px;background:#fff;color:#102747;font:inherit;font-size:1.08rem;font-weight:750;box-sizing:border-box}
 .tes-section-name-input:focus{outline:2px solid #9bcaca;outline-offset:1px}
 
 /* Constructor paramétrico de las secciones presupuestarias */
@@ -99,7 +99,7 @@
 
 /* Secciones presupuestarias dinámicas */
 .tes-sections-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.tes-sections-toolbar h2{margin:0;color:#263440;font-size:1.12rem}
+.tes-sections-toolbar h2{margin:0;color:#102747;font-size:1.12rem}
 .tes-sections-toolbar p{margin:5px 0 0;color:#687680;font-size:.85rem}
 .tes-budget-tabs{display:flex;flex-wrap:wrap;gap:9px}
 .tes-budget-tab{flex:1 1 190px;min-width:0}
@@ -138,8 +138,8 @@
 .tes-summary-grid{display:block!important}
 .tes-summary-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 15px}
 .tes-summary-heading h3,.tes-availability-heading h3{margin:4px 0 0;color:#203b48;font-size:1.12rem;letter-spacing:.025em}
-.tes-summary-eyebrow{font-size:.68rem;font-weight:850;letter-spacing:.13em;color:#247c83}
-.tes-summary-live{font-size:.72rem;font-weight:750;color:#247c83;background:#edf7f5;border:1px solid #d4e9e5;border-radius:999px;padding:7px 10px}
+.tes-summary-eyebrow{font-size:.68rem;font-weight:850;letter-spacing:.13em;color:#0878c9}
+.tes-summary-live{font-size:.72rem;font-weight:750;color:#0878c9;background:#edf7f5;border:1px solid #d4e9e5;border-radius:999px;padding:7px 10px}
 .tes-summary-table-wrap{overflow-x:auto;border:1px solid #dfe7e9;border-radius:12px;background:#fff}
 .tes-summary-table{width:100%;border-collapse:collapse;min-width:320px;font-variant-numeric:tabular-nums}
 .tes-summary-table th,.tes-summary-table td{padding:12px 15px;border-bottom:1px solid #edf1f2}
@@ -158,7 +158,7 @@
 .tes-availability-card{margin-top:18px;padding:19px;border:1px solid #dce6e8;border-radius:14px;background:linear-gradient(135deg,#f8fbfb 0%,#f0f6f6 100%)}
 .tes-availability-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
 .tes-availability-heading p{margin:6px 0 0;color:#687780;font-size:.8rem;line-height:1.5}
-.tes-availability-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#e0efed;color:#247c83;font-weight:900}
+.tes-availability-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#e0efed;color:#0878c9;font-weight:900}
 .tes-opening-balance{display:grid;gap:7px;max-width:430px;margin:16px 0;color:#52616a;font-size:.78rem;font-weight:750}
 .tes-opening-balance input{width:100%;box-sizing:border-box;border:1px solid #cbd9dc;border-radius:9px;background:#fff;padding:11px 12px;color:#203b48;font:inherit;font-size:1rem;font-variant-numeric:tabular-nums}
 .tes-opening-balance input:focus{outline:2px solid #8fc4c2;outline-offset:1px}
@@ -350,7 +350,7 @@
 @media(max-width:640px){.tes-presupuesto-heading{align-items:flex-start;flex-direction:column;padding:12px 14px}.tes-presupuesto-heading .tes-draft-state{align-self:flex-start}}
 
 /* Menú Tesorería: iconografía y paleta institucional del nivel Federación. */
-.tes-menu-card .tesoreria-proceso-option .context-option-icon{background:#F5F0E5!important;color:#A27A35!important;border:1px solid #e6dcc5}
+.tes-menu-card .tesoreria-proceso-option .context-option-icon{background:#F5F0E5!important;color:#0878C9!important;border:1px solid #e6dcc5}
 .tes-menu-card .tesoreria-proceso-option .context-option-icon svg{width:27px;height:27px;display:block}
 .tes-menu-card .tesoreria-proceso-option .tesoreria-proceso-icon-image{display:block;width:34px;height:34px;object-fit:contain;filter:brightness(0) saturate(100%) invert(49%) sepia(27%) saturate(747%) hue-rotate(2deg) brightness(91%) contrast(89%)}
 .tes-menu-card .tesoreria-proceso-option{border-color:#e8dfcd}
