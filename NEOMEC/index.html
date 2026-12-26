@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="css/neomec-parametrico.css?v=neomec-agenda-interaccion-v107-20261220">
+    <link rel="stylesheet" href="css/neomec-pivot.css?v=boton-borrar-tabla-20261121-01">
+    <link rel="stylesheet" href="css/tesoreria-presupuesto.css?v=tesoreria-menu-rendiciones-v46-20261218">
+<link rel="stylesheet" href="css/tesoreria-cartola.css?v=datos-pre-tablas-vinculadas-v42-rendiciones-20261218">
+<link rel="stylesheet" href="css/tesoreria-rendiciones.css?v=20261219-v74">
+    <link rel="stylesheet" href="css/gestion-vigencia-sucesion.css?v=20261028-native-vigencia-01">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEOMEC</title>
+  <link rel="stylesheet" href="css/federacion-socios-pivot.css?v=federacion-socios-pivot-20261121-03">
+</head>
+<body>
+    <div id="app">
+        <main class="access-page">
+
+            <section id="welcomeCard" class="access-card">
+                <header id="neomecGlobalAppbar" class="neomec-global-appbar" aria-label="Cabecera NEOMEC">
+                    <div id="neomecActiveContext" class="neomec-active-context hidden">Contexto activo: Sin contexto seleccionado</div>
+                    <div class="neomec-global-toolbar">
+                        <div class="neomec-global-brand">
+                            <span class="neomec-global-mark" aria-hidden="true">N</span>
+                            <div><strong>NEOMEC</strong><small id="neomecGlobalSubtitle">Gestión y análisis laboral</small></div>
+                        </div>
+                        <div class="neomec-global-actions">
+                            <span id="neomecAuthenticatedPerson" class="neomec-authenticated-person hidden" aria-live="polite"></span>
+                            <a class="neomec-home-link" href="../index.html" aria-label="Volver al inicio de la web comercial de NEOMEC">⌂ Inicio</a>
+                            <button type="button" id="neomecGlobalBackButton" class="neomec-global-back hidden">Volver al contexto</button>
+                        </div>
+                    </div>
+                </header>
+                <header class="access-header">
+                    <div class="access-brand">NEOMEC</div>
+                    <p class="access-subtitle">Plataforma de gestión y análisis laboral</p>
+                </header>
+
+                <div class="access-content">
+                    <h1>Bienvenido a NEOMEC</h1>
+                    <p class="access-description">
+                        NEOMEC es una plataforma para la gestión, análisis y apoyo en materias laborales y sindicales.
+                    </p>
+
+                    <div class="welcome-actions">
+                        <button type="button" id="loginChoiceButton" class="access-button">
+                            Tengo cuenta
+                        </button>
+
+                        <button type="button" id="createAccountChoiceButton" class="secondary-button">
+                            Crear cuenta
+                        </button>
+                    </div>
+
+                    <div id="welcomeMessage" class="access-message" aria-live="polite"></div>
+                </div>
+
+                <footer class="access-footer">
+                    <span>NEOMEC</span>
+                    <span>Construcción en desarrollo</span>
+                </footer>
+            </section>
+
+            <section id="accountTypeCard" class="access-card hidden">
+                <header class="access-header">
+                    <div class="access-brand">NEOMEC</div>
+                    <p class="access-subtitle">Tipo de cuenta</p>
+                </header>
+                <div class="access-content">
+                    <h1>¿Qué cuenta deseas crear?</h1>
+                    <p class="access-description">Selecciona el tipo de cuenta que necesitas para continuar.</p>
+                    <div class="welcome-actions">
+                        <button type="button" id="personalAccountChoiceButton" class="access-button">Cuenta Personal</button>
+                        <button type="button" id="unionAccountChoiceButton" class="secondary-button">Cuenta Sindical</button>
+                        <button type="button" id="federationAccountChoiceButton" class="secondary-button">Cuenta Federación</button>
+                        <button type="button" id="backFromAccountTypeButton" class="secondary-button hidden" aria-hidden="true" tabindex="-1">Volver</button>
+                    </div>
+                    <div id="accountTypeMessage" class="access-message" aria-live="polite"></div>
+                </div>
+                <footer class="access-footer">
+                    <span>NEOMEC</span>
+                    <span>Construcción en desarrollo</span>
+                </footer>
+            </section>
+
+            <section id="unionAccountFormCard" class="access-card hidden">
+                <header class="access-header">
+                    <div class="access-brand">NEOMEC</div>
+                    <p class="access-subtitle">Registro de Cuenta Sindical</p>
+                </header>
+                <div class="access-content">
+                    <h1>Datos del sindicato</h1>
+                    <p class="access-description">Registra gratuitamente el sindicato, los datos de contacto del solicitante y sus tres dirigentes iniciales. La creación de la cuenta no implica contratar ni pagar un plan.</p>
+                    <form id="unionAccountForm" class="access-form">
+                        <div class="form-group">
+                            <label for="unionName">Nombre del sindicato</label>
+                            <input type="text" id="unionName" name="unionName" autocomplete="organization" placeholder="Nombre completo del sindicato" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="unionRsu">RSU</label>
+                            <input type="text" id="unionRsu" name="unionRsu" autocomplete="off" placeholder="Registro sindical (RSU)" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="unionEmail">Correo de contacto sindical</label>
+                            <input type="email" id="unionEmail" name="unionEmail" autocomplete="off" placeholder="sindicato@ejemplo.cl" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="unionEmployer">Empresa empleadora vinculada</label>
+                            <input type="text" id="unionEmployer" name="unionEmployer" autocomplete="organization" placeholder="Nombre de la empresa empleadora" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="unionEmployerRut">RUT de la empresa</label>
+                            <input type="text" id="unionEmployerRut" name="unionEmployerRut" autocomplete="off" placeholder="76.123.123-K" required>
+                            <label class="checkbox-row" for="unionIsIntercompany"><input type="checkbox" id="unionIsIntercompany" name="unionIsIntercompany"> Este es un sindicato interempresa</label>
+                            <p class="access-description">Puedes registrarlo igualmente. Si marcas esta opción, las Herramientas Laborales quedarán pendientes de revisión por NEOMEC, porque los antecedentes deben analizarse por empleador y liquidación. Un sindicato interempresa no puede afiliarse a una Federación en NEOMEC.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="unionApplicantName">Nombre completo del solicitante</label>
+                            <input type="text" id="unionApplicantName" name="applicantName" autocomplete="name" placeholder="Nombre y apellidos" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="unionApplicantRut">RUT personal del solicitante</label>
+                            <input type="text" id="unionApplicantRut" name="applicantRut" autocomplete="off" placeholder="12.345.678-9" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="unionApplicantEmail">Correo personal del solicitante</label>
+                            <input type="email" id="unionApplicantEmail" name="applicantEmail" autocomplete="email" placeholder="correo@ejemplo.cl" required>
+                        </div>
+                        <div class="form-group"><label for="unionVigenciaDesde">Inicio de vigencia institucional</label><input type="date" id="unionVigenciaDesde" required></div>
+                        <div class="form-group"><label for="unionVigenciaHasta">Término de vigencia institucional</label><input type="date" id="unionVigenciaHasta" required></div>
+                        <fieldset class="union-leaders">
+                            <legend>Dirigentes iniciales</legend>
+                            <p class="access-description">Se registrarán los datos de los tres dirigentes. El envío de invitaciones y la configuración de accesos se abordarán en una etapa posterior.</p>
+                            <h3>Presidente</h3>
+                            <div class="form-group"><label for="unionPresidentName">Nombre completo</label><input type="text" id="unionPresidentName" autocomplete="off" required></div>
+                            <div class="form-group"><label for="unionPresidentRut">RUT personal</label><input type="text" id="unionPresidentRut" placeholder="12.345.678-9" autocomplete="off" required></div>
+                            <div class="form-group"><label for="unionPresidentEmail">Correo personal</label><input type="email" id="unionPresidentEmail" placeholder="presidente@ejemplo.cl" autocomplete="off" required></div>
+                            <h3>Secretario</h3>
+                            <div class="form-group"><label for="unionSecretaryName">Nombre completo</label><input type="text" id="unionSecretaryName" autocomplete="off" required></div>
+                            <div class="form-group"><label for="unionSecretaryRut">RUT personal</label><input type="text" id="unionSecretaryRut" placeholder="12.345.678-9" autocomplete="off" required></div>
+                            <div class="form-group"><label for="unionSecretaryEmail">Correo personal</label><input type="email" id="unionSecretaryEmail" placeholder="secretario@ejemplo.cl" autocomplete="off" required></div>
+                            <h3>Tesorero</h3>
+                            <div class="form-group"><label for="unionTreasurerName">Nombre completo</label><input type="text" id="unionTreasurerName" autocomplete="off" required></div>
+                            <div class="form-group"><label for="unionTreasurerRut">RUT personal</label><input type="text" id="unionTreasurerRut" placeholder="12.345.678-9" autocomplete="off" required></div>
+                            <div class="form-group"><label for="unionTreasurerEmail">Correo personal</label><input type="email" id="unionTreasurerEmail" placeholder="tesorero@ejemplo.cl" autocomplete="off" required></div>
+                        </fieldset>
+                        <button type="submit" id="unionAccountValidateButton" class="access-button">Revisar datos y continuar</button>
+                        <button type="button" id="backFromUnionFormButton" class="secondary-button">Volver a elegir tipo de cuenta</button>
+                        <div id="unionAccountMessage" class="access-message" aria-live="polite"></div>
+                    </form>
+                </div>
+                <footer class="access-footer">
+                    <span>NEOMEC</span>
+                    <span>Construcción en desarrollo</span>
+                </footer>
+            </section>
+
+            <section id="unionReviewCard" class="access-card hidden">
+                <header class="access-header"><div class="access-brand">NEOMEC</div><p class="access-subtitle">Confirmación de Cuenta Sindical</p></header>
+                <div class="access-content">
+                    <h1>Revisa los datos del Sindicato</h1>
+                    <p class="access-description">Al confirmar, se guardarán gratuitamente en Supabase los datos del sindicato, del solicitante, de la Cuenta Sindical y de los tres dirigentes. La creación de la cuenta no implica contratar ni pagar un plan. En esta etapa no se enviarán invitaciones ni se configurará el acceso a la cuenta.</p>
+                    <div id="unionReviewSummary" class="review-data"></div>
+                    <div class="welcome-actions"><button type="button" id="editUnionDataButton" class="secondary-button">Volver a editar</button><button type="button" id="confirmUnionCreationButton" class="access-button">Crear Cuenta Sindical gratuitamente</button></div>
+                    <div id="unionReviewMessage" class="access-message" aria-live="polite"></div>
+                    <button type="button" id="finishUnionCreationButton" class="secondary-button">Volver al inicio</button>
+                </div>
+                <footer class="access-footer"><span>NEOMEC</span><span>Construcción en desarrollo</span></footer>
+            </section>
+
+            <section id="federationAccountFormCard" class="access-card hidden">
+                <header class="access-header">
+                    <div class="access-brand">NEOMEC</div>
+                    <p class="access-subtitle">Registro de Cuenta Federación</p>
+                </header>
+                <div class="access-content">
+                    <h1>Datos de la Federación</h1>
+                    <p class="access-description">Registra gratuitamente la Federación, la persona solicitante y sus tres administradores iniciales: Presidente, Secretario y Tesorero. Crear la cuenta no significa contratar un plan ni habilitar servicios pagados. No se enviarán invitaciones.</p>
+                    <form id="federationAccountForm" class="access-form">
+                        <div class="form-group"><label for="federationName">Nombre completo de la Federación</label><input type="text" id="federationName" autocomplete="organization" required></div>
+                        <div class="form-group"><label for="federationRegistry">Número de registro de la Federación (si corresponde)</label><input type="text" id="federationRegistry" autocomplete="off" placeholder="Identificador o registro (opcional)"></div>
+                        <div class="form-group"><label for="federationEmail">Correo de contacto de la Federación</label><input type="email" id="federationEmail" autocomplete="off" required></div>
+                        <div class="form-group"><label for="federationEmployer">Empresa empleadora vinculada</label><input type="text" id="federationEmployer" autocomplete="organization" required></div>
+                        <div class="form-group"><label for="federationEmployerRut">RUT de la empresa</label><input type="text" id="federationEmployerRut" autocomplete="off" placeholder="76.123.123-K" required><p class="access-description">NEOMEC no admite federaciones interempresas: los sindicatos afiliados deben compartir el mismo RUT de empresa de la Federación.</p></div>
+                        <div class="form-group"><label for="federationApplicantName">Nombre completo del solicitante</label><input type="text" id="federationApplicantName" autocomplete="name" required></div>
+                        <div class="form-group"><label for="federationApplicantRut">RUT personal del solicitante</label><input type="text" id="federationApplicantRut" autocomplete="off" placeholder="12.345.678-9" required></div>
+                        <div class="form-group"><label for="federationApplicantEmail">Correo personal del solicitante</label><input type="email" id="federationApplicantEmail" autocomplete="email" required></div>
+                        <div class="form-group"><label for="federationVigenciaDesde">Inicio de vigencia institucional</label><input type="date" id="federationVigenciaDesde" required></div>
+                        <div class="form-group"><label for="federationVigenciaHasta">Término de vigencia institucional</label><input type="date" id="federationVigenciaHasta" required></div>
+                        <fieldset class="union-leaders">
+                            <legend>Administradores iniciales de la Federación</legend>
+                            <p class="access-description">Se registran únicamente los tres cargos administrativos iniciales acordados. Esto no registra automáticamente a los demás integrantes del directorio ni configura sus accesos.</p>
+                            <h3>Presidente</h3>
+                            <div class="form-group"><label for="federationPresidentName">Nombre completo</label><input type="text" id="federationPresidentName" autocomplete="off" required></div>
+                            <div class="form-group"><label for="federationPresidentRut">RUT personal</label><input type="text" id="federationPresidentRut" placeholder="12.345.678-9" autocomplete="off" required></div>
+                            <div class="form-group"><label for="federationPresidentEmail">Correo personal</label><input type="email" id="federationPresidentEmail" autocomplete="off" required></div>
+                            <h3>Secretario</h3>
+                            <div class="form-group"><label for="federationSecretaryName">Nombre completo</label><input type="text" id="federationSecretaryName" autocomplete="off" required></div>
+                            <div class="form-group"><label for="federationSecretaryRut">RUT personal</label><input type="text" id="federationSecretaryRut" placeholder="12.345.678-9" autocomplete="off" required></div>
+                            <div class="form-group"><label for="federationSecretaryEmail">Correo personal</label><input type="email" id="federationSecretaryEmail" autocomplete="off" required></div>
+                            <h3>Tesorero</h3>
+                            <div class="form-group"><label for="federationTreasurerName">Nombre completo</label><input type="text" id="federationTreasurerName" autocomplete="off" required></div>
+                            <div class="form-group"><label for="federationTreasurerRut">RUT personal</label><input type="text" id="federationTreasurerRut" placeholder="12.345.678-9" autocomplete="off" required></div>
+                            <div class="form-group"><label for="federationTreasurerEmail">Correo personal</label><input type="email" id="federationTreasurerEmail" autocomplete="off" required></div>
+                        </fieldset>
+                        <button type="submit" id="federationAccountValidateButton" class="access-button">Revisar datos y continuar</button>
+                        <button type="button" id="backFromFederationFormButton" class="secondary-button">Volver a elegir tipo de cuenta</button>
+                        <div id="federationAccountMessage" class="access-message" aria-live="polite"></div>
+                    </form>
+                </div>
+                <footer class="access-footer"><span>NEOMEC</span><span>Construcción en desarrollo</span></footer>
+            </section>
+
+            <section id="federationReviewCard" class="access-card hidden">
+                <header class="access-header"><div class="access-brand">NEOMEC</div><p class="access-subtitle">Confirmación de Cuenta Federación</p></header>
+                <div class="access-content">
+                    <h1>Revisa los datos de la Federación</h1>
+                    <p class="access-description">Al confirmar se guardarán gratuitamente la Federación, su Cuenta Federación y los tres administradores iniciales. No se creará una cuenta personal ni se contratará un plan. Tampoco se enviarán invitaciones.</p>
+                    <div id="federationReviewSummary" class="review-data"></div>
+                    <div class="welcome-actions"><button type="button" id="editFederationDataButton" class="secondary-button">Volver a editar</button><button type="button" id="confirmFederationCreationButton" class="access-button">Crear Cuenta Federación gratuitamente</button></div>
+                    <div id="federationReviewMessage" class="access-message" aria-live="polite"></div>
+                    <button type="button" id="finishFederationCreationButton" class="secondary-button">Volver al inicio</button>
+                </div>
+                <footer class="access-footer"><span>NEOMEC</span><span>Construcción en desarrollo</span></footer>
+            </section>
+
+            <section id="accessCard" class="access-card hidden">
+                <header class="access-header">
+                    <div class="access-brand">NEOMEC</div>
+                    <p class="access-subtitle">Ingreso a la plataforma</p>
+                </header>
+
+                <div class="access-content">
+                    <h1>Ingresar a NEOMEC</h1>
+                    <p class="access-description">
+                        Ingresa con los datos de tu cuenta para continuar.
+                    </p>
+
+                    <form id="accessForm" class="access-form">
+                        <div class="form-group">
+                            <label for="accessIdentifier">Correo electrónico</label>
+                            <input
+                                type="email"
+                                id="accessIdentifier"
+                                name="identifier"
+                                autocomplete="username"
+                                placeholder="correo@ejemplo.cl"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="accessPassword">Contraseña</label>
+                            <input
+                                type="password"
+                                id="accessPassword"
+                                name="password"
+                                autocomplete="current-password"
+                                placeholder="Ingresa tu contraseña"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" id="accessButton" class="access-button">
+                            Ingresar
+                        </button>
+
+                        <button type="button" id="backFromLoginButton" class="secondary-button hidden" aria-hidden="true" tabindex="-1">
+                            Volver
+                        </button>
+
+                        <div id="accessMessage" class="access-message" aria-live="polite"></div>
+                    </form>
+                </div>
+
+                <footer class="access-footer">
+                    <span>NEOMEC</span>
+                    <span>Construcción en desarrollo</span>
+                </footer>
+            </section>
+
+            <section id="accountCard" class="access-card hidden">
+                <header class="access-header">
+                    <div class="access-brand">NEOMEC</div>
+                    <p class="access-subtitle">Creación de cuenta</p>
+                </header>
+
+                <div class="access-content">
+                    <h1>Crear cuenta NEOMEC</h1>
+                    <p class="access-description">
+                        Completa tus datos para crear tu cuenta y asociarla a tu persona.
+                    </p>
+
+                    <form id="accountForm" class="access-form">
+                        <div class="form-group">
+                            <label for="accountName">Nombre completo</label>
+                            <input
+                                type="text"
+                                id="accountName"
+                                name="name"
+                                autocomplete="name"
+                                placeholder="Nombre y apellidos"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="accountRut">RUT</label>
+                            <input
+                                type="text"
+                                id="accountRut"
+                                name="rut"
+                                autocomplete="off"
+                                placeholder="12.345.678-9"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="accountEmail">Correo electrónico</label>
+                            <input
+                                type="email"
+                                id="accountEmail"
+                                name="email"
+                                autocomplete="email"
+                                placeholder="correo@ejemplo.cl"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="accountPassword">Contraseña</label>
+                            <input
+                                type="password"
+                                id="accountPassword"
+                                name="password"
+                                autocomplete="new-password"
+                                placeholder="Crea una contraseña"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" id="accountButton" class="access-button">
+                            Continuar
+                        </button>
+
+                        <button type="button" id="backFromAccountButton" class="secondary-button">
+                            Volver
+                        </button>
+
+                        <div id="accountMessage" class="access-message" aria-live="polite"></div>
+                    </form>
+                </div>
+
+                <!--
+                    MAPA DE CONSTRUCCION NEOMEC
+
+                    MAPA ACTUAL DE CONSTRUCCION
+
+                    [HITO 01 - VALIDADO]
+                    Acceso / Creacion de cuenta
+                    Persona
+                    Cuenta
+                    Flujo de revision
+
+                    [HITO 02 - EN CONSTRUCCION]
+                    Relacion Cuenta <-> Persona
+                    Motor de determinacion de contextos
+                    Contextos disponibles segun datos existentes
+
+                    [PROXIMOS HITOS]
+                    Relaciones Persona <-> Organizacion
+                    Servicios
+                    Uso
+                    Resultado
+                    Persistencia real Supabase
+
+                    El mapa muestra la arquitectura de construccion conocida.
+                    Solo las partes implementadas en el hito actual se ejecutan.
+                -->
+
+                <footer class="access-footer">
+                    <span>NEOMEC</span>
+                    <span>Construcción en desarrollo</span>
+                </footer>
+            </section>
+
+            <section id="reviewCard" class="access-card hidden">
+                <header class="access-header">
+                    <div class="access-brand">NEOMEC</div>
+                    <p class="access-subtitle">Revisión de datos</p>
+                </header>
+
+                <div class="access-content">
+                    <h1>Revisa tus datos</h1>
+                    <p class="access-description">
+                        Verifica que la información ingresada sea correcta antes de continuar.
+                    </p>
+
+                    <div class="review-data">
+                        <div class="review-item">
+                            <span class="review-label">Nombre completo</span>
+                            <span id="reviewName" class="review-value"></span>
+                        </div>
+
+                        <div class="review-item">
+                            <span class="review-label">RUT</span>
+                            <span id="reviewRut" class="review-value"></span>
+                        </div>
+
+                        <div class="review-item">
+                            <span class="review-label">Correo electrónico</span>
+                            <span id="reviewEmail" class="review-value"></span>
+                        </div>
+
+                        <div class="review-item">
+                            <span class="review-label">Contraseña</span>
+                            <span id="reviewPassword" class="review-value"></span>
+                        </div>
+                    </div>
+
+                    <p class="review-question">
+                        ¿Los datos son correctos?
+                    </p>
+
+                    <div class="welcome-actions">
+                        <button type="button" id="editAccountButton" class="secondary-button">
+                            Volver a editar
+                        </button>
+
+                        <button type="button" id="confirmAccountButton" class="access-button">
+                            Confirmar creación
+                        </button>
+                    </div>
+
+                    <div id="reviewMessage" class="access-message" aria-live="polite"></div>
+                </div>
+
+                <footer class="access-footer">
+                    <span>NEOMEC</span>
+                    <span>Construcción en desarrollo</span>
+                </footer>
+            </section>
+
+            <section id="contextCard" class="context-card hidden">
+                <header class="context-header">
+                    <div class="context-brand">NEOMEC</div>
+                    <p class="context-subtitle">Motor NEOMEC</p>
+                </header>
+
+                <div class="context-content">
+                    <h1>Accesos disponibles</h1>
+                    <p class="context-description">
+                        NEOMEC determina los contextos disponibles según la cuenta, la persona y las relaciones existentes.
+                    </p>
+
+                    <div id="contextOptions" class="context-options"></div>
+
+
+
+                    <button type="button" id="exitNeomecButton" class="secondary-button">
+                        Cerrar sesión
+                    </button>
+
+                    <div id="contextMessage" class="context-message" aria-live="polite"></div>
+                    <button type="button" id="openContextToolsButton" class="access-button hidden">Ver herramientas de este contexto</button>
+                </div>
+
+                <footer class="access-footer">
+                    <span>NEOMEC</span>
+                    <span>Construcción en desarrollo</span>
+                </footer>
+            </section>
+
+
+            <section id="contextToolsCard" class="context-card hidden">
+                <header class="context-header"><div class="context-brand">NEOMEC</div><p class="context-subtitle" id="toolsContextSubtitle">Herramientas disponibles</p></header>
+                <div class="context-content"><h1 id="toolsContextTitle">Herramientas del contexto</h1><div id="contextToolsOptions" class="context-options"></div></div>
+                <footer class="access-footer"><span>NEOMEC</span><span>Herramientas autorizadas</span></footer>
+            </section>
+
+
+            <section id="tesoreriaMenuCard" class="context-card hidden tes-menu-card" aria-labelledby="tesMenuTitulo">
+              <header class="context-header"><div class="context-brand">NEOMEC</div><p class="context-subtitle" id="tesMenuContexto">Tesorería Federativa</p></header>
+              <div class="context-content"><h1 id="tesMenuTitulo">Tesorería</h1><p class="tes-intro">Selecciona el proceso que deseas utilizar.</p>
+                <div class="tes-menu-options">
+                  <button type="button" id="tesAbrirProyecto" class="context-option context-option--tile tesoreria-proceso-option"><span class="context-option-icon" aria-hidden="true"><img class="tesoreria-proceso-icon-image" src="assets/iconos/biblioteca/ingresos y gastos.webp" alt=""></span><span class="context-option-copy"><span class="context-option-title">PROYECTO DE INGRESOS Y GASTOS</span><span class="context-option-description">Construcción y administración del presupuesto anual de la Federación.</span></span></button>
+                  <button type="button" id="tesAbrirCartola" class="context-option context-option--tile tesoreria-proceso-option"><span class="context-option-icon" aria-hidden="true"><img class="tesoreria-proceso-icon-image" src="assets/iconos/biblioteca/construir cartola.webp" alt=""></span><span class="context-option-copy"><span class="context-option-title">CONSTRUIR CARTOLA</span><span class="context-option-description">Diseña y configura la cartola anual, sus tablas de ingresos y egresos.</span></span></button>
+                  <button type="button" id="tesAbrirUsoCartola" class="context-option context-option--tile tesoreria-proceso-option"><span class="context-option-icon" aria-hidden="true"><img class="tesoreria-proceso-icon-image" src="assets/iconos/biblioteca/utilizar cartola.webp" alt=""></span><span class="context-option-copy"><span class="context-option-title">UTILIZAR CARTOLA</span><span class="context-option-description">Consulta la cartola que ya diseñaste y actualiza sus valores.</span></span></button>
+                  <button type="button" id="tesAbrirRendiciones" class="context-option context-option--tile tesoreria-proceso-option"><span class="context-option-icon" aria-hidden="true"><img class="tesoreria-proceso-icon-image" src="assets/iconos/biblioteca/rendiciones.webp?v=20261218-v46" alt=""></span><span class="context-option-copy"><span class="context-option-title">GESTOR DE RENDICIONES</span><span class="context-option-description">Acceso del tesorero para revisar y administrar las rendiciones presentadas por los directores.</span></span></button>
+                </div>
+                <div class="tes-footer-actions"><button type="button" id="tesMenuVolverHerramientas" class="secondary-button">Volver a herramientas</button></div>
+              </div><footer class="access-footer"><span>NEOMEC</span><span>Tesorería Federativa</span></footer>
+            </section>
+
+            <section id="tesoreriaRendicionesCard" class="access-card hidden" aria-labelledby="rendicionFormularioTitulo">
+              <div class="rd-shell">
+                <p id="rendicionesContexto" hidden></p>
+                <p id="rendicionesEstado" class="rd-status rd-transfer-status" role="status" aria-live="polite" hidden></p>
+                <section id="rendicionFormularioPanel" class="rd-panel rd-form-panel">
+                  <h2 id="rendicionFormularioTitulo">Registrar rendición</h2>
+                  <form id="rendicionForm">
+                    <div class="rd-grid rd-meta-grid">
+                      <label>Fecha de la actividad<input id="rendicionFecha" type="date" required></label>
+                      <label>Actividad<select id="rendicionActividadModo"><option value="AGENDA">Seleccionar desde Agenda</option><option value="DECLARADA">Actividad no registrada en Agenda</option></select></label>
+                      <label id="rendicionAgendaWrap">Actividad de Agenda<select id="rendicionAgendaEvento" required><option value="">Cargando Agenda…</option></select></label>
+                      <label id="rendicionActividadDeclaradaWrap" hidden>Nombre / descripción de la actividad<input id="rendicionActividadDeclarada" maxlength="300" placeholder="Describe la actividad"></label>
+                      <button type="button" id="rendicionAgregarGasto" class="secondary-button rd-add-expense">＋ Agregar gasto</button>
+                    </div>
+                    <div id="rendicionGastos"></div>
+                    <button type="submit" id="rendicionEnviar" class="access-button rd-submit">Enviar rendición</button>
+                  </form>
+                </section>
+                <section id="rendicionesRevisionPanel" class="rd-panel" aria-label="Rendiciones">
+                  <div id="rendicionesVistaDirector" class="rd-view rd-view-director">
+                    <div id="rendicionesFiltrosDirector" class="rd-filters rd-filters-director">
+                      <div class="rd-filter-heading">
+                        <h2>Mis rendiciones</h2>
+                        <p id="rendicionesConteo" class="rd-filter-count" aria-live="polite"></p>
+                      </div>
+                      <label class="rd-status-filter">
+                        <span class="rd-visually-hidden">Estado de rendición</span>
+                        <select id="rendicionesFiltroEstadoDirector">
+                          <option value="">Todos los estados</option>
+                          <option value="PENDIENTE">PENDIENTE</option>
+                          <option value="OBSERVADA">OBSERVADA</option>
+                          <option value="APROBADA">APROBADA</option>
+                          <option value="RECHAZADA">RECHAZADA</option>
+                          <option value="PAGADA">PAGADA</option>
+                        </select>
+                      </label>
+                      <button type="button" id="rendicionesLimpiarFiltrosDirector" class="secondary-button rd-filter-clear">Limpiar filtros</button>
+                    </div>
+                    <div id="rendicionesListadoDirector" class="rd-list rd-list-director"></div>
+                  </div>
+
+                  <div id="rendicionesVistaTesoreria" class="rd-view rd-view-treasury" hidden>
+                    <h2 class="rd-treasury-title">Rendiciones recibidas</h2>
+                    <div class="rd-transfer-actions">
+                      <button type="button" id="rendicionesMigrarMEC" class="access-button rd-transfer-button" hidden>Transferir comprobantes históricos MEC (120)</button>
+                    </div>
+                    <div id="rendicionesFiltrosTesoreria" class="rd-filters rd-filters-treasury">
+                      <div class="rd-treasury-filter-fields">
+                        <label class="rd-status-filter">
+                          <span id="rendicionesConteoTesoreria" class="rd-filter-count" aria-live="polite">Mostrando 0 de 0 rendiciones</span>
+                          <select id="rendicionesFiltroEstadoTesoreria">
+                            <option value="">Todos los estados</option>
+                            <option value="PENDIENTE">PENDIENTE</option>
+                            <option value="OBSERVADA">OBSERVADA</option>
+                            <option value="APROBADA">APROBADA</option>
+                            <option value="RECHAZADA">RECHAZADA</option>
+                            <option value="PAGADA">PAGADA</option>
+                          </select>
+                        </label>
+                        <label>Nombre del director<input id="rendicionesFiltroNombreTesoreria" type="search" placeholder="Buscar por nombre…" autocomplete="off"></label>
+                        <label>Cargo del director<select id="rendicionesFiltroCargoTesoreria"><option value="">Todos los cargos</option></select></label>
+                        <button type="button" id="rendicionesLimpiarFiltrosTesoreria" class="secondary-button rd-filter-clear">Limpiar filtros</button>
+                      </div>
+                    </div>
+                    <div id="rendicionesListadoTesoreria" class="rd-list rd-list-treasury"></div>
+                  </div>
+                </section>
+                <div class="tes-footer-actions"><button type="button" id="rendicionesVolver" class="secondary-button">Volver a herramientas</button></div>
+              </div>
+            </section>
+
+            <section id="tesoreriaCartolaCard" class="access-card hidden" aria-labelledby="cartolaTitulo">
+              <div class="cartola-shell">
+                <header class="cartola-header"><p class="cartola-eyebrow">NEOMEC · TESORERÍA FEDERATIVA</p><h1 id="cartolaTitulo">CONSTRUIR CARTOLA</h1><p id="cartolaContexto">Federación activa</p><p class="cartola-intro">Construye tu estructura anual. Las tablas de ingresos y egresos son independientes; cada una administra sus propias filas y sumatorias.</p></header>
+                <section class="cartola-config cartola-config-redesign cartola-config-reference-layout">
+                  <div class="cartola-config-top">
+                    <div class="cartola-config-top-main">
+                      <p id="cartolaEstado" role="status" aria-live="polite">La estructura se guarda separadamente del presupuesto y no altera sus datos.</p>
+                      <div class="cartola-config-actions">
+                        <button type="button" id="cartolaNueva" class="secondary-button">＋ Nueva cartola</button>
+                        <button type="button" id="cartolaGuardar" class="access-button">Guardar construcción</button>
+                      </div>
+                    </div>
+                    <div class="cartola-saved-admin">
+                      <label>Cartolas guardadas<select id="cartolaGuardadas"><option value="">Nueva cartola</option></select></label>
+                      <button type="button" id="cartolaEliminarEjercicio" class="cartola-danger" title="Eliminar ejercicio financiero" aria-label="Eliminar ejercicio financiero" hidden disabled><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></svg></span></button>
+                    </div>
+                  </div>
+                  <div class="cartola-config-grid">
+                    <label id="cartolaNombreWrap">Nombre de la cartola<input id="cartolaNombre" maxlength="120" placeholder="Ej.: Cartola financiera 2026–2027"></label>
+                    <label>Modalidad<select id="cartolaModalidad"><option value="independiente">Ejercicio independiente (cartolas antiguas)</option><option value="plan">Vinculada a Proyecto de Ingresos y Gastos</option></select></label>
+                    <label id="cartolaPlanWrap" class="hidden">Proyecto de ingresos y gastos<select id="cartolaPlan"><option value="">Selecciona un proyecto</option></select></label>
+                    <label id="cartolaFechaInicioWrap">Primer mes del ejercicio<input id="cartolaFechaInicio" type="month"></label>
+                  </div>
+                  <div id="cartolaPeriodosConfig"><div class="cartola-months-heading"><strong>Períodos mensuales</strong><span>Doce columnas configurables por ejercicio</span></div><div id="cartolaMeses" class="cartola-month-grid"></div></div>
+                </section>
+                <section class="cartola-visual-workspace" id="cartolaVisualWorkspace" aria-label="Constructor visual de tablas">
+                  <div class="cartola-view-switch">
+                    <div><h2>Diseña tu Cartola</h2><p>Organiza las tablas y sus relaciones en un esquema.</p></div>
+                    <div class="cartola-view-switch-actions"><button type="button" class="access-button" id="cartolaShowMap" aria-pressed="true">⌘ Esquema visual</button><button type="button" class="secondary-button" id="cartolaShowEditor" aria-pressed="false">▤ Editor de tablas</button></div>
+                  </div>
+                  <div class="cartola-schema-tools-panel">
+                    <div class="cartola-schema-builder-info">
+                      <h3>Componentes disponibles</h3>
+                      <p>Arrastra un componente hasta la zona de Columnas o Filas de la tabla.</p>
+                      <div class="cartola-map-help">
+                        <span><strong>Construir:</strong> arrastra componentes a las zonas Columnas o Filas.</span>
+                        <span><strong>Conectar:</strong> arrastra el punto de la tabla fuente hasta la receptora.</span>
+                      </div>
+                    </div>
+                    <div class="cartola-schema-actions-grid" aria-label="Acciones para crear tablas y datos">
+                      <button type="button" class="secondary-button" id="cartolaMapAddIncome">＋ Ingreso</button>
+                      <button type="button" class="secondary-button" id="cartolaMapAddExpense">＋ Egreso</button>
+                      <button type="button" class="secondary-button" id="cartolaMapAddAux">＋ Tabla auxiliar</button>
+                      <button type="button" class="secondary-button" id="cartolaMapAddTable" hidden>＋ Crear tabla visual</button>
+                      <button type="button" class="secondary-button" id="cartolaSchemaCreateData">＋ Crear dato</button>
+                      <button type="button" class="secondary-button" id="cartolaMapAddValue">＋ Tabla valor</button>
+                      <button type="button" class="secondary-button" id="cartolaValueSetFactor" disabled>Ingresar Valor</button>
+                      <button type="button" class="secondary-button" id="cartolaValueSetOperation" disabled>Elegir Función</button>
+                    </div>
+                  </div>
+                  <div class="cartola-schema-palette" id="cartolaSchemaPalette" aria-label="Componentes de datos arrastrables"></div>
+                  <div class="cartola-map-toolbar"><span id="cartolaMapCount" aria-live="polite"></span><div class="cartola-map-zoom"><button type="button" id="cartolaMapZoomToggle" aria-expanded="false" aria-controls="cartolaMapZoomControls" title="Ajustar tamaño del área de trabajo" aria-label="Ajustar tamaño del área de trabajo">⌕</button><div id="cartolaMapZoomControls" class="cartola-map-zoom-controls" hidden><button type="button" id="cartolaMapZoomOut" title="Alejar" aria-label="Alejar">−</button><output id="cartolaMapZoomValue" aria-live="polite">100%</output><button type="button" id="cartolaMapZoomIn" title="Acercar" aria-label="Acercar">＋</button><button type="button" id="cartolaMapZoomReset" title="Restablecer tamaño" aria-label="Restablecer tamaño">↺</button></div></div></div>
+                  <div class="cartola-map-viewport" id="cartolaMapViewport"><div class="cartola-map-canvas" id="cartolaMapCanvas"><svg class="cartola-map-lines" id="cartolaMapLines" aria-hidden="true"></svg><div id="cartolaMapEdgeTools" aria-label="Controles de vínculos"></div><div id="cartolaMapNodes"></div></div></div>
+                  <p class="cartola-map-status" id="cartolaMapStatus" role="status" aria-live="polite">Las flechas indican el flujo entre tablas. Cuando NEOMEC reconoce los componentes y sus relaciones, la consolidación se configura automáticamente.</p>
+                  <div id="cartolaCustomDataDialog" class="cartola-schema-name-backdrop" role="dialog" aria-modal="true" aria-labelledby="cartolaCustomDataTitle" aria-describedby="cartolaCustomDataHelp" aria-hidden="true" hidden><div class="cartola-schema-name-dialog cartola-custom-data-dialog"><h3 id="cartolaCustomDataTitle">Crear grupo de datos</h3><p id="cartolaCustomDataHelp">Define el nombre del botón y escribe un dato por línea. Luego podrás arrastrarlo a filas o columnas.</p><label for="cartolaCustomDataName">Nombre del botón</label><input id="cartolaCustomDataName" type="text" maxlength="100" autocomplete="off" placeholder="Ej.: Tipos de aporte" required><label for="cartolaCustomDataValues" style="margin-top:14px">Datos del grupo (uno por línea)</label><textarea id="cartolaCustomDataValues" rows="8" maxlength="12000" placeholder="Aporte ordinario&#10;Aporte extraordinario&#10;Aporte especial" required></textarea><div class="cartola-schema-name-actions"><button type="button" class="secondary-button" id="cartolaCustomDataCancel">Cancelar</button><button type="button" class="access-button" id="cartolaCustomDataSave">Guardar grupo</button></div></div></div>
+                  <div id="cartolaValueConfigDialog" class="cartola-schema-name-backdrop" role="dialog" aria-modal="true" aria-labelledby="cartolaValueConfigTitle" aria-describedby="cartolaValueConfigHelp" aria-hidden="true" hidden><div class="cartola-schema-name-dialog"><h3 id="cartolaValueConfigTitle">Configurar Tabla Valor</h3><p id="cartolaValueConfigHelp">La configuración se aplicará a todos los valores de la tabla, en todas sus filas y columnas.</p><div id="cartolaValueFactorField"><label for="cartolaValueFactorInput">Valor del factor</label><input id="cartolaValueFactorInput" type="number" step="any" inputmode="decimal" value="0"></div><div id="cartolaValueOperationField" hidden><label for="cartolaValueOperationSelect">Función matemática</label><select id="cartolaValueOperationSelect"><option value="add">＋ Sumar (+)</option><option value="subtract">− Restar (−)</option><option value="multiply">× Multiplicar (×)</option><option value="divide">÷ Dividir (÷)</option></select></div><div class="cartola-schema-name-actions"><button type="button" class="secondary-button" id="cartolaValueConfigCancel">Cancelar</button><button type="button" class="access-button" id="cartolaValueConfigSave">Aplicar</button></div></div></div>
+                  <div id="cartolaSchemaNameDialog" class="cartola-schema-name-backdrop" role="dialog" aria-modal="true" aria-labelledby="cartolaSchemaNameTitle" aria-describedby="cartolaSchemaNameHelp" aria-hidden="true" hidden><div class="cartola-schema-name-dialog"><h3 id="cartolaSchemaNameTitle">Identificar tabla</h3><p id="cartolaSchemaNameHelp">Escribe el nombre con el que esta tabla aparecerá en el esquema y en la Cartola.</p><label for="cartolaSchemaNameInput">Nombre de la tabla</label><input id="cartolaSchemaNameInput" type="text" maxlength="120" autocomplete="off" placeholder="Ej.: Aportes por sindicato" required><div class="cartola-schema-name-actions"><button type="button" class="secondary-button" id="cartolaSchemaNameCancel">Cancelar</button><button type="button" class="access-button" id="cartolaSchemaNameSave">Guardar nombre</button></div></div></div>
+                </section>
+                <section class="cartola-builder-detail cartola-editor-workspace">
+                  <div class="cartola-editor-return"><button type="button" class="secondary-button" id="cartolaBackToMap">← Volver al esquema visual</button><div class="cartola-editor-scope-actions"><button type="button" class="secondary-button" id="cartolaEditorShowAll" hidden>Mostrar todas las tablas</button><button type="button" class="secondary-button" id="cartolaEditorOnlySelected" hidden>Ocultar el resto de las tablas</button><span id="cartolaEditorScopeNote">Editor de tablas · Puedes trabajar en cualquier orden.</span></div></div>
+                  <section class="cartola-group" data-cartola-group="ingreso">
+                  <div class="cartola-group-head"><div><h2>Tablas de ingresos</h2><p>Crea todas las tablas independientes que necesites.</p></div><button type="button" id="cartolaAgregarIngreso" class="access-button">＋ Agregar tabla de ingresos</button></div>
+                  <div class="cartola-tab-row"><nav id="cartolaIngresoTabs" class="cartola-tabs" aria-label="Pestañas de ingresos"></nav><div class="cartola-tab-scroll"><button type="button" data-cartola-scroll="ingreso" data-dir="-1" aria-label="Desplazar a la izquierda">‹</button><button type="button" data-cartola-scroll="ingreso" data-dir="1" aria-label="Desplazar a la derecha">›</button></div></div>
+                  <div id="cartolaIngresoPanel" class="cartola-table-host"></div>
+                </section>
+                <section class="cartola-group cartola-builder-detail" data-cartola-group="egreso">
+                  <div class="cartola-group-head"><div><h2>Tablas de egresos</h2><p>Se mantienen separadas de ingresos y tienen sumatorias propias.</p></div><button type="button" id="cartolaAgregarEgreso" class="access-button">＋ Agregar tabla de egresos</button></div>
+                  <div class="cartola-tab-row"><nav id="cartolaEgresoTabs" class="cartola-tabs" aria-label="Pestañas de egresos"></nav><div class="cartola-tab-scroll"><button type="button" data-cartola-scroll="egreso" data-dir="-1" aria-label="Desplazar a la izquierda">‹</button><button type="button" data-cartola-scroll="egreso" data-dir="1" aria-label="Desplazar a la derecha">›</button></div></div>
+                  <div id="cartolaEgresoPanel" class="cartola-table-host"></div>
+                </section>
+                <section class="cartola-group cartola-builder-detail" data-cartola-group="auxiliary" aria-labelledby="cartolaAuxTitulo">
+                  <div class="cartola-group-head"><div><h2 id="cartolaAuxTitulo">Tablas vinculadas</h2><p>Tablas auxiliares creadas con el mismo generador. Pueden alimentar una o varias tablas receptoras y no se suman como ingresos o egresos independientes.</p></div></div>
+                  <div class="cartola-tab-row"><nav id="cartolaAuxTabs" class="cartola-tabs" aria-label="Tablas vinculadas"></nav><div class="cartola-tab-scroll"><button type="button" data-cartola-scroll="auxiliary" data-dir="-1" aria-label="Desplazar a la izquierda">‹</button><button type="button" data-cartola-scroll="auxiliary" data-dir="1" aria-label="Desplazar a la derecha">›</button></div></div>
+                  <div id="cartolaAuxPanel" class="cartola-table-host"></div>
+                </section>
+                <section class="cartola-group cartola-global-totals" data-cartola-scope-extra aria-labelledby="cartolaTotalesTitulo">
+                  <div class="cartola-group-head"><div><h2 id="cartolaTotalesTitulo">Resumen general de ingresos y egresos</h2><p>Sumatoria consolidada de todas las tablas de ingresos y de todas las tablas de egresos del ejercicio.</p></div></div>
+                  <div class="cartola-table-scroll"><table class="cartola-grid cartola-global-grid" id="cartolaTotalesGenerales"><thead></thead><tbody></tbody></table></div>
+                  <p class="cartola-table-note">Los totales se actualizan automáticamente al modificar valores o agregar y eliminar tablas o filas. Cada grupo conserva sus propias sumatorias.</p>
+                </section>
+                <section class="cartola-group cartola-control-group" data-cartola-scope-extra aria-labelledby="cartolaControlTitulo">
+                  <div class="cartola-group-head"><div><h2 id="cartolaControlTitulo">Control bancario y cuadratura</h2><p>Registra los saldos de cierre de tus cuentas y compara el dinero disponible con los movimientos de la CARTOLA.</p></div><button type="button" id="cartolaAgregarBanco" class="access-button">＋ Agregar cuenta bancaria</button></div>
+                  <div class="cartola-control-metrics" id="cartolaControlMetricas" aria-live="polite"></div>
+                  <div class="cartola-control-opening"><label>Saldo inicial del ejercicio <input id="cartolaSaldoInicial" type="number" step="1" inputmode="numeric" value="0"></label><p>Corresponde al saldo disponible al comenzar el primer mes del ejercicio.</p></div>
+                  <div class="cartola-table-scroll"><table class="cartola-grid cartola-control-grid" id="cartolaControlTabla"><thead></thead><tbody></tbody></table></div>
+                  <p class="cartola-table-note">Ahorro o déficit = ingresos menos egresos. Variaciones Tesorería = acumulado de los movimientos del ejercicio. Saldo disponible = saldo inicial más variaciones. Control = saldo disponible menos suma de bancos. Los saldos bancarios se ingresan manualmente al cierre de cada mes.</p>
+                  <p id="cartolaControlEstado" class="cartola-control-footnote">Los meses sin cierre bancario registrado se mostrarán con «—» en saldo disponible, suma de bancos y control.</p>
+                </section>
+                </section>
+                <footer class="cartola-footer"><button type="button" id="cartolaVolver" class="secondary-button">Volver a Tesorería</button><span>12 meses · ingresos, egresos y control bancario conciliados</span></footer>
+              </div>
+            </section>
+
+            <section id="tesoreriaCartolaUsoCard" class="access-card hidden" aria-labelledby="cartolaUsoTitulo">
+              <div class="cartola-shell">
+                <header class="cartola-header"><p class="cartola-eyebrow">NEOMEC · TESORERÍA FEDERATIVA</p><h1 id="cartolaUsoTitulo">UTILIZAR CARTOLA</h1><p id="cartolaUsoContexto">Federación activa</p><p class="cartola-intro">Visualiza la cartola diseñada y actualiza sus valores. La estructura, nombres, filas, tablas y períodos no se pueden modificar desde esta pantalla.</p></header>
+                <section class="cartola-config"><div class="cartola-config-title"><div><h2>Cartola disponible</h2><p>Selecciona una cartola previamente construida.</p></div><label>Cartolas guardadas<select id="cartolaUsoGuardadas"><option value="">Cargando cartolas…</option></select></label></div><div class="cartola-config-actions"><button type="button" id="cartolaUsoGuardar" class="access-button">Guardar valores</button></div><p id="cartolaUsoEstado" role="status" aria-live="polite">Los valores se guardan en la misma cartola.</p></section>
+                <div id="cartolaUsoContenido"></div>
+                <section class="cartola-group cartola-stage3"><div class="cartola-group-head"><div><h2>ETAPA 3 · Cierre documental y económico</h2><p>Genera un informe consolidado de la ejecución económica y financiera de la cartola. Cada generación conserva una copia histórica en Archivo Federación.</p></div></div><button type="button" id="cartolaGenerarInformes" class="access-button">Generar informe económico</button><p id="cartolaEtapa3Estado" role="status" aria-live="polite"></p></section>
+                <footer class="cartola-footer"><button type="button" id="cartolaUsoVolver" class="secondary-button">Volver a Tesorería</button><span>Modo de uso · estructura protegida</span></footer>
+              </div>
+            </section>
+
+            <section id="tesoreriaPresupuestoCard" class="access-card hidden tes-presupuesto-card" aria-labelledby="tesPresupuestoTitulo">
+              <div class="tes-presupuesto-shell">
+                <header class="tes-presupuesto-heading">
+                  <div class="tes-presupuesto-heading-copy">
+                    <p class="tes-eyebrow">NEOMEC · TESORERÍA FEDERATIVA</p>
+                    <h1 id="tesPresupuestoTitulo">Construcción del proyecto</h1>
+                    <p id="tesPresupuestoContexto" class="tes-context-line">Federación activa</p>
+                    <p id="tesPresupuestoIntro" class="tes-intro">Construye la estructura del proyecto: secciones, columnas, conceptos y fórmulas. Puedes ingresar cifras ahora o hacerlo en el módulo de trabajo.</p>
+                  </div>
+                  <div class="tes-draft-state"><span class="tes-state-dot"></span><span id="tesDraftState">Fabricación de plantilla · borrador</span></div>
+                </header>
+                <div class="tes-presupuesto-meta">
+                  <div id="tesPeriodFields" class="tes-period-fields">
+                    <label>Ejercicio presupuestario <input id="tesEjercicioNombre" type="text" maxlength="80" placeholder="Ej.: Presupuesto anual"></label>
+                    <label>Desde <input id="tesEjercicioDesde" type="date"></label>
+                    <label>Hasta <input id="tesEjercicioHasta" type="date"></label>
+                    <button type="button" id="tesCrearPresupuesto" class="access-button">＋ Crear presupuesto</button>
+                  </div>
+                  <div id="tesSavedBudgetBar" class="tes-saved-budget-bar">
+                    <div class="tes-saved-budget-main">
+                      <div class="tes-saved-budget-heading"><label for="tesPresupuestosGuardados">Presupuestos guardados en esta Federación</label><p id="tesPresupuestosGuardadosEstado" role="status" aria-live="polite">Consultando Supabase…</p></div>
+                      <div id="tesPresupuestosGuardadosLista" class="tes-saved-budget-list" aria-live="polite"><p class="tes-empty">Consultando presupuestos guardados…</p></div>
+                    </div>
+                    <div class="tes-saved-budget-controls" hidden><select id="tesPresupuestosGuardados" aria-label="Seleccionar presupuesto guardado"><option value="">Consultando presupuestos guardados…</option></select></div>
+                    
+                  </div>
+                </div>
+
+                <section id="tesReferencePanel" class="tes-reference-panel" aria-labelledby="tesReferenceTitle">
+                  <div class="tes-panel-heading"><div><h2 id="tesReferenceTitle">Datos de referencia</h2><p>Catálogo opcional de referencia. Agrega aquí los tipos que necesites para tus columnas.</p></div><span class="tes-source-tag">Catálogo del presupuesto</span></div>
+                  <div class="tes-reference-add"><label for="tesNuevoTipoReunion">Agregar tipo de reunión de esta Federación</label><div class="tes-inline-add"><input id="tesNuevoTipoReunion" type="text" maxlength="120" placeholder="Nombre del tipo de reunión"><button type="button" id="tesAgregarTipoReunion" class="secondary-button">Agregar tipo</button></div></div>
+                  <div id="tesTiposReunionLista" class="tes-reference-list" aria-live="polite"><p class="tes-empty">Todavía no hay tipos de reunión configurados en este borrador.</p></div>
+                  <p class="tes-note">El catálogo se conserva junto con este presupuesto en Supabase. No modifica el catálogo institucional de reuniones.</p>
+                </section>
+
+                <div id="tesSectionsToolbar" class="tes-sections-toolbar">
+                  <div><h2>Secciones presupuestarias</h2><p>Crea y organiza todas las secciones que necesite el presupuesto.</p></div>
+                  <button type="button" id="tesAgregarSeccion" class="access-button">＋ Agregar sección</button>
+                </div>
+                <div id="tesBuilderActions" class="tes-workflow-actions"><button type="button" id="tesGuardarPlantilla" class="access-button">Finalizar construcción y pasar al módulo de trabajo</button><button type="button" id="tesNuevoPresupuesto" class="secondary-button">＋ Nuevo proyecto</button></div>
+                <div id="tesGeneratedActions" class="tes-workflow-actions hidden"><button type="button" id="tesGuardarCambios" class="access-button">Guardar cambios</button><button type="button" id="tesCorregirPlantilla" class="secondary-button">Corregir estructura</button><button type="button" id="tesFormalizarPlan" class="access-button">Formalizar plan definitivo</button></div>
+                <div id="tesPlanActions" class="tes-workflow-actions hidden"><button type="button" id="tesVolverModulo" class="secondary-button">Volver al módulo de trabajo</button><strong>Plan definitivo · Solo lectura</strong></div>
+                <details id="tesPlanHistoryPanel" class="tes-plan-history-panel hidden"><summary>Consultar planes definitivos formalizados</summary><div id="tesPlanHistory"></div></details>
+                <nav id="tesBudgetTabs" class="tes-budget-tabs" aria-label="Secciones del presupuesto"></nav>
+                <div id="tesSectionsContainer" class="tes-sections-container" aria-live="polite">
+                  <div class="tes-empty-state">Todavía no hay secciones. Utiliza «Agregar sección» para comenzar a construir el presupuesto.</div>
+                </div>
+
+                <div id="tesConceptDialog" class="tes-concept-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="tesConceptDialogTitle">
+                  <div class="tes-concept-dialog-card"><h2 id="tesConceptDialogTitle">Agregar concepto</h2><label>Seleccionar desde el catálogo de referencia<select id="tesConceptTypeSelect"><option value="__free__">Crear concepto libre…</option></select></label><label id="tesConceptFreeLabel">Nombre del nuevo concepto<input id="tesConceptFreeName" type="text" maxlength="100" placeholder="Nombre del concepto"></label><div class="tes-concept-dialog-actions"><button type="button" id="tesConceptCancel" class="secondary-button">Cancelar</button><button type="button" id="tesConceptConfirm" class="access-button">Agregar concepto</button></div></div>
+                </div>
+                <section class="tes-summary-panel" aria-labelledby="tesResumenTitulo">
+                  <div class="tes-panel-heading"><div><h2 id="tesResumenTitulo">Resumen financiero del proyecto</h2><p>Consolidación automática de ingresos, gastos y disponibilidad financiera.</p></div><span class="tes-summary-tag">Cálculo en tiempo real</span></div>
+                  <div id="tesResumenGrid" class="tes-summary-grid"><p class="tes-empty">El resumen aparecerá al crear secciones.</p></div>
+                  <div class="tes-result-line"><span>Resultado presupuestario · ingresos menos gastos</span><strong id="tesResultadoParcial">$0</strong></div>
+                  <section class="tes-availability-card" aria-labelledby="tesDisponibilidadTitulo">
+                    <div class="tes-availability-heading"><div><span class="tes-summary-eyebrow">PROYECCIÓN DE CAJA</span><h3 id="tesDisponibilidadTitulo">Disponibilidad financiera estimada</h3><p>Considera el saldo que quedó del ejercicio anterior y el resultado del nuevo presupuesto.</p></div><span class="tes-availability-icon" aria-hidden="true">$</span></div>
+                    <label class="tes-opening-balance">Saldo disponible al cierre del ejercicio anterior<input id="tesSaldoInicialDisponible" type="number" min="0" step="1" inputmode="numeric" placeholder="Ingresa el saldo inicial"></label>
+                    <div class="tes-availability-metrics"><article><span>Saldo inicial disponible</span><strong id="tesSaldoInicialMostrado">$0</strong></article><article><span id="tesEstadoDisponibilidad">Saldo disponible proyectado</span><strong id="tesSaldoFinalProyectado">$0</strong></article><article><span>Variación del saldo</span><strong id="tesVariacionSaldo">—</strong></article></div>
+                    <p class="tes-availability-note">Proyección estimada: saldo inicial + resultado presupuestario. No representa un saldo bancario real ni sustituye el registro de los movimientos efectivamente realizados.</p>
+                  </section>
+                  <p class="tes-note">La clasificación de cada sección determina si se incorpora al total de ingresos o al total de gastos. Puedes cambiarla cuando lo necesites.</p>
+                </section>
+
+                <div class="tes-footer-actions"><button type="button" id="tesVolverHerramientas" class="secondary-button">Volver a Tesorería</button><span id="tesPresupuestoEstado" role="status" aria-live="polite">Los presupuestos se guardan en Supabase al pulsar Guardar; puedes recuperarlos desde esta misma pantalla.</span></div>
+              </div>
+              <footer class="access-footer"><span>NEOMEC</span><span>Tesorería Federativa · Planificación presupuestaria</span></footer>
+            </section>
+
+            <section id="vigenciaCard" class="context-card hidden gvs-native-card" aria-labelledby="gvs-title">
+                <header class="context-header">
+                    <div class="context-brand">NEOMEC</div>
+                    <p class="context-subtitle">Directiva organizacional · Gestión paramétrica</p>
+                </header>
+                <div class="context-content gvs-native-content">
+                    <div class="gvs-heading">
+                        <div><p class="gvs-eyebrow">NEOMEC · DIRECTIVA ORGANIZACIONAL</p><h1 id="gvs-title">Gestión de vigencia y sucesión</h1><p class="context-description">Administra los titulares, las vigencias y los cargos adicionales de la organización activa.</p></div>
+                        <div class="gvs-level-pill"><strong id="gvs-nivel">Vigencia Sindical</strong><span id="gvs-contexto"></span></div>
+                    </div>
+                    <div class="gvs-aviso" role="status"><strong>Estado de la directiva:</strong> <span id="gvs-modo">Consultando la directiva actual…</span></div>
+                    <section class="gvs-section" aria-labelledby="gvs-directiva-title">
+                        <div class="gvs-section-heading"><div><h2 id="gvs-directiva-title">Directiva y cargos</h2><p>Los tres cargos principales siempre están disponibles. Agrega otros solo si la organización los necesita.</p></div><span id="gvs-count" class="gvs-count">3 cargos</span></div>
+                        <div id="gvs-cargos" class="gvs-grid" aria-live="polite"></div>
+                        <div id="gvs-renovacion" class="hidden"></div>
+                        <div class="gvs-create"><label for="gvs-nuevo-cargo">Nombre del cargo adicional</label><input id="gvs-nuevo-cargo" type="text" maxlength="100" placeholder="Ej.: Director de organización"><button type="button" id="gvs-crear-cargo" class="secondary-button">＋ Crear cargo</button></div>
+                        <div class="gvs-actions-footer"><button type="button" id="gvs-guardar" class="access-button" disabled>Guardar directiva</button><button type="button" id="gvs-descartar" class="secondary-button hidden">Descartar cambios</button><span id="gvs-estado" role="status" aria-live="polite"></span></div>
+                    </section>
+                    <section class="gvs-section gvs-history-section" aria-labelledby="gvs-history-title"><div class="gvs-section-heading"><div><h2 id="gvs-history-title">Historial de sucesiones</h2><p>El cargo vigente conserva su nombre. Cada reemplazo agrega un evento histórico, con su número y fecha efectiva.</p></div><div class="gvs-history-tools"><span id="gvs-history-count" class="gvs-count">0 cambios</span><button type="button" id="gvs-eliminar-historial" class="gvs-remove" disabled>Eliminar todo el historial</button></div></div><div id="gvs-historial" class="gvs-historial"></div></section>
+                </div>
+                <footer class="access-footer"><span>NEOMEC</span><span>Vigencia organizacional</span></footer>
+            </section>
+
+            <section id="centroComunicacionesCard" class="context-card hidden" aria-labelledby="centroComunicacionesTitle">
+                <header class="context-header"><div class="context-brand">NEOMEC</div><p class="context-subtitle">Conducto formal y trazable</p></header>
+                <div class="context-content">
+                    <h1 id="centroComunicacionesTitle">Centro de Comunicaciones</h1>
+                    <p class="context-description" id="centroComunicacionesIntro">Intercambio directo entre el socio y Secretaría, y acceso a las solicitudes laborales ya registradas.</p>
+                    <div id="centroLineasGrupo" class="form-group hidden">
+                        <label for="centroLineaSelector">Modalidad del Centro de Comunicaciones</label>
+                        <select id="centroLineaSelector" aria-label="Modalidad del Centro de Comunicaciones">
+                            <option value="socios">Opción Socio</option>
+                            <option value="institucional">Opción Federación</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden" id="centroFederacionSindicatoFiltroGrupo">
+                        <label for="centroFederacionSindicatoFiltro">Sindicato afiliado</label>
+                        <select id="centroFederacionSindicatoFiltro"><option value="">Selecciona un sindicato afiliado</option></select>
+                        <p class="centro-muted">Selecciona primero el sindicato afiliado para consultar o iniciar comunicaciones con esa organización.</p>
+                    </div>
+                    <div id="centroCategoriasGrupo">
+                    <div class="centro-modalidades" role="group" aria-label="Secciones del Centro de Comunicaciones">
+                        <button type="button" id="centroVerComunicaciones" class="access-button">Mensajes y consultas</button>
+                        <button type="button" id="centroVerSolicitudes" class="secondary-button">Casos laborales de socios</button>
+                    </div>
+                    </div>
+                    <section id="centroComunicacionesContenido">
+                    <section id="centroSocioPanel" class="centro-panel hidden">
+                        <h2>Enviar comunicación a Presidencia o Secretaría</h2>
+                        <form id="centroSocioForm" class="archivo-sindical-form">
+                            <div class="form-group"><label for="centroSocioAsunto">Asunto</label><input id="centroSocioAsunto" maxlength="160" required placeholder="Escribe el asunto de tu comunicación"></div>
+                            <div class="form-group"><label for="centroSocioMensaje">Mensaje</label><textarea id="centroSocioMensaje" maxlength="8000" required rows="5" placeholder="Describe claramente lo que necesitas comunicar"></textarea></div>
+                            <div class="form-group"><label for="centroSocioArchivos">Adjuntar documentos o imágenes (opcional, hasta 25 MB por archivo)</label><input id="centroSocioArchivos" type="file" multiple accept=".pdf,.doc,.docx,.odt,.xls,.xlsx,.ods,.ppt,.pptx,.txt,.jpg,.jpeg,.png"><p class="centro-muted">Los archivos son disponibles solo para el socio y la Secretaría.</p></div>
+                            <div class="archivo-sindical-actions"><button type="submit" id="centroSocioEnviar" class="access-button">Enviar a Secretaría</button></div>
+                        </form>
+                        <h2>Mis Comunicaciones Enviadas</h2><div id="centroSocioLista" class="archivo-documentos-catalogo" aria-live="polite"></div>
+                    </section>
+                    <section id="centroSecretariaPanel" class="centro-panel hidden"><h2>Bandeja de comunicaciones recibidas</h2><p class="centro-muted">Las interacciones son de carácter privado.</p><div id="centroSecretariaLista" class="archivo-documentos-catalogo" aria-live="polite"></div></section>
+                    <section id="centroFederacionEnvioPanel" class="centro-panel hidden">
+                        <h2 id="centroFederacionEnvioTitulo">Comunicación con Federación</h2>
+                        <p class="centro-muted">La comunicación es entre la Secretaría del sindicato y la Secretaría de la Federación Trabajadores Holding Falabella · Federación afiliada registrada.</p>
+                        <form id="centroFederacionEnvioForm" class="archivo-sindical-form">
+                            <input id="centroFederacionDestino" type="hidden" value="">
+                            <div class="form-group"><label for="centroFederacionAsunto">Asunto</label><input id="centroFederacionAsunto" maxlength="160" required placeholder="Asunto de la consulta institucional"></div>
+                            <div class="form-group"><label for="centroFederacionMensaje">Mensaje</label><textarea id="centroFederacionMensaje" maxlength="8000" rows="5" required placeholder="Describe lo que el sindicato necesita comunicar a Federación"></textarea></div>
+                            <div class="form-group"><label for="centroFederacionArchivos">Adjuntar documentos o imágenes (opcional, hasta 25 MB por archivo)</label><input id="centroFederacionArchivos" type="file" multiple accept=".pdf,.doc,.docx,.odt,.xls,.xlsx,.ods,.ppt,.pptx,.txt,.jpg,.jpeg,.png"><p class="centro-muted">Los archivos quedan disponibles únicamente para las Secretarías participantes de esta comunicación institucional.</p></div>
+                            <div class="archivo-sindical-actions"><button type="submit" id="centroFederacionEnviar" class="access-button">Enviar consulta a Federación</button></div>
+                        </form>
+                        <h2 id="centroFederacionEnviadasTitulo">Historial institucional con Federación</h2><div id="centroFederacionEnviadasLista" class="archivo-documentos-catalogo" aria-live="polite"></div>
+                    </section>
+                    <section id="centroFederacionRecepcionPanel" class="centro-panel hidden">
+                        <h2 id="centroFederacionRecibidasTitulo">Historial institucional del sindicato seleccionado</h2>
+                        <p class="centro-muted">Consulta los mensajes y casos institucionales iniciados por el sindicato, sus respuestas, adjuntos y seguimiento.</p>
+                        <div id="centroFederacionRecibidasLista" class="archivo-documentos-catalogo" aria-live="polite"></div>
+                    </section>
+                    </section>
+                    <section id="centroSolicitudesContenido" class="centro-panel hidden">
+                        <h2 id="centroSolicitudesTitulo">Casos laborales de socios</h2>
+                        <p class="centro-muted" id="centroSolicitudesIntro">Consulta y gestiona los casos laborales desde este espacio. Los casos y sus respuestas se conservan en su registro original.</p>
+                        <div id="centroSolicitudesMount" class="archivo-documentos-catalogo" aria-live="polite"><div id="misSolicitudesLista" class="archivo-documentos-catalogo hidden" aria-live="polite"></div></div>
+                        <div class="socio-step-actions"><button type="button" id="centroSolicitudesActualizar" class="secondary-button">Actualizar solicitudes</button></div>
+                    </section>
+                    <p id="centroComunicacionesMensaje" class="access-message" role="status" aria-live="polite"></p>
+                    <div class="socio-step-actions"><button type="button" id="centroComunicacionesActualizar" class="secondary-button">Actualizar comunicaciones</button></div>
+                </div><footer class="access-footer"><span>NEOMEC</span><span>Centro de Comunicaciones</span></footer>
+            </section>
+
+            <section id="mesaSindicalCard" class="access-card hidden mesa-mec-card" aria-labelledby="mesaTituloPrincipal">
+              <div class="mesa-mec-shell">
+                <div class="mesa-mec-heading">
+                  <h1 id="mesaTituloPrincipal">Mesa Sindical</h1>
+                  <p class="mesa-mec-context-line">Organización: <strong id="mesaContextoActivo">—</strong></p>
+                </div>
+                <section id="mesaCrearPanel" class="mesa-mec-panel hidden">
+                  <h2>Crear reunión</h2>
+                  <p class="mesa-mec-small">La reunión se guarda en Supabase y su código permite el ingreso de personas con afiliación activa verificada.</p>
+                  <div id="mesaTipoSindicalWrap">
+                    <label for="mesaTipoReunion">Tipo de reunión</label>
+                    <select id="mesaTipoReunion"><option value="ASAMBLEA_SINDICAL">Asamblea sindical</option><option value="DIRECTORIO_SINDICAL">Reunión de directorio sindical</option><option value="ORDINARIA" hidden disabled>Nivel federación, reunión Plenaria</option><option value="AMPLIADA" hidden disabled>Nivel federación, Plenaria ampliada</option></select>
+                  </div>
+                  <div id="mesaAgendaFederacionCampos" class="mesa-federation-fields hidden">
+                    <div class="mesa-federation-top-grid">
+                      <div class="mesa-federation-field"><label for="mesaTipoMatrizReunion">Tipo de reunión definido por la organización</label><select id="mesaTipoMatrizReunion" required><option value="">Cargando tipos de la matriz…</option></select></div>
+                      <div class="mesa-federation-field"><label for="mesaAlcanceFederacion">Alcance de participación en la sala</label><select id="mesaAlcanceFederacion"><option value="ORDINARIA">Directorio y dirigencias sindicales</option><option value="AMPLIADA">Plenaria ampliada (incluye socios)</option></select></div>
+                    </div>
+                    <div class="mesa-federation-date-grid">
+                      <div class="mesa-federation-field"><label for="mesaAgendaFecha">Fecha</label><input type="date" id="mesaAgendaFecha" required></div>
+                      <div class="mesa-federation-field"><label for="mesaAgendaHoraInicio">Hora de inicio</label><input type="time" id="mesaAgendaHoraInicio"></div>
+                      <div class="mesa-federation-field"><label for="mesaAgendaHoraFin">Hora de término</label><input type="time" id="mesaAgendaHoraFin"></div>
+                      <div class="mesa-federation-field"><label for="mesaAgendaDetalle">Detalle / temario inicial</label><textarea id="mesaAgendaDetalle" rows="2" maxlength="2000" placeholder="Temas que se tratarán en la reunión"></textarea></div>
+                    </div>
+                    <div class="mesa-federation-participants-heading"><strong>Personas convocadas</strong><span>Las autorizadas en la matriz aparecerán seleccionadas. Puedes incorporar otras personas de la matriz para esta reunión.</span></div>
+                    <div id="mesaAgendaParticipantes" class="agenda-event-participants"><p>Cargando participantes…</p></div>
+                    <p id="mesaAgendaMatrizEstado" class="mesa-mec-small" role="status" aria-live="polite"></p>
+                  </div>
+                  <div class="mesa-federation-submit-row">
+                    <div class="mesa-federation-field"><label for="mesaTitulo">Nombre de la reunión</label><input id="mesaTitulo" maxlength="120" value="Reunión sindical" placeholder="Ej.: Asamblea ordinaria"></div>
+                    <button type="button" id="mesaCrearButton" class="access-button">Continuar a preparación</button>
+                  </div>
+                  <p id="mesaMessage" class="access-message" role="status" aria-live="polite"></p>
+                </section>
+                <section id="mesaTemarioPanel" class="mesa-mec-panel hidden">
+                  <h2>Preparación de la reunión</h2>
+                  <p class="mesa-mec-small">Reunión: <strong id="mesaTemarioReunionTitulo">—</strong></p>
+                  <h3>Temario y exposiciones</h3>
+                  <p class="mesa-mec-small">El temario es opcional. Ordena las exposiciones y asigna el nombre de quien expondrá. Si la persona no está conectada al comenzar, podrás verificarla como expositor externo.</p>
+                  <label for="mesaTemarioTitulo">Título de la exposición</label>
+                  <input id="mesaTemarioTitulo" maxlength="200" placeholder="Ej.: Situación de negociación colectiva">
+                  <label for="mesaTemarioExpositor">Expositor asignado</label>
+                  <input id="mesaTemarioExpositor" maxlength="160" placeholder="Nombre y apellido">
+                  <label for="mesaTemarioDetalle">Detalle (opcional)</label>
+                  <textarea id="mesaTemarioDetalle" rows="3" maxlength="1200" placeholder="Antecedentes o puntos que se expondrán"></textarea>
+                  <button type="button" id="mesaTemarioAgregarButton" class="secondary-button">Agregar exposición</button>
+                  <div id="mesaTemarioBorradorLista" class="mesa-temario-list"></div>
+                  <p id="mesaTemarioMessage" class="access-message" role="status" aria-live="polite"></p>
+                  <div class="mesa-mec-actions"><button type="button" id="mesaTemarioVolverButton" class="secondary-button">Volver</button><button type="button" id="mesaCrearRealButton" class="access-button">Crear reunión</button></div>
+                </section>
+                <section id="mesaUnirsePanel" class="mesa-mec-panel hidden">
+                  <h2>Ingresar a una reunión</h2>
+                  <p class="mesa-mec-small">Ingresa el código entregado por quien creó la reunión. NEOMEC comprobará tu sesión, tu afiliación y la relación con el sindicato o la Federación convocante.</p>
+                  <div class="mesa-federation-join-row"><div class="mesa-federation-field"><label for="mesaCodigoEntrada">Código de reunión</label><input id="mesaCodigoEntrada" maxlength="6" autocomplete="off" placeholder="Ej.: A1B2C3"></div><button type="button" id="mesaIngresarCodigoButton" class="access-button">Ingresar por código</button></div>
+                  <p id="mesaMessageJoin" class="access-message" role="status" aria-live="polite"></p>
+                </section>
+                <section id="mesaSalaPanel" class="mesa-mec-panel hidden" aria-labelledby="mesaSalaTitulo">
+                  <h2 id="mesaSalaTitulo">Sala de reunión</h2>
+                  <div class="mesa-sala-identificacion">
+                    <p class="mesa-mec-code-line mesa-sala-meta">Código: <strong id="mesaSalaCodigo">—</strong></p>
+                    <p class="mesa-mec-context-line mesa-sala-meta">Tipo: <span id="mesaTipoVisible">—</span> · Estado: <strong id="mesaSalaEstado">—</strong></p>
+                    <div id="mesaSalaAgendaDetalle" class="mesa-mec-small hidden"></div>
+                  </div>
+                  <div class="mesa-sala-grid" aria-label="Panel de reunión">
+  <aside class="mesa-sala-participantes" aria-label="Participantes conectados">
+    <div class="mesa-sala-area-heading"><h3 id="mesaParticipantesContador">Participantes en Sala: 0</h3></div>
+<div id="mesaParticipantesTecnicos" class="mesa-participantes-tecnicos" aria-hidden="false">
+                    <ul id="mesaParticipantes" class="mesa-participant-list"></ul>
+                  </div>
+                    </aside>
+  <div class="mesa-sala-turnos">
+<section id="mesaPalabraPanel" aria-labelledby="mesaPalabraTitulo">
+                    <h3 id="mesaPalabraTitulo" class="mesa-mec-section-title">Solicitud de palabra</h3>
+                    <button type="button" id="mesaPedirPalabraButton" class="access-button mesa-mec-wide">Pedir la palabra</button>
+                    <p id="mesaTurnoMessage" class="access-message" role="status" aria-live="polite"></p>
+                    <div class="mesa-mec-queue-heading"><strong>Cola de palabra</strong><span id="mesaColaContador">0 solicitudes</span></div>
+                    <ol id="mesaColaPalabra" class="mesa-queue-list"><li>No hay solicitudes.</li></ol>
+                    <section class="mesa-mec-speaking" aria-live="polite">
+                      <p id="mesaHablandoNombre">Nadie tiene la palabra</p>
+                      <p id="mesaRelojTurno" class="mesa-mec-clock">03:00</p>
+                      <p id="mesaEstadoReloj" class="mesa-mec-small">Esperando que se conceda un turno.</p>
+                    </section>
+                    
+  </section>
+<div id="mesaControlesModerador" class="mesa-mec-panel hidden">
+                      <h3>Moderación de turnos</h3>
+                      <div class="mesa-duracion-grupo">
+                        <label for="mesaDuracionTurno">Duración del turno (minutos)</label>
+                        <input id="mesaDuracionTurno" class="mesa-duracion-turno" type="number" min="1" max="10" step="1" value="3">
+                      </div>
+                      <div class="mesa-mec-actions">
+                        <button type="button" id="mesaConcederPalabraButton" class="access-button">Conceder siguiente</button>
+                        <button type="button" id="mesaPausarTurnoButton" class="secondary-button">Pausar reloj</button>
+                        <button type="button" id="mesaFinalizarTurnoButton" class="danger-button">Finalizar turno</button>
+                      </div>
+                    </div>
+  </div>
+  <aside class="mesa-sala-control" aria-label="Exposición y moderación">
+<section id="mesaAudioPanel" class="mesa-mec-panel" aria-labelledby="mesaAudioTitulo">
+                      <h3 id="mesaAudioTitulo">Exposiciones del temario</h3>
+                      <p id="mesaOradorPrincipalNombre" class="mesa-orador-resumen-nombre">Orador principal: sin asignar.</p>
+                      <p id="mesaOradorPrincipalTemaVisible" class="mesa-orador-resumen-tema">Tema: sin definir.</p>
+                      <div id="mesaExposicionesLista" class="mesa-mec-small" aria-live="polite" hidden></div>
+                      <section id="mesaTemarioOperativo" class="mesa-temario-operativo" hidden>
+                        <h4>Temario de esta reunión</h4>
+                        <p class="mesa-mec-small">Selecciona una ficha para revisar sus detalles y preparar al siguiente expositor.</p>
+                        <div id="mesaTemarioOperativoLista" class="mesa-temario-list" aria-live="polite"></div>
+                      </section>
+                      <button type="button" id="mesaAsignarOradorToggle" class="secondary-button mesa-orador-toggle hidden" hidden>Asignar orador</button>
+                      <div id="mesaAsignarOradorPanel" class="mesa-mec-actions hidden" hidden>
+                        <label for="mesaOradorPrincipalSelect">Expositores</label>
+                        <select id="mesaOradorPrincipalSelect" aria-label="Elegir participante conectado o expositor externo"></select>
+                        <label for="mesaOradorTema">Tema de la exposición</label>
+                        <input id="mesaOradorTema" maxlength="200" placeholder="Ej.: Prevención de riesgos laborales">
+                        <div id="mesaOradorExternoFields" class="hidden" hidden>
+                          <label for="mesaOradorExternoNombre">Nombre del orador externo</label>
+                          <input id="mesaOradorExternoNombre" maxlength="160" autocomplete="name" placeholder="Nombre y apellido">
+                        </div>
+                        <button type="button" id="mesaAsignarOradorButton" class="secondary-button">Asignar orador</button>
+                      </div>
+                      <p id="mesaExposicionEstado" class="mesa-mec-small">La exposición principal aún no comienza.</p>
+                      <div id="mesaControlExposicionPrincipal" class="mesa-mec-actions hidden" hidden>
+                        <button type="button" id="mesaIniciarExposicionButton" class="access-button hidden">Iniciar exposición y grabar</button>
+                        <button type="button" id="mesaFinalizarExposicionButton" class="danger-button hidden">Finalizar y guardar exposición</button>
+                      </div>
+                      <hr class="mesa-mec-divider">
+                      <h4>Intervención actual</h4>
+                      <p id="mesaIntervencionEstado" class="mesa-mec-small">La grabación individual se habilita cuando tienes la palabra.</p>
+                      <div class="mesa-mec-actions">
+                        <button type="button" id="mesaIniciarIntervencionButton" class="access-button hidden">Iniciar grabación de intervención</button>
+                        <button type="button" id="mesaFinalizarIntervencionButton" class="danger-button hidden">Finalizar y guardar intervención</button>
+                      </div>
+                      <p id="mesaAudioMessage" class="access-message" role="status" aria-live="polite"></p>
+                      <div id="mesaGrabacionesLista" class="mesa-recordings-list" hidden aria-hidden="true"></div>
+                    </section>
+  </aside>
+</div>
+<p id="mesaSalaMessage" class="access-message" role="status" aria-live="polite"></p>
+<div id="mesaCierreAcciones" class="mesa-mec-actions mesa-sala-cierre-acciones">
+  <button type="button" id="mesaCerrarButton" class="danger-button hidden">Cerrar reunión para todos</button>
+  <button type="button" id="mesaSalirButton" class="secondary-button hidden">Salir de la sala</button>
+</div>
+                    <section id="mesaAcuerdosPanel" class="mesa-mec-panel mesa-acuerdos-panel" aria-labelledby="mesaAcuerdosTitulo">
+                      <h3 id="mesaAcuerdosTitulo">Acuerdos de esta reunión</h3>
+                      <p id="mesaAcuerdosAviso" class="mesa-mec-small" aria-live="polite"></p>
+                      <div class="mesa-mec-actions">
+                        <button type="button" id="mesaAcuerdoNuevoButton" class="access-button">Crear acuerdo</button>
+                      </div>
+                      <section id="mesaCrearAcuerdoPanel" class="mesa-acuerdo-form" hidden>
+                        <h4>Registrar acuerdo</h4>
+                        <label for="mesaAcuerdoTitulo">Título del acuerdo</label>
+                        <input id="mesaAcuerdoTitulo" maxlength="240" placeholder="Describe brevemente la decisión">
+                        <label for="mesaAcuerdoDescripcion">Descripción o explicación</label>
+                        <textarea id="mesaAcuerdoDescripcion" maxlength="8000" rows="3" placeholder="Antecedentes y contenido del acuerdo"></textarea>
+                        <label for="mesaAcuerdoConVotacion">¿Este acuerdo tendrá votación?</label>
+                        <select id="mesaAcuerdoConVotacion">
+                          <option value="NO">No, registrar solo el acuerdo</option>
+                          <option value="SI">Sí, preparar votación</option>
+                        </select>
+                        <div id="mesaAcuerdoVotacionConfig" hidden>
+                          <label>Opciones de votación</label>
+                          <div id="mesaAcuerdoOpciones" class="mesa-acuerdo-opciones">
+                            <input class="mesa-acuerdo-opcion" maxlength="240" placeholder="Opción 1">
+                            <input class="mesa-acuerdo-opcion" maxlength="240" placeholder="Opción 2">
+                          </div>
+                          <button type="button" id="mesaAcuerdoAgregarOpcion" class="secondary-button">Agregar otra opción</button>
+                          <label for="mesaAcuerdoTratamientoBlancos">Tratamiento de votos en blanco</label>
+                          <select id="mesaAcuerdoTratamientoBlancos">
+                            <option value="" selected disabled>Selecciona el tratamiento antes de votar</option>
+                            <option value="SUMAR_MAYORIA">Sumar a la alternativa mayoritaria</option>
+                            <option value="NEUTROS">Considerar neutros</option>
+                          </select>
+                          <label class="mesa-acuerdo-check"><input id="mesaAcuerdoAnularBlancos" type="checkbox"> Anular si los votos en blanco superan los votos de una o más opciones</label>
+                        </div>
+                        <div class="mesa-mec-actions">
+                          <button type="button" id="mesaAcuerdoGuardarButton" class="access-button">Guardar acuerdo</button>
+                        </div>
+                      </section>
+                      <div id="mesaAcuerdosLista" class="mesa-acuerdos-lista" aria-live="polite"><p class="mesa-mec-small">Todavía no hay acuerdos registrados.</p></div>
+                      <section id="mesaAcuerdosResultados" class="mesa-acuerdos-resultados" aria-live="polite" hidden></section>
+                    </section>
+                </section>
+              </div>
+              <footer class="access-footer"><span>NEOMEC</span><span>Mesa Sindical · Reunión compartida</span></footer>
+            </section>
+
+            <section id="mesaAsistenciaCard" class="access-card hidden mesa-historial-card" aria-labelledby="mesaAsistenciaTitulo">
+              <div class="mesa-historial-shell">
+                <div id="mesaHistorialGeneralLayout" class="mesa-historial-general-layout">
+                  <div class="mesa-historial-heading">
+                      <p class="mesa-historial-kicker">NEOMEC · SECRETARÍA SINDICAL</p>
+                      <h1 id="mesaAsistenciaTitulo">Reuniones y Estadísticas</h1>
+                  </div>
+                  <div id="mesaHistorialVistaGeneral">
+                    <div class="mesa-historial-general-columna-estadisticas">
+                        <div class="mesa-historial-kpis" id="mesaHistorialGlobalKpis" aria-label="Estadísticas generales"></div>
+                        <section class="mesa-historial-seccion mesa-participacion-acceso">
+                          <div><h3>Participación de socios</h3><p>Consulta las asistencias, inasistencias y el porcentaje individual.</p></div>
+                          <button type="button" id="mesaHistorialAbrirParticipacion" class="secondary-button">Ver participación de socios</button>
+                          <div class="mesa-historial-general-limpiar"><div class="mesa-mec-footer"><button type="button" id="mesaHistorialVolver" class="secondary-button mesa-mec-wide">Limpiar</button></div></div>
+                        </section>
+                    </div>
+                    <div class="mesa-historial-general-columna-reuniones" id="mesaHistorialColumnaReuniones">
+                        <div id="mesaHistorialVistaGeneralMensaje">
+                          <p id="mesaHistorialMensaje" class="access-message" role="status" aria-live="polite"></p>
+                        </div>
+                        <div id="mesaHistorialVistaGeneralReuniones">
+                          <section class="mesa-historial-seccion mesa-reuniones-seccion">
+                            <h2>Reuniones realizadas</h2>
+                            <select id="mesaHistorialFiltroTipo" class="mesa-reuniones-filtro" aria-label="Filtrar por tipo"><option value="TODAS">Filtrar por tipo</option><option value="ASAMBLEA">Asambleas</option><option value="DIRECTORIO_SINDICAL">Directorios</option></select>
+                            <div id="mesaHistorialLista" class="mesa-historial-lista"><p class="mesa-historial-vacio">Cargando reuniones disponibles…</p></div>
+                          </section>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+                <section id="mesaHistorialParticipacionVista" class="mesa-historial-subvista hidden" aria-live="polite">
+                  <div class="mesa-historial-detalle-cabecera"><div><h2 id="mesaHistorialParticipacionTitulo">Participación de socios</h2><p id="mesaHistorialParticipacionMeta">Asistencia acumulada en reuniones registradas.</p></div><button type="button" id="mesaHistorialCerrarParticipacion" class="secondary-button">Volver a reuniones</button></div>
+                  <div id="mesaHistorialRankingSocios"></div>
+                </section>
+                <section id="mesaHistorialDetalle" class="mesa-historial-detalle hidden" aria-live="polite">
+                  <div class="mesa-historial-detalle-cabecera"><div><h2 id="mesaHistorialDetalleTitulo">Detalle de reunión</h2><p id="mesaHistorialDetalleMeta"></p></div></div>
+                  <div class="mesa-historial-detalle-columnas mesa-historial-detalle-columnas-v7 mesa-historial-detalle-columnas-v11">
+                    <div class="mesa-historial-detalle-columna mesa-historial-detalle-columna-principal">
+                      <div class="mesa-historial-kpis" id="mesaHistorialKpis" aria-label="Resumen de la reunión"></div>
+                      <section class="mesa-historial-seccion"><h3>Exposiciones y temas</h3><div id="mesaHistorialExposiciones"></div></section>
+                      <section class="mesa-historial-seccion"><div id="mesaHistorialAudiosIndividuales"></div></section>
+                      <section class="mesa-historial-seccion"><h3>Acuerdos y votaciones</h3><div id="mesaHistorialAcuerdosVotaciones"></div></section>
+                    </div>
+                    <div class="mesa-historial-detalle-columna mesa-historial-detalle-columna-grabaciones">
+                      <div class="mesa-historial-detalle-volver"><button type="button" id="mesaHistorialCerrarDetalle" class="secondary-button">Volver a reuniones</button></div>
+                      <section class="mesa-historial-seccion mesa-historial-consulta-acceso">
+                        <div class="mesa-historial-section-heading"><h3>Asistencia</h3><button type="button" id="mesaHistorialVerAsistenciaReunion" class="secondary-button" aria-expanded="false">Ver asistencia de esta reunión</button></div>
+                        <div id="mesaHistorialAsistencia" class="mesa-historial-asistencia hidden"></div>
+                      </section>
+                      <section class="mesa-historial-seccion"><h3>Grabaciones</h3><div id="mesaHistorialAudios"></div></section>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <footer class="access-footer"><span>NEOMEC</span><span>Reuniones y Estadísticas</span></footer>
+            </section>
+
+            <section id="sociosCard" class="access-card hidden">
+                <header class="mec-shell-header socios-shell-header">
+                    <div class="neomec-appbar-brand">
+                        <span class="neomec-mark" aria-hidden="true">N</span>
+                        <div><strong>NEOMEC</strong><small>Secretaría Sindical</small></div>
+                    </div>
+                    
+                </header>
+                <div class="access-content">
+                    <p class="mesa-historial-kicker">NEOMEC · SECRETARÍA</p>
+                    <h1>Importar y visualizar datos</h1>
+                    <p class="access-description">Administra la información, las afiliaciones y los antecedentes de los socios de tu organización.</p>
+                    <section id="socioMainMenu" class="socio-main-menu" aria-label="Funciones de Gestión de Socios">
+                      <button type="button" class="socio-main-card" id="socioOpenConsulta">
+                        <span class="socio-main-icon" aria-hidden="true"><img src="assets/iconos/biblioteca/consultar socios.png" alt=""></span><span class="socio-main-copy"><strong>Consultar y gestionar socios</strong><small>Buscar personas, revisar sus fichas y mantener sus antecedentes.</small></span><span class="socio-main-arrow" aria-hidden="true">›</span>
+                      </button>
+                      <button type="button" class="socio-main-card" id="socioOpenBase">
+                        <span class="socio-main-icon" aria-hidden="true"><img src="assets/iconos/biblioteca/base de datos.png" alt=""></span><span class="socio-main-copy"><strong>Importar y visualizar datos</strong><small>Importar planillas, consultar registros y administrar cargas de esta organización.</small></span><span class="socio-main-arrow" aria-hidden="true">›</span>
+                      </button>
+                      <button type="button" class="socio-main-card" id="socioOpenConfig">
+                        <span class="socio-main-icon" aria-hidden="true"><img src="assets/iconos/gestion.png" alt=""></span><span class="socio-main-copy"><strong>Configurar Base de Datos</strong><small>Mostrar u ocultar los campos de las fichas y agregar nuevos campos sin eliminar los datos existentes.</small></span><span class="socio-main-arrow" aria-hidden="true">›</span>
+                      </button>
+                      <button type="button" class="socio-main-card" id="socioOpenPivot">
+                        <span class="socio-main-icon" aria-hidden="true"><img src="assets/iconos/biblioteca/utilidad base de datos.png" alt=""></span><span class="socio-main-copy"><strong>Utilidad de Base de Datos</strong><small>Crear tablas dinámicas y cruzar libremente los campos disponibles en NEOMEC.</small></span><span class="socio-main-arrow" aria-hidden="true">›</span>
+                      </button>
+                      <button type="button" class="socio-main-card" id="socioOpenHistorial">
+                        <span class="socio-main-icon" aria-hidden="true"><img src="assets/iconos/biblioteca/historial de socios.png" alt=""></span><span class="socio-main-copy"><strong>Historial de socios</strong><small>Consultar incorporaciones, cambios y desvinculaciones.</small></span><span class="socio-main-arrow" aria-hidden="true">›</span>
+                      </button>
+                      <button type="button" class="socio-main-card" id="socioOpenNuevo">
+                        <span class="socio-main-icon" aria-hidden="true"><img src="assets/iconos/biblioteca/incorporar socio.png" alt=""></span><span class="socio-main-copy"><strong>Ingresar socio</strong><small>Registrar individualmente una persona y su afiliación.</small></span><span class="socio-main-arrow" aria-hidden="true">›</span>
+                      </button>
+                    </section>
+                    <section id="socioBaseMenu" class="socio-panel hidden" aria-label="Importar y visualizar datos">
+                      <button type="button" id="socioBaseBack" class="secondary-button">← Volver a Gestión de Socios</button>
+                      <p>Administra la estructura y la información de socios de esta organización.</p>
+                      <div class="socio-base-options">
+                        <button type="button" class="socio-base-card" id="socioBaseImportar"><strong>Importar Excel</strong><span>Conservar los encabezados y valores originales de la planilla, sin exigir RUT ni un nombre fijo.</span></button>
+                        <button type="button" class="socio-base-card hidden" id="socioBaseConfigurar"><strong>Configurar base de datos</strong><span>Mostrar u ocultar los campos de las fichas y agregar nuevos campos sin eliminar los datos existentes.</span></button>
+                        <button type="button" class="socio-base-card" id="socioBaseVisualizar"><strong>Visualizar base de datos</strong><span>Consultar los registros en una tabla, buscar, filtrar y abrir fichas individuales.</span></button>
+                        <button type="button" class="socio-base-card socio-base-card-danger" id="socioBaseEliminar"><strong>Eliminar base de datos</strong><span>Vaciar las filas e importaciones de la planilla para realizar una nueva carga. Las afiliaciones sindicales, personas, historiales y configuración se conservan.</span></button>
+                        <button type="button" class="socio-base-card" id="socioBaseRestaurar"><strong>Restaurar base de cálculo</strong><span>Recuperar las filas e importaciones desde el código de respaldo generado al vaciar la base.</span></button>
+                        <button type="button" class="socio-base-card hidden" id="socioBaseAnalizar"><strong>Utilidad de Base de Datos</strong><span>Crear tablas dinámicas y cruzar libremente los campos disponibles en NEOMEC.</span></button>
+                      </div>
+                    </section>
+                    <section id="socioImportPanel" class="socio-panel hidden" aria-labelledby="socioImportTitle">
+                      <button type="button" id="socioImportBack" class="secondary-button">← Volver a Base de datos</button>
+                      <h2 id="socioImportTitle">Importar Excel</h2>
+                      <p>Selecciona la planilla que utiliza tu organización. NEOMEC leerá sus columnas y permitirá revisar los datos antes de incorporarlos.</p>
+                      <div id="socioImportPendingBox" class="socio-import-step hidden" style="margin-bottom:14px">
+                        <h3>Planilla guardada pendiente</h3>
+                        <p id="socioImportPendingInfo" class="access-message">NEOMEC encontró una importación pendiente.</p>
+                        <button type="button" id="socioImportPendingProcess" class="access-button">Procesar planilla guardada</button>
+                        <p id="socioImportPendingStatus" class="access-message" role="status" aria-live="polite"></p>
+                      </div>
+                      <div class="socio-import-step">
+                        <div class="form-group"><label for="socioImportFile">Archivo Excel o CSV</label><input id="socioImportFile" type="file" accept=".xlsx,.xls,.xlsm,.ods,.csv"></div>
+                        <div class="form-group"><label for="socioImportSheet">Hoja de cálculo</label><select id="socioImportSheet" disabled><option value="">Primero selecciona un archivo</option></select></div>
+                        <button type="button" id="socioImportRead" class="access-button" disabled>Leer planilla</button>
+                        <p id="socioImportStatus" class="access-message" role="status" aria-live="polite">La lectura y revisión se realizan en este navegador. Los datos solo se guardarán cuando presiones «Incorporar datos a Supabase».</p>
+                      </div>
+                      <section id="socioImportReview" class="hidden" aria-labelledby="socioImportReviewTitle">
+                        <h3 id="socioImportReviewTitle">Vista previa de la planilla</h3>
+                        <p>NEOMEC conserva los encabezados originales y los valores de cada fila. No exige nombres fijos de columnas ni RUT o nombre para incorporar la planilla.</p>
+                        <div id="socioImportSummary" class="socio-import-summary" aria-live="polite"></div>
+                        
+                        <h3>Vista previa de registros</h3>
+                        <div class="socio-import-table-wrap"><table class="socio-import-table"><thead id="socioImportPreviewHead"></thead><tbody id="socioImportPreviewBody"></tbody></table></div>
+                        <div class="socio-import-actions"><button type="button" id="socioImportCommit" class="access-button" disabled>Incorporar datos a Supabase</button><p id="socioImportCommitStatus" class="access-message" role="status" aria-live="polite">Revisa la vista previa antes de incorporar los registros.</p></div>
+                        <p class="socio-stage-note">Cada sindicato conserva su propia estructura. La configuración posterior controla qué campos aparecen en las fichas.</p>
+                      </section>
+                    </section>
+                    <section id="socioHistorialPanel" class="socio-panel hidden" aria-labelledby="socioHistorialTitle">
+                      <button type="button" id="socioHistorialBack" class="secondary-button">← Volver a Gestión de Socios</button>
+                      <h2 id="socioHistorialTitle">Historial de socios</h2>
+                      <p>Consulta incorporaciones, movimientos de afiliación y antecedentes laborales registrados en NEOMEC.</p>
+                      <div class="socio-data-toolbar"><label for="socioHistorialSearch">Buscar socio por nombre o RUT</label><input id="socioHistorialSearch" type="search" placeholder="Nombre o RUT…"><button type="button" id="socioHistorialLoad" class="access-button">Actualizar historial</button></div>
+                      <div id="socioHistorialResults" class="socio-stage-note" role="status" aria-live="polite">Los movimientos se consultan desde el historial de afiliación y los antecedentes laborales almacenados en Supabase.</div>
+                    </section>
+                    <section id="socioConfigPanel" class="socio-panel hidden" aria-labelledby="socioConfigTitle">
+                      <button type="button" id="socioConfigBack" class="secondary-button">← Volver a Gestión de Socios</button>
+                      <h2 id="socioConfigTitle">Configurar base de datos</h2>
+                      <p>Cada sindicato conserva sus propios encabezados y campos. Marca los campos que deben aparecer en las fichas; ocultarlos no elimina sus datos. Puedes agregar campos sin alterar los registros existentes.</p>
+                      <div class="socio-config-toolbar"><button type="button" id="socioConfigAdd" class="secondary-button">＋ Agregar nuevo campo</button><button type="button" id="socioConfigSave" class="access-button">Guardar configuración</button></div>
+                      <div id="socioConfigStatus" class="access-message" role="status" aria-live="polite">La configuración afecta únicamente la presentación de las fichas del sindicato activo. Los valores originales se conservan.</div>
+                      <div id="socioConfigFields" class="socio-config-fields"></div>
+                      <p class="socio-stage-note">Los campos ocultos permanecen almacenados. Puedes volver a mostrarlos cuando lo necesites.</p>
+                    </section>
+                    <section id="socioDatabasePanel" class="socio-panel hidden" aria-labelledby="socioDatabaseTitle">
+                      <button type="button" id="socioDatabaseBack" class="secondary-button">← Volver a Base de datos</button>
+                      <h2 id="socioDatabaseTitle">Base de datos de socios</h2>
+                      <p>Tabla construida con los registros que entrega la consulta vigente de NEOMEC para este sindicato.</p>
+                      <div class="socio-data-toolbar"><label for="socioDatabaseSearch">Buscar en la base de datos</label><input id="socioDatabaseSearch" type="search" placeholder="Nombre, RUT u otro dato…"><button type="button" id="socioDatabaseRefresh" class="access-button">Actualizar</button><button type="button" id="socioDatabaseExport" class="secondary-button">Exportar a Excel</button></div>
+                      <p id="socioDatabaseSummary" class="access-message" aria-live="polite">Aún no se han consultado registros.</p>
+                      <div class="socio-database-table-wrap"><table class="socio-database-table"><thead id="socioDatabaseHead"></thead><tbody id="socioDatabaseBody"><tr><td>Presiona Actualizar para consultar los registros.</td></tr></tbody></table></div>
+                    </section>
+                    <section id="socioPivotPanel" class="socio-panel hidden" aria-labelledby="socioPivotTitle">
+                      <div class="socio-pivot-heading">
+                        <div class="socio-pivot-heading-title"><p class="mesa-historial-kicker">NEOMEC · ANÁLISIS DE INFORMACIÓN</p><h2 id="socioPivotTitle">Utilidad de Base de Datos</h2></div>
+                        <div class="socio-pivot-heading-actions">
+                          <button type="button" id="socioPivotBack" class="secondary-button socio-pivot-heading-button">← Volver a Gestión de Socios</button>
+                          <button type="button" id="socioPivotRefresh" class="secondary-button socio-pivot-heading-button">Actualizar datos</button>
+                        </div>
+                      </div>
+                      <p id="socioPivotStatus" class="access-message" role="status" aria-live="polite">Preparando el catálogo de campos…</p>
+                      <div class="socio-pivot-workspace">
+                        <aside class="socio-pivot-library" aria-labelledby="socioPivotLibraryTitle">
+                          <h3 id="socioPivotLibraryTitle">Biblioteca de Análisis Institucionales</h3>
+                          <p>Selecciona un análisis preparado para consultar los datos.</p>
+                          <div class="socio-pivot-presets">
+                            <label class="socio-pivot-model-label" for="socioPivotInstitutionalPreset">Análisis institucional</label>
+                            <select id="socioPivotInstitutionalPreset" aria-label="Seleccionar análisis institucional">
+                              <option value="">Selecciona un análisis institucional</option>
+                              <option value="remuneraciones-cargo-departamento">Remuneraciones por cargo y departamento</option>
+                              <option value="remuneraciones-antiguedad">Remuneraciones según antigüedad laboral</option>
+                              <option value="composicion-ingresos">Composición de remuneraciones e ingresos</option>
+                              <option value="bonos-cargo">Bonos e incentivos por cargo</option>
+                              <option value="asignaciones-jornada-departamento">Asignaciones económicas por jornada y departamento</option>
+                              <option value="brechas-genero">Brechas remuneracionales por género</option>
+                              <option value="jornada-remuneraciones">Jornadas laborales y remuneraciones por departamento</option>
+                              <option value="beneficios-familiares">Beneficios familiares y asignaciones por socio</option>
+                              <option value="bonos-departamento">Bonos e incentivos por departamento</option>
+                              <option value="antiguedad-bonos-cargo">Antigüedad y distribución de bonos por cargo</option>
+                            </select>
+                            <button type="button" class="secondary-button" id="socioPivotApplyPreset" disabled>Aplicar análisis</button>
+                          </div>
+                          <div class="socio-pivot-personal-models">
+                            <h3>Mis modelos</h3>
+                            <select id="socioPivotSavedModels" aria-label="Seleccionar modelo personal"><option value="">Selecciona un modelo guardado</option></select>
+                            <div class="socio-pivot-model-actions">
+                              <button type="button" class="secondary-button" id="socioPivotApplyModel" disabled>Aplicar modelo</button>
+                              <button type="button" class="secondary-button" id="socioPivotDeleteModel" disabled>Eliminar</button>
+                            </div>
+                            <button type="button" class="access-button" id="socioPivotSaveModel">Guardar análisis actual como modelo</button>
+                          </div>
+                        </aside>
+                        <section class="socio-pivot-builder" aria-label="Configuración de tabla dinámica">
+                          <div class="socio-pivot-builder-columns">
+                            <div class="socio-pivot-builder-column" aria-label="Filas y filtros">
+                              <div class="socio-pivot-zone" data-zone="rows"><h3>Filas</h3><div class="socio-pivot-zone-add"><button type="button" class="socio-pivot-select-trigger" data-pivot-select="rows" aria-haspopup="true" aria-expanded="false">Selecciona un campo</button><button type="button" data-pivot-add="rows" class="secondary-button" disabled>Agregar</button></div><div class="socio-pivot-dropdown" data-pivot-catalog="rows" hidden></div><div id="socioPivotRows" class="socio-pivot-chips"></div></div>
+                              <div class="socio-pivot-zone" data-zone="filters"><h3>Filtros</h3><div class="socio-pivot-zone-add"><button type="button" class="socio-pivot-select-trigger" data-pivot-select="filters" aria-haspopup="true" aria-expanded="false">Selecciona un campo</button><button type="button" data-pivot-add="filters" class="secondary-button" disabled>Agregar</button></div><div class="socio-pivot-dropdown" data-pivot-catalog="filters" hidden></div><div id="socioPivotFilters" class="socio-pivot-chips"></div></div>
+                              <button type="button" id="socioPivotRun" class="access-button socio-pivot-action-button">Actualizar tabla dinámica</button>
+                              <button type="button" id="socioPivotClear" class="secondary-button socio-pivot-action-button socio-pivot-clear-button">Borrar Tabla Dinámica</button>
+                            </div>
+                            <div class="socio-pivot-builder-column" aria-label="Columnas y valores">
+                              <div class="socio-pivot-zone" data-zone="columns"><h3>Columnas</h3><div class="socio-pivot-zone-add"><button type="button" class="socio-pivot-select-trigger" data-pivot-select="columns" aria-haspopup="true" aria-expanded="false">Selecciona un campo</button><button type="button" data-pivot-add="columns" class="secondary-button" disabled>Agregar</button></div><div class="socio-pivot-dropdown" data-pivot-catalog="columns" hidden></div><div id="socioPivotColumns" class="socio-pivot-chips"></div></div>
+                              <div class="socio-pivot-zone socio-pivot-values"><h3>Valores</h3><div class="socio-pivot-value-controls"><label for="socioPivotOperation">Operación</label><select id="socioPivotOperation"><option value="">Selecciona una operación</option><option value="count" selected>Contar registros/personas</option><option value="count_nonempty">Contar valores informados</option><option value="sum">Suma</option><option value="average">Promedio</option><option value="min">Mínimo</option><option value="max">Máximo</option></select><label for="socioPivotValueField">Campo a calcular</label><select id="socioPivotValueField"><option value="">No requiere campo</option></select></div></div>
+                              <button type="button" id="socioPivotExport" class="secondary-button socio-pivot-action-button" disabled>Exportar a Excel (CSV)</button>
+                            </div>
+                          </div>
+                        </section>
+                      </div>
+                      <section class="socio-pivot-results" aria-labelledby="socioPivotResultsTitle"><div class="socio-pivot-results-head"><h3 id="socioPivotResultsTitle">Resultado del análisis</h3><span id="socioPivotResultSummary"></span></div><div id="socioPivotTableWrap" class="socio-pivot-table-wrap"><p>Selecciona los campos y presiona «Actualizar tabla dinámica».</p></div></section>
+                      <section class="socio-pivot-results socio-pivot-chart-panel" aria-labelledby="socioPivotChartTitle"><div class="socio-pivot-results-head"><h3 id="socioPivotChartTitle">Gráfico del análisis</h3><label for="socioPivotChartType">Tipo de gráfico</label><select id="socioPivotChartType"><option value="bar">Barras horizontales</option><option value="column">Columnas</option></select></div><div id="socioPivotChart" role="img" aria-label="Gráfico asociado a los resultados de la tabla"><p>El gráfico aparecerá al generar un resultado.</p></div></section>
+                      <p class="socio-stage-note">La herramienta consulta información autorizada del sindicato y no modifica la base. Cada campo muestra su cobertura de datos. RUT, datos de contacto y salud no se ofrecen como dimensiones; el nombre está disponible para análisis por socio. Si una persona tiene varios cargos, puede aparecer en más de un grupo y los totales de asignaciones pueden superar el número de personas.</p>
+                    </section>
+                    <div id="socioStartOptions" class="socio-start-options hidden">
+                        <button type="button" id="socioChooseSearchButton" class="secondary-button socio-option-button">Buscar por RUT</button>
+                        <button type="button" id="socioChooseNewButton" class="access-button socio-option-button">Ingresar nuevo socio</button>
+                        <button type="button" id="socioChooseListButton" class="secondary-button socio-option-button">Consultar listado de socios</button>
+                    </div>
+
+                    <section id="socioSearchPanel" class="socio-panel hidden" aria-labelledby="socioSearchTitle">
+                        <h2 id="socioSearchTitle">Buscar por RUT</h2>
+                        <div class="form-group"><label for="socioBusquedaRut">Ingresa el RUT de la persona que buscas</label><input id="socioBusquedaRut" autocomplete="off" placeholder="12.345.678-9"></div>
+                        <button type="button" id="socioConsultarButton" class="access-button">Consultar registro</button>
+                        <div id="socioSearchMessage" class="access-message" aria-live="polite"></div>
+                        <div id="socioSearchFichaMount"></div>
+                        <button type="button" id="socioSearchBackButton" class="secondary-button">Volver a las opciones</button>
+                    </section>
+                    <template id="socioFichaTemplate">
+                      <section class="socio-ficha-editor" aria-label="Ficha individual del socio">
+                        <h3 data-role="title">Ficha individual del socio</h3>
+                        <p data-role="identity" class="socio-stage-note"></p>
+                        <div data-role="fields" class="socio-ficha-fields"></div>
+                        <div class="socio-ficha-actions">
+                          <button type="button" data-role="modify" class="access-button hidden">Modificar datos</button>
+                          <button type="button" data-role="delete" class="secondary-button socio-ficha-delete-button hidden">Eliminar socio</button>
+                          <button type="button" data-role="save" class="access-button hidden">Guardar cambios</button>
+                          <button type="button" data-role="cancel" class="secondary-button hidden">Cancelar</button>
+                        </div>
+                        <p data-role="status" class="access-message" role="status" aria-live="polite">Consultando los datos del socio…</p>
+                      </section>
+                    </template>
+
+                    <section id="socioListPanel" class="socio-panel hidden" aria-label="Listado de socios">
+                        <div id="socioListMessage" class="access-message" aria-live="polite"></div>
+                        <div class="socio-list-top-layout">
+                            <div class="socio-list-search">
+                                <label for="socioListSearchInput">Buscar socios</label>
+                                <input id="socioListSearchInput" type="search" autocomplete="off" placeholder="Buscar en los datos de la base sindical…">
+                                <p>Selecciona un registro para desplegar su ficha y consultar o modificar los datos configurados. Los dirigentes se identifican con una etiqueta.</p>
+                            </div>
+                            <div id="socioListSummary" class="socio-list-summary" aria-live="polite">Presiona «Actualizar listado» para consultar Supabase.</div>
+                        </div>
+                        <div class="socio-list-table-wrap">
+                            <table id="socioListTable" class="socio-list-table">
+                                <thead><tr><th>Socio / Dirigente</th><th class="socio-list-action-heading">Acciones</th></tr></thead>
+                                <tbody id="socioListBody"><tr><td colspan="2">Aún no se ha consultado el listado.</td></tr></tbody>
+                            </table>
+                        </div>
+                        <div class="socio-list-actions">
+                            <button type="button" id="socioListRefreshButton" class="access-button">Actualizar listado</button>
+                            <button type="button" id="socioListBackButton" class="secondary-button">← Volver a Gestión de Socios</button>
+                        </div>
+                    </section>
+
+                    <form id="socioForm" class="hidden">
+                        <div class="socio-step" id="socioStep1">
+                            <p class="socio-step-indicator">ETAPA 1 DE 2</p>
+                            <h2>Datos del trabajador</h2>
+                            <p class="socio-step-description">Ingresa el RUT y verifica si la persona ya existe. Si existe, NEOMEC reutiliza sus datos personales.</p>
+                            <div class="socio-form-grid">
+                                <div class="form-group"><label for="socioRut">RUT de la persona</label><input id="socioRut" required autocomplete="off" placeholder="12.345.678-9"></div>
+                                <div class="form-group socio-verify-wrap"><label aria-hidden="true">Verificación</label><button type="button" id="buscarSocioRutButton" class="secondary-button">Verificar RUT</button></div>
+                                <div class="form-group"><label for="socioNombre">Nombre completo</label><input id="socioNombre" required autocomplete="name"></div>
+                                <div class="form-group"><label for="socioGenero">Género</label><select id="socioGenero"><option value="">Seleccionar</option><option value="FEMENINO">Femenino</option><option value="MASCULINO">Masculino</option></select></div>
+                                <div class="form-group"><label for="socioCorreo">Correo electrónico</label><input id="socioCorreo" type="email" autocomplete="email"></div>
+                                <div class="form-group"><label for="socioTelefono">Teléfono</label><input id="socioTelefono" type="tel" autocomplete="tel"></div>
+                            </div>
+                            <button type="button" id="socioContinueButton" class="access-button">Continuar a inscripción y antecedentes</button>
+                            <button type="button" id="socioOptionsBackButton" class="secondary-button hidden">Volver a las opciones</button>
+                        </div>
+
+                        <div class="socio-step hidden" id="socioStep2">
+                            <p class="socio-step-indicator">ETAPA 2 DE 2</p>
+                            <h2>Inscripción sindical y antecedentes laborales</h2>
+                            <div class="socio-form-grid">
+                                <div class="form-group"><label for="socioFechaIngreso">Fecha de incorporación</label><input id="socioFechaIngreso" type="text" inputmode="numeric" placeholder="DD-MM-AAAA" required autocomplete="off"></div>
+                                <div class="form-group"><label for="socioEmpresa">Empresa empleadora</label><input id="socioEmpresa" readonly placeholder="Se carga al verificar el RUT"></div>
+                                <div class="form-group"><label for="socioCentro">Centro de trabajo (si corresponde)</label><input id="socioCentro" placeholder="Ej.: Casa matriz, sucursal, local"></div>
+                                <div class="form-group"><label for="socioCargoLaboral">Cargo o función</label><input id="socioCargoLaboral" placeholder="Cargo o función del trabajador"></div>
+                                <div class="form-group"><label for="socioDepartamento">Departamento o área</label><input id="socioDepartamento" placeholder="Área o departamento"></div>
+                                <div class="form-group"><label for="socioFechaInicioLaboral">Fecha de inicio laboral</label><input id="socioFechaInicioLaboral" type="text" inputmode="numeric" placeholder="DD-MM-AAAA" autocomplete="off"></div>
+                                <div class="form-group"><label for="socioContrato">Tipo de contrato</label><input id="socioContrato" placeholder="Ej.: Indefinido, plazo fijo, por obra"></div>
+                                <div class="form-group"><label for="socioJornada">Jornada laboral</label><input id="socioJornada" placeholder="Ej.: 40 horas semanales, turnos"></div>
+                            </div>
+                            <div class="socio-step-actions">
+                                <button type="button" id="socioBackStepButton" class="secondary-button">Volver a datos del trabajador</button>
+                                <button type="submit" id="guardarSocioButton" class="access-button">Inscribir socio</button>
+                            </div>
+                        </div>
+                        <button type="button" id="volverContextoSociosButton" class="secondary-button socio-context-back">Volver al contexto sindical</button>
+                        <div id="socioMessage" class="access-message" aria-live="polite"></div>
+                    </form>
+                </div>
+                <footer class="access-footer"><span>NEOMEC</span><span>Gestión de Socios</span></footer>
+            </section>
+
+            <section id="archivoSindicalCard" class="access-card hidden" aria-labelledby="archivoSindicalTitle">
+              <div class="access-content">
+                <p class="mesa-historial-kicker">NEOMEC · SECRETARÍA SINDICAL</p>
+                <h1 id="archivoSindicalTitle">Archivo Sindical</h1>
+                <p class="access-description">Consulta la documentación institucional y las actas oficiales del sindicato desde un único lugar.</p>
+                <div id="archivoSindicalMenu" class="socio-start-options">
+                  <button type="button" class="secondary-button socio-option-button" data-archivo-seccion="documentos"><img class="archivo-menu-icon" src="assets/iconos/actas.png" alt="" aria-hidden="true"><strong>Documentos sindicales</strong><span>Estatutos, convenios, actas y otros documentos.</span></button>
+                  <button type="button" class="secondary-button socio-option-button" data-archivo-seccion="acta-oficial"><img class="archivo-menu-icon" src="assets/iconos/acta de sindicato-verde.png" alt="" aria-hidden="true"><strong>Actas oficiales del sindicato</strong><span>Actas aceptadas o rechazadas por Asamblea y aceptadas institucionalmente por Presidencia.</span></button>
+                  <button type="button" class="secondary-button socio-option-button hidden" id="archivoSindicalActasFederativasOpcion" data-archivo-seccion="actas-federativas"><img class="archivo-menu-icon" src="assets/iconos/acta de federacion-ocre.png" alt="" aria-hidden="true"><strong>Actas de Federación</strong><span>Consultar las actas formalizadas de las federaciones a las que pertenece tu sindicato.</span></button>
+                </div>
+                <section id="archivoSindicalDetalle" class="socio-panel hidden" aria-live="polite">
+                  <h2 id="archivoSindicalDetalleTitulo">Área de trabajo</h2>
+                  <p id="archivoSindicalDetalleDescripcion" class="socio-step-description"></p>
+                  <section id="archivoSindicalActasCatalogo" class="archivo-documentos-catalogo hidden" aria-labelledby="archivoSindicalActasTitulo">
+                    <div class="archivo-documentos-catalogo-cabecera"><div class="archivo-documentos-catalogo-titulo"><h3 id="archivoSindicalActasTitulo">Acta Oficial</h3></div></div>
+                    <p id="archivoSindicalActasEstado" class="archivo-documentos-vacio" role="status" aria-live="polite">Consultando actas oficiales…</p>
+                    <div id="archivoSindicalActasLista" class="archivo-documentos-lista"></div>
+                  </section>
+                  <section id="archivoSindicalActasFederativasCatalogo" class="archivo-documentos-catalogo hidden" aria-labelledby="archivoSindicalActasFederativasTitulo">
+                    <div class="archivo-documentos-catalogo-cabecera"><div class="archivo-documentos-catalogo-titulo"><h3 id="archivoSindicalActasFederativasTitulo">Actas formalizadas de Federación</h3></div></div>
+                    <p id="archivoSindicalActasFederativasEstado" class="archivo-documentos-vacio" role="status" aria-live="polite">Consultando actas formalizadas…</p>
+                    <div id="archivoSindicalActasFederativasLista" class="archivo-documentos-lista"></div>
+                  </section>
+                  <section id="archivoSindicalDocumentosCatalogo" class="archivo-documentos-catalogo hidden" aria-labelledby="archivoDocumentosCatalogoTitulo">
+                    <div class="archivo-documentos-catalogo-cabecera">
+                      <div class="archivo-documentos-catalogo-titulo">
+                        <h3 id="archivoDocumentosCatalogoTitulo">Documentos</h3>
+                      </div>
+
+                    </div>
+                    <div class="archivo-documentos-filtros">
+                      <div class="form-group">
+                        <label for="archivoDocumentosBuscar">Buscar por nombre o descripción</label>
+                        <input id="archivoDocumentosBuscar" type="search" placeholder="Escribe un nombre o descripción para buscar" autocomplete="off" aria-controls="archivoDocumentosSugerencias" aria-expanded="false">
+                        <div id="archivoDocumentosSugerencias" class="archivo-documentos-sugerencias hidden" role="listbox" aria-label="Documentos encontrados"></div>
+                      </div>
+                      <div class="form-group">
+                        <label for="archivoDocumentosTipoFiltro">Tipo</label>
+                        <select id="archivoDocumentosTipoFiltro">
+                          <option value="">Todos los tipos</option>
+                          <option value="Estatutos">Estatutos</option><option value="Contrato colectivo">Contrato colectivo</option><option value="Acta">Acta</option><option value="Acuerdo">Acuerdo</option><option value="Reglamento">Reglamento</option><option value="Correspondencia">Correspondencia</option><option value="Proyecto de Ingresos y Gastos">Proyecto de Ingresos y Gastos</option><option value="Otro">Otro</option>
+                        </select>
+                      </div>
+                    </div>
+                    <p id="archivoDocumentosCatalogoEstado" class="archivo-documentos-vacio" role="status" aria-live="polite">Escribe para buscar y selecciona un documento.</p>
+                    <div id="archivoDocumentosCatalogoLista" class="archivo-documentos-lista"></div>
+                  </section>
+                  <button type="button" id="archivoSindicalDetalleVolver" class="secondary-button">Volver al Archivo Sindical</button>
+                </section>
+                <p id="archivoSindicalMessage" class="access-message" role="status" aria-live="polite"></p>
+              </div>
+              <footer class="access-footer"><span>NEOMEC</span><span>Archivo Sindical</span></footer>
+            </section>
+
+            <section id="archivoFederativoCard" class="access-card hidden" aria-labelledby="archivoFederativoTitle">
+              <div class="access-content">
+                <p class="mesa-historial-kicker">NEOMEC · FEDERACIÓN</p>
+                <h1 id="archivoFederativoTitle">Archivo Federativo</h1>
+                <p class="access-description">Organiza la documentación y consulta las actas formalizadas de la actividad federativa desde un único lugar.</p>
+                <div id="archivoFederativoMenu" class="socio-start-options">
+                  <button type="button" class="secondary-button socio-option-button" data-archivo-federativo-seccion="documentos"><img class="socio-option-image" src="assets/iconos/biblioteca/documentos.png" alt="" aria-hidden="true"><strong>Documentos federativos</strong><span>Estatutos, contratos colectivos, actas y otros documentos.</span></button>
+                  <button type="button" class="secondary-button socio-option-button" data-archivo-federativo-seccion="actas"><img class="archivo-menu-icon" src="assets/iconos/acta de federacion-ocre.png" alt="" aria-hidden="true"><strong>Actas formalizadas</strong><span>Actas aceptadas institucionalmente, conservando la decisión de Asamblea.</span></button>
+                  
+                </div>
+                <section id="archivoFederativoDetalle" class="socio-panel hidden" aria-live="polite">
+                  <h2 id="archivoFederativoDetalleTitulo">Área de trabajo</h2>
+                  <p id="archivoFederativoDetalleDescripcion" class="socio-step-description"></p>
+                  <form id="archivoFederativoForm" class="archivo-sindical-form" novalidate></form>
+                  <p id="archivoFederativoFormMessage" class="access-message" role="status" aria-live="polite"></p>
+                  <section id="archivoFederativoDocumentosCatalogo" class="archivo-documentos-catalogo hidden" aria-labelledby="archivoFederativoDocumentosCatalogoTitulo">
+                    <div class="archivo-documentos-catalogo-cabecera">
+                      <div class="archivo-documentos-catalogo-titulo">
+                        <h3 id="archivoFederativoDocumentosCatalogoTitulo">Documentos</h3>
+                      </div>
+                      <button type="button" id="archivoFederativoAgregarDocumento" class="access-button archivo-agregar-documento"><span aria-hidden="true">＋</span> Agregar documento</button>
+                    </div>
+                    <div class="archivo-documentos-filtros">
+                      <div class="form-group">
+                        <label for="archivoFederativoDocumentosBuscar">Buscar por nombre o descripción</label>
+                        <input id="archivoFederativoDocumentosBuscar" type="search" placeholder="Escribe un nombre o descripción para buscar" autocomplete="off" aria-controls="archivoFederativoDocumentosSugerencias" aria-expanded="false">
+                        <div id="archivoFederativoDocumentosSugerencias" class="archivo-documentos-sugerencias hidden" role="listbox" aria-label="Documentos encontrados"></div>
+                      </div>
+                      <div class="form-group">
+                        <label for="archivoFederativoDocumentosTipoFiltro">Tipo</label>
+                        <select id="archivoFederativoDocumentosTipoFiltro">
+                          <option value="" selected>Vacío</option>
+                          <option value="Estatutos">Estatutos</option>
+                          <option value="Convenios">Convenios</option>
+                          <option value="Acta">Acta</option>
+                          <option value="Acuerdo">Acuerdo</option>
+                          <option value="Reglamento">Reglamento</option>
+                          <option value="Correspondencia">Correspondencia</option>
+                          <option value="Proyecto de Ingresos y Gastos">Proyecto de Ingresos y Gastos</option>
+                          <option value="Informe de Gestión Económica y Financiera">Informe de Gestión Económica y Financiera</option>
+                          <option value="Otro">Otro</option>
+                        </select>
+                      </div>
+                    </div>
+                    <p id="archivoFederativoDocumentosCatalogoEstado" class="archivo-documentos-vacio" role="status" aria-live="polite">Escribe para buscar y selecciona un documento.</p>
+                    <div id="archivoFederativoDocumentosCatalogoLista" class="archivo-documentos-lista"></div>
+                  </section>
+                  <section id="archivoFederativoActasCatalogo" class="archivo-documentos-catalogo hidden" aria-labelledby="archivoFederativoActasTitulo">
+                    <div class="archivo-documentos-catalogo-cabecera"><div class="archivo-documentos-catalogo-titulo"><h3 id="archivoFederativoActasTitulo">Acta Oficial</h3></div></div>
+                    <p id="archivoFederativoActasEstado" class="archivo-documentos-vacio" role="status" aria-live="polite">Consultando actas formalizadas…</p>
+                    <div id="archivoFederativoActasLista" class="archivo-documentos-lista"></div>
+                  </section>
+                  <button type="button" id="archivoFederativoDetalleVolver" class="secondary-button">Volver al Archivo Federativo</button>
+                </section>
+                <p id="archivoFederativoMessage" class="access-message" role="status" aria-live="polite"></p>
+              </div>
+              <footer class="access-footer"><span>NEOMEC</span><span>Archivo Federativo</span></footer>
+            </section>
+
+            <section id="federacionSociosCard" class="access-card hidden" aria-labelledby="federacionSociosTitle">
+                <div class="access-content">
+                    <h1 id="federacionSociosTitle">Gestión de Sindicatos</h1>
+                    
+                    <div id="federacionSociosStartOptions" class="socio-start-options">
+                        <button type="button" id="federacionSindicatoListChoiceButton" class="secondary-button socio-option-button"><strong>Sindicatos afiliados</strong><span>Consultar las organizaciones incorporadas a esta Federación.</span></button>
+                        <button type="button" id="federacionSindicatoNewChoiceButton" class="secondary-button socio-option-button"><strong>Incorporar nuevo sindicato</strong><span>Buscar un sindicato registrado y afiliarlo.</span></button>
+                        <button type="button" id="federacionBaseConfigDirect" class="secondary-button socio-option-button"><strong>Configurar Base de Datos</strong><span>Mostrar u ocultar campos y agregar nuevos campos para la información de los sindicatos afiliados.</span></button>
+                        <button type="button" id="federacionBasePivotDirect" class="secondary-button socio-option-button"><strong>Utilidad de Base de Datos</strong><span>Analizar los socios de los sindicatos afiliados y cruzar libremente los campos disponibles en NEOMEC.</span></button>
+                    </div>
+                    <section id="federacionSindicatosListPanel" class="socio-panel hidden" aria-labelledby="federacionSindicatosListTitle">
+                        <h2 id="federacionSindicatosListTitle">Sindicatos afiliados</h2>
+                        
+                        <button type="button" id="federacionSindicatosRefreshButton" class="secondary-button">Actualizar listado</button>
+                        <p id="federacionSindicatosListMessage" class="access-message" role="status" aria-live="polite"></p>
+                        <div id="federacionSindicatosList" class="federacion-sindicatos-lista"></div>
+                        <button type="button" id="federacionSindicatosListBackButton" class="secondary-button">Volver a las opciones</button>
+                    </section>
+                    <section id="federacionBaseDatosPanel" class="socio-panel hidden" aria-labelledby="federacionBaseDatosTitle">
+                        <h2 id="federacionBaseDatosTitle">Base de datos de sindicatos</h2>
+                        <p class="socio-step-description">Administra los campos de las fichas de los sindicatos afiliados y analiza sus datos en conjunto.</p>
+                        <p id="federacionBaseDatosStatus" class="access-message" role="status" aria-live="polite"></p>
+                        <div class="federacion-base-opciones">
+                          <button type="button" id="federacionBaseConfigChoice" class="secondary-button socio-option-button"><strong>Configurar base de datos</strong><span>Mostrar u ocultar campos, cambiar sus etiquetas y agregar nuevos campos sin borrar los datos existentes.</span></button>
+                          <button type="button" id="federacionBasePivotChoice" class="secondary-button socio-option-button"><strong>Utilidad de base de datos</strong><span>Crear tablas dinámicas y cruzar libremente los campos disponibles en NEOMEC.</span></button>
+                        </div>
+                        <button type="button" id="federacionBaseBackOptions" class="secondary-button">Volver a Gestión de Sindicatos</button>
+                    </section>
+                    <section id="federacionBaseConfigPanel" class="socio-panel hidden" aria-labelledby="federacionBaseConfigTitle">
+                        <h2 id="federacionBaseConfigTitle">Configurar base de datos</h2>
+                        <p class="socio-step-description">Ocultar un campo no elimina sus valores. Los campos nuevos se agregan de forma independiente y no reemplazan la información existente.</p>
+                        <div id="federacionBaseConfigFields" class="federacion-base-config-fields"></div>
+                        <div class="federacion-base-config-actions"><button type="button" id="federacionBaseAddField" class="secondary-button">＋ Agregar nuevo campo</button><button type="button" id="federacionBaseSaveConfig" class="access-button">Guardar configuración</button></div>
+                        <p id="federacionBaseConfigStatus" class="access-message" role="status" aria-live="polite"></p>
+                        <h3>Datos de los nuevos campos</h3>
+                        <p class="socio-step-description">Completa los valores por sindicato. Los cambios se guardan sin alterar los datos institucionales originales.</p>
+                        <div id="federacionBaseCustomValues" class="federacion-base-custom-values"></div>
+                        <button type="button" id="federacionBaseConfigBack" class="secondary-button">Volver a Gestión de Sindicatos</button>
+                    </section>
+                    <section id="federacionBasePivotPanel" class="socio-panel hidden" aria-labelledby="federacionPivotTitle">
+                      <div class="socio-pivot-heading">
+                        <div class="socio-pivot-heading-title"><p class="mesa-historial-kicker">NEOMEC · ANÁLISIS DE INFORMACIÓN</p><h2 id="federacionPivotTitle">Utilidad de Base de Datos</h2></div>
+                        <div class="socio-pivot-heading-actions">
+                          <button type="button" id="federacionPivotBack" class="secondary-button socio-pivot-heading-button">← Volver a Gestión de Sindicatos</button>
+                          <button type="button" id="federacionPivotRefresh" class="secondary-button socio-pivot-heading-button">Actualizar datos</button>
+                        </div>
+                      </div>
+                      <p id="federacionPivotStatus" class="access-message" role="status" aria-live="polite">Preparando el catálogo de campos…</p>
+                      <div class="socio-pivot-union-scope"><span class="socio-pivot-scope-title" id="federacionPivotScopeTitle">Sindicatos incluidos en el análisis</span><div id="federacionPivotSindicatos" class="socio-pivot-union-checklist" role="group" aria-labelledby="federacionPivotScopeTitle" aria-describedby="federacionPivotScopeHelp"><label class="socio-pivot-union-option socio-pivot-union-all"><input type="checkbox" id="federacionPivotAllUnions" checked><span><strong>Todos los sindicatos</strong></span></label><div id="federacionPivotUnionOptions"></div></div><small id="federacionPivotScopeHelp">Marca uno, varios o todos los sindicatos afiliados. Si no marcas ninguno, se consideran todos.</small></div>
+                      <div class="socio-pivot-workspace">
+                        <aside class="socio-pivot-library" aria-labelledby="federacionPivotLibraryTitle">
+                          <h3 id="federacionPivotLibraryTitle">Biblioteca de Análisis Institucionales</h3>
+                          <p>Selecciona un análisis preparado para consultar los datos.</p>
+                          <div class="socio-pivot-presets">
+                            <label class="socio-pivot-model-label" for="federacionPivotInstitutionalPreset">Análisis institucional</label>
+                            <select id="federacionPivotInstitutionalPreset" aria-label="Seleccionar análisis institucional">
+                              <option value="">Selecciona un análisis institucional</option>
+                              <option value="remuneraciones-cargo-departamento">Remuneraciones por cargo y departamento</option>
+                              <option value="remuneraciones-antiguedad">Remuneraciones según antigüedad laboral</option>
+                              <option value="composicion-ingresos">Composición de remuneraciones e ingresos</option>
+                              <option value="bonos-cargo">Bonos e incentivos por cargo</option>
+                              <option value="asignaciones-jornada-departamento">Asignaciones económicas por jornada y departamento</option>
+                              <option value="brechas-genero">Brechas remuneracionales por género</option>
+                              <option value="jornada-remuneraciones">Jornadas laborales y remuneraciones por departamento</option>
+                              <option value="beneficios-familiares">Beneficios familiares y asignaciones por socio</option>
+                              <option value="bonos-departamento">Bonos e incentivos por departamento</option>
+                              <option value="antiguedad-bonos-cargo">Antigüedad y distribución de bonos por cargo</option>
+                            </select>
+                            <button type="button" class="secondary-button" id="federacionPivotApplyPreset" disabled>Aplicar análisis</button>
+                          </div>
+                          <div class="socio-pivot-personal-models">
+                            <h3>Mis modelos</h3>
+                            <select id="federacionPivotSavedModels" aria-label="Seleccionar modelo personal"><option value="">Selecciona un modelo guardado</option></select>
+                            <div class="socio-pivot-model-actions">
+                              <button type="button" class="secondary-button" id="federacionPivotApplyModel" disabled>Aplicar modelo</button>
+                              <button type="button" class="secondary-button" id="federacionPivotDeleteModel" disabled>Eliminar</button>
+                            </div>
+                            <button type="button" class="access-button" id="federacionPivotSaveModel">Guardar análisis actual como modelo</button>
+                          </div>
+                        </aside>
+                        <section class="socio-pivot-builder" aria-label="Configuración de tabla dinámica">
+                          <div class="socio-pivot-builder-columns">
+                            <div class="socio-pivot-builder-column" aria-label="Filas y filtros">
+                              <div class="socio-pivot-zone" data-zone="rows"><h3>Filas</h3><div class="socio-pivot-zone-add"><button type="button" class="socio-pivot-select-trigger" data-pivot-select="rows" aria-haspopup="true" aria-expanded="false">Selecciona un campo</button><button type="button" data-pivot-add="rows" class="secondary-button" disabled>Agregar</button></div><div class="socio-pivot-dropdown" data-pivot-catalog="rows" hidden></div><div id="federacionPivotRows" class="socio-pivot-chips"></div></div>
+                              <div class="socio-pivot-zone" data-zone="filters"><h3>Filtros</h3><div class="socio-pivot-zone-add"><button type="button" class="socio-pivot-select-trigger" data-pivot-select="filters" aria-haspopup="true" aria-expanded="false">Selecciona un campo</button><button type="button" data-pivot-add="filters" class="secondary-button" disabled>Agregar</button></div><div class="socio-pivot-dropdown" data-pivot-catalog="filters" hidden></div><div id="federacionPivotFilters" class="socio-pivot-chips"></div></div>
+                              <button type="button" id="federacionPivotRun" class="access-button socio-pivot-action-button">Actualizar tabla dinámica</button>
+                              <button type="button" id="federacionPivotClear" class="secondary-button socio-pivot-action-button socio-pivot-clear-button">Borrar Tabla Dinámica</button>
+                            </div>
+                            <div class="socio-pivot-builder-column" aria-label="Columnas y valores">
+                              <div class="socio-pivot-zone" data-zone="columns"><h3>Columnas</h3><div class="socio-pivot-zone-add"><button type="button" class="socio-pivot-select-trigger" data-pivot-select="columns" aria-haspopup="true" aria-expanded="false">Selecciona un campo</button><button type="button" data-pivot-add="columns" class="secondary-button" disabled>Agregar</button></div><div class="socio-pivot-dropdown" data-pivot-catalog="columns" hidden></div><div id="federacionPivotColumns" class="socio-pivot-chips"></div></div>
+                              <div class="socio-pivot-zone socio-pivot-values"><h3>Valores</h3><div class="socio-pivot-value-controls"><label for="federacionPivotOperation">Operación</label><select id="federacionPivotOperation"><option value="">Selecciona una operación</option><option value="count" selected>Contar registros/personas</option><option value="count_nonempty">Contar valores informados</option><option value="sum">Suma</option><option value="average">Promedio</option><option value="min">Mínimo</option><option value="max">Máximo</option></select><label for="federacionPivotValueField">Campo a calcular</label><select id="federacionPivotValueField"><option value="">No requiere campo</option></select></div></div>
+                              <button type="button" id="federacionPivotExport" class="secondary-button socio-pivot-action-button" disabled>Exportar a Excel (CSV)</button>
+                            </div>
+                          </div>
+                        </section>
+                      </div>
+                      <section class="socio-pivot-results" aria-labelledby="federacionPivotResultsTitle"><div class="socio-pivot-results-head"><h3 id="federacionPivotResultsTitle">Resultado del análisis</h3><span id="federacionPivotResultSummary"></span></div><div id="federacionPivotTableWrap" class="socio-pivot-table-wrap"><p>Selecciona los campos y presiona «Actualizar tabla dinámica».</p></div></section>
+                      <section class="socio-pivot-results socio-pivot-chart-panel" aria-labelledby="federacionPivotChartTitle"><div class="socio-pivot-results-head"><h3 id="federacionPivotChartTitle">Gráfico del análisis</h3><label for="federacionPivotChartType">Tipo de gráfico</label><select id="federacionPivotChartType"><option value="bar">Barras horizontales</option><option value="column">Columnas</option></select></div><div id="federacionPivotChart" role="img" aria-label="Gráfico asociado a los resultados de la tabla"><p>El gráfico aparecerá al generar un resultado.</p></div></section>
+                      <p class="socio-stage-note">La herramienta consulta los socios de los sindicatos seleccionados y no modifica ninguna base sindical. Cada campo muestra su cobertura de datos. RUT, datos de contacto y salud no se ofrecen como dimensiones; el nombre está disponible para análisis por socio. Si una persona tiene varios cargos, puede aparecer en más de un grupo y los totales de asignaciones pueden superar el número de personas.</p>
+                    </section>
+                    <section id="federacionSindicatoAffiliationPanel" class="socio-panel hidden" aria-labelledby="federacionSindicatoAffiliationTitle">
+                        <h2 id="federacionSindicatoAffiliationTitle">Incorporar nuevo sindicato</h2>
+                        <p class="socio-step-description">Busca por RSU. Solo se podrá afiliar un sindicato que ya exista en el registro general de NEOMEC.</p>
+                        <div class="form-group"><label for="federacionSindicatoRsu">Registro Sindical Único (RSU)</label><input id="federacionSindicatoRsu" autocomplete="off" placeholder="RSU del sindicato"></div>
+                        <button type="button" id="federacionSindicatoVerifyButton" class="secondary-button">Verificar sindicato</button>
+                        <div id="federacionSindicatoAffiliationDetails" class="review-data hidden" aria-live="polite"></div>
+                        <div id="federacionSindicatoAffiliationMessage" class="access-message" aria-live="polite" role="status"></div>
+                        <div id="federacionSindicatoAffiliationSuccess" class="federation-affiliation-success hidden" role="status" aria-live="polite">
+                            <strong>¡Afiliación registrada correctamente!</strong>
+                            <p>El sindicato quedó incorporado a esta Federación. Sus datos y sus afiliaciones en otras federaciones no se modificaron.</p>
+                            <button type="button" id="federacionSindicatoAffiliationAcceptButton" class="access-button">Aceptar</button>
+                        </div>
+                        <button type="button" id="federacionSindicatoAffiliateButton" class="access-button" disabled>Afiliar sindicato a esta Federación</button>
+                        <button type="button" id="federacionSindicatoAffiliationBackButton" class="secondary-button">Volver a las opciones</button>
+                    </section>
+                </div>
+                <footer class="access-footer"><span>NEOMEC</span><span>Gestión de Sindicatos</span></footer>
+            </section>
+
+            <section id="agendaCard" class="access-card hidden" aria-labelledby="agendaTitulo">
+              <div class="access-content">
+                <p class="mesa-historial-kicker">NEOMEC · GESTIÓN FEDERATIVA</p>
+                <h1 id="agendaTitulo">Agenda</h1>
+                <p id="agendaContexto" class="access-description">Agenda institucional de la Federación.</p>
+                <div id="agendaInicio" class="context-options agenda-menu-options">
+                  <button type="button" id="agendaCrearMatriz" class="context-option context-option--tile context-tool-option agenda-menu-option">
+                    <span class="context-option-icon agenda-matrix-icon" aria-hidden="true"><img class="context-option-icon-image" src="assets/iconos/biblioteca/matriz.png" alt=""></span>
+                    <span class="context-option-copy"><span class="context-option-title">CREAR MATRIZ DE REUNIONES</span><span class="context-option-description">Configurar los tipos de reunión, las personas, los cargos, los valores y las autorizaciones de esta Federación.</span></span>
+                  </button>
+                  <button type="button" id="agendaUtilizar" class="context-option context-option--tile context-tool-option agenda-menu-option">
+                    <span class="context-option-icon agenda-calendar-icon" aria-hidden="true"><img class="context-option-icon-image" src="assets/iconos/biblioteca/agenda.png" alt=""></span>
+                    <span class="context-option-copy"><span class="context-option-title">UTILIZAR AGENDA</span><span class="context-option-description">Acceder a la agenda institucional y sus actividades.</span></span>
+                  </button>
+                </div>
+                <section id="agendaMatrizAcceso" class="socio-panel hidden" aria-live="polite">
+                  <div class="agenda-matrix-heading">
+                    <div><h2>Crear matriz de reuniones</h2><p class="socio-step-description">Cada fila es un tipo de reunión. Cada columna es una persona y su cargo. En cada cruce se configura por separado el valor y la autorización.</p></div>
+                    <button type="button" class="secondary-button" id="agendaMatrizVolver">Volver a Agenda</button>
+                  </div>
+                  <div id="agendaMatrizSoloLectura" class="agenda-matrix-notice hidden">Consulta de matriz. La edición está reservada a Presidencia, Secretaría y Tesorería.</div>
+                  <div id="agendaMatrizEditor" class="agenda-matrix-editor">
+                    <div class="agenda-matrix-adders">
+                      <form id="agendaAgregarPersonaForm" class="agenda-matrix-add-form">
+                        <strong>Agregar persona / director</strong>
+                        <label>Nombre<input id="agendaNuevaPersonaNombre" required maxlength="120" placeholder="Nombre de la persona"></label>
+                        <label>Cargo<input id="agendaNuevaPersonaCargo" required maxlength="100" placeholder="Cargo en la Federación"></label>
+                        <button type="submit" class="secondary-button">Agregar columna</button>
+                      </form>
+                      <form id="agendaAgregarReunionForm" class="agenda-matrix-add-form">
+                        <strong>Agregar tipo de reunión</strong>
+                        <label>Nombre de la reunión<input id="agendaNuevaReunionNombre" required maxlength="160" placeholder="Tipo de reunión"></label>
+                        <button type="submit" class="secondary-button">Agregar fila</button>
+                      </form>
+                    </div>
+                  </div>
+                  <p class="socio-step-description">Vincula cada persona de la matriz con su identidad institucional. Esto permite que Mesa Sindical relacione la asistencia real con los valores definidos y entregue información confiable a Tesorería.</p>
+                  <div class="agenda-matrix-table-wrap"><table id="agendaMatrizTabla" class="agenda-matrix-table"><tbody><tr><td>Abriendo matriz…</td></tr></tbody></table></div>
+                  <div class="agenda-matrix-actions"><span id="agendaMatrizEstado" role="status" aria-live="polite">Cargando configuración compartida…</span><button type="button" class="access-button" id="agendaMatrizGuardar">Guardar matriz</button></div>
+                </section>
+                <section id="agendaUsoAcceso" class="socio-panel hidden agenda-uso-vista" aria-live="polite">
+                  <div class="agenda-uso-barra agenda-toolbar-unificada" aria-label="Controles de Agenda">
+                    <div class="agenda-calendar-toolbar agenda-mes-grupo">
+                      <button type="button" class="agenda-month-nav" id="agendaMesAnterior" aria-label="Mes anterior" title="Mes anterior"><span aria-hidden="true">‹</span></button>
+                      <strong id="agendaMesTitulo">—</strong>
+                      <button type="button" class="agenda-month-nav" id="agendaMesSiguiente" aria-label="Mes siguiente" title="Mes siguiente"><span aria-hidden="true">›</span></button>
+                      <div class="agenda-eventos-nav" aria-label="Navegación entre eventos">
+                        <button type="button" class="agenda-month-nav agenda-event-nav-btn" id="agendaEventoAnterior" aria-label="Evento anterior" title="Ir al evento anterior"><span aria-hidden="true">‹</span></button>
+                        <span id="agendaEventoPosicion" class="agenda-evento-posicion-oculta" aria-live="polite">Eventos agendados</span>
+                        <button type="button" class="agenda-month-nav agenda-event-nav-btn" id="agendaEventoSiguiente" aria-label="Evento siguiente" title="Ir al evento siguiente"><span aria-hidden="true">›</span></button>
+                      </div>
+                    </div>
+                    <form id="agendaIrFechaForm" class="agenda-ir-fecha" aria-label="Ir a una fecha">
+                      <input type="text" id="agendaIrFecha" inputmode="numeric" autocomplete="off" placeholder="DD-MM-AAAA" aria-label="Fecha, día mes y año" aria-describedby="agendaIrFechaAyuda">
+                      <button type="submit" class="secondary-button">Ir a fecha</button>
+                      <small id="agendaIrFechaAyuda" class="agenda-ayuda-oculta">Escribe día, mes y año. Ej.: 14-12-2026.</small>
+                    </form>
+                    <button type="button" class="secondary-button" id="agendaUsoVolver">Volver a Agenda</button>
+                  </div>
+                  <aside class="agenda-day-events agenda-day-events-full agenda-day-events-above">
+                    <header class="agenda-day-header">
+                      <h3 id="agendaDiaTitulo">Selecciona una fecha</h3>
+                    </header>
+                    <div id="agendaEventosDia"></div>
+                  </aside>
+                  <div class="agenda-calendar-full" id="agendaCalendario" aria-label="Calendario mensual"></div>
+                  <div id="agendaCrearModal" class="agenda-create-modal hidden" role="dialog" aria-modal="true" aria-labelledby="agendaCrearModalTitulo">
+                    <div class="agenda-create-modal-backdrop" data-agenda-cerrar-modal></div>
+                    <section class="agenda-create-modal-card">
+                      <header class="agenda-create-modal-header"><div><p class="agenda-uso-kicker">AGENDA · NUEVO REGISTRO</p><h3 id="agendaCrearModalTitulo">Programar reunión</h3><p id="agendaModalFecha" class="agenda-modal-date"></p></div><button type="button" class="agenda-modal-close" aria-label="Cerrar" data-agenda-cerrar-modal>×</button></header>
+                      <form id="agendaCrearReunionForm" class="agenda-event-form-panel agenda-modal-form">
+                        <p class="socio-step-description">Esta acción registra una programación y un recordatorio institucional. No crea una sala ni genera código de acceso. Cuando corresponda realizar la reunión, deberá crearse desde Mesa Sindical.</p>
+                        <div class="agenda-event-form"><label class="agenda-form-wide">Tipo de reunión<select id="agendaEventoTipoReunion" required><option value="">Selecciona un tipo de la matriz</option></select></label><label>Fecha<input type="date" id="agendaEventoFecha" required></label><label>Hora de inicio<input type="time" id="agendaEventoInicio"></label><label>Hora de término<input type="time" id="agendaEventoFin"></label><label class="agenda-form-wide">Detalle / temario<textarea id="agendaEventoDetalle" rows="3"></textarea></label></div>
+                        <div class="agenda-participantes-fila"><div class="agenda-participantes-titulo"><strong>Participantes de la reunión</strong><span>Los marcados como definidos provienen de la matriz. Puedes agregar otros para esta reunión.</span></div><div id="agendaEventoParticipantes" class="agenda-event-participants"></div></div>
+                        <div class="agenda-modal-actions"><button type="button" class="secondary-button" data-agenda-cerrar-modal>Cancelar</button><button type="submit" class="access-button">Guardar programación</button></div>
+                      </form>
+                      <div id="agendaCrearCompromisoPanel" class="agenda-event-form-panel agenda-modal-form hidden"><h3>Registrar compromiso de Tesorería</h3><form id="agendaCrearCompromisoForm" class="agenda-event-form"><label>Concepto<input id="agendaCompromisoTitulo" required maxlength="180" placeholder="Ej. Pago de servicio de internet"></label><label>Fecha de vencimiento / actividad<input type="date" id="agendaCompromisoFecha" required></label><label>Monto (opcional)<input type="number" id="agendaCompromisoMonto" min="0" step="1" placeholder="0"></label><label class="agenda-form-wide">Detalle<textarea id="agendaCompromisoDetalle" rows="2"></textarea></label><div class="agenda-form-wide agenda-modal-actions"><button type="button" class="secondary-button" data-agenda-cerrar-modal>Cancelar</button><button type="submit" class="access-button">Guardar compromiso</button></div></form></div>
+                    </section>
+                  </div>
+                  <div class="agenda-calendar-actions"><span id="agendaCalendarioEstado" role="status" aria-live="polite"></span></div>
+                </section>
+                <p id="agendaMessage" class="access-message" role="status" aria-live="polite"></p>
+              </div>
+              <footer class="access-footer"><span>NEOMEC</span><span>Agenda · Gestión Federativa</span></footer>
+            </section>
+
+            <section id="administracionActasCard" class="access-card hidden neomec-actas-card" aria-labelledby="administracionActasTitulo">
+              <div class="neomec-actas-shell">
+                <header class="neomec-actas-heading">
+                  <p class="mesa-historial-kicker">NEOMEC · ADMINISTRACIÓN INSTITUCIONAL</p>
+                  <h1 id="administracionActasTitulo">Administración de Actas</h1>
+                  <p id="administracionActasContexto" class="mesa-mec-context-line">—</p>
+                </header>
+                <nav id="administracionActasNavegacion" class="neomec-actas-nav" aria-label="Etapas de administración de actas">
+                  <button type="button" class="neomec-actas-nav-card is-active" data-actas-seccion="ACTAS" aria-pressed="true">
+                    <img class="neomec-actas-nav-icon" src="assets/iconos/biblioteca/actas.png" alt="" aria-hidden="true">
+                    <strong class="neomec-actas-nav-count" data-actas-count="ACTAS">—</strong>
+                    <span class="neomec-actas-nav-title">ACTAS</span>
+                    <span class="neomec-actas-nav-caption">En elaboración</span>
+                  </button>
+                  <button type="button" class="neomec-actas-nav-card" data-actas-seccion="ASAMBLEA" aria-pressed="false">
+                    <img class="neomec-actas-nav-icon" src="assets/iconos/biblioteca/asamblea.png" alt="" aria-hidden="true">
+                    <strong class="neomec-actas-nav-count" data-actas-count="ASAMBLEA">—</strong>
+                    <span class="neomec-actas-nav-title">ASAMBLEA</span>
+                    <span class="neomec-actas-nav-caption">Pendientes decisión</span>
+                  </button>
+                  <button type="button" class="neomec-actas-nav-card" data-actas-seccion="PRESIDENTE" aria-pressed="false">
+                    <img class="neomec-actas-nav-icon" src="assets/iconos/biblioteca/presidente.png" alt="" aria-hidden="true">
+                    <strong class="neomec-actas-nav-count" data-actas-count="PRESIDENTE">—</strong>
+                    <span class="neomec-actas-nav-title">PRESIDENTE</span>
+                    <span class="neomec-actas-nav-caption">Pendientes aceptación</span>
+                  </button>
+                </nav>
+                <section class="neomec-actas-listado" aria-live="polite">
+                  <div class="neomec-actas-listado-head">
+                    <div>
+                      <h2 id="administracionActasSeccionTitulo">ACTAS · En elaboración</h2>
+                    </div>
+                    <button type="button" id="administracionActasActualizar" class="secondary-button">Actualizar</button>
+                  </div>
+                  <p id="administracionActasMensaje" class="access-message" role="status" aria-live="polite"></p>
+                  <div id="administracionActasLista" class="neomec-actas-lista"></div>
+                  <section id="administracionActasSeleccion" class="neomec-actas-seleccion hidden" aria-live="polite"></section>
+                </section>
+              </div>
+              <footer class="access-footer"><span>NEOMEC</span><span>Administración de Actas</span></footer>
+            </section>
+
+            <section id="mecCard" class="mec-viewport hidden" aria-label="Herramientas NEOMEC">
+                <iframe id="mecFrame" title="Herramientas de NEOMEC" src="mec/app.html" allow="clipboard-read; clipboard-write" referrerpolicy="same-origin"></iframe>
+            </section>
+
+        </main>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.3/html2pdf.bundle.min.js" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="js/neomec.js?v=neomec-v124-restaurar-sesion-20261223"></script>
+<script src="js/tesoreria-presupuesto.js?v=tesoreria-sindicato-v120-20261221"></script>
+<script src="js/tesoreria-datos-pre.js?v=datos-pre-sindicato-v120-20261221"></script>
+<script src="js/tesoreria-cartola.js?v=tesoreria-cartola-sindicato-v120-20261221"></script>
+<script src="js/tesoreria-rendiciones.js?v=rendiciones-sindicato-v120-20261221"></script>
+<script src="js/neomec-pivot-10-modelos.js?v=20261122-r2"></script>
+<script src="js/federacion-base-datos.js?v=base-socios-federacion-20261121-01"></script>
+<script src="js/gestion-vigencia-sucesion.js?v=20261211-cargos-adicionales-solucion-03"></script>
+<script src="js/mesa-sindical.js?v=mesa-agenda-sindicato-v120-20261221"></script>
+<script src="js/mesa-asistencia-estadistica.js?v=mesa-agenda-codigo-eliminar-v2-20261204"></script>
+<script src="js/administracion-actas.js?v=acta-pdf-directo-almacenado-20261108-02"></script>
+<script src="js/archivo-federativo.js?v=archivo-federativo-directorio-20261219-v71"></script>
+  <script src="js/federacion-socios-pivot-10-modelos.js?v=20261122-r2"></script>
+</body>
+</html>
