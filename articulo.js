@@ -1,6 +1,7 @@
 (async()=>{
  const view=document.querySelector('[data-article]'); if(!view)return;
  const params=new URLSearchParams(location.search),section=params.get('seccion'),id=params.get('id');
+ if(section==='organizaciones')view.classList.add('organization-article');
  const back={informacion:'informacion-laboral.html',educacion:'educacion-sindical.html',actualidad:'actualidad.html',organizaciones:'organizaciones.html'};
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  try{
