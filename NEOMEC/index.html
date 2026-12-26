@@ -57,7 +57,7 @@
 
                 <footer class="access-footer">
                     <span>NEOMEC</span>
-                    <span>Autor - CGTF</span>
+                    <span>Construcción en desarrollo</span>
                 </footer>
             </section>
 
@@ -79,7 +79,7 @@
                 </div>
                 <footer class="access-footer">
                     <span>NEOMEC</span>
-                    <span>Autor - CGTF</span>
+                    <span>Construcción en desarrollo</span>
                 </footer>
             </section>
 
@@ -90,7 +90,7 @@
                 </header>
                 <div class="access-content">
                     <h1>Datos del sindicato</h1>
-                    <p class="access-description">Registra el sindicato, los datos de contacto del solicitante y sus tres dirigentes iniciales. Después revisarás los datos y confirmarás una contratación con pago simulado para esta etapa de pruebas.</p>
+                    <p class="access-description">Registra gratuitamente el sindicato, los datos de contacto del solicitante y sus tres dirigentes iniciales. La creación de la cuenta no implica contratar ni pagar un plan.</p>
                     <form id="unionAccountForm" class="access-form">
                         <div class="form-group">
                             <label for="unionName">Nombre del sindicato</label>
@@ -149,7 +149,7 @@
                 </div>
                 <footer class="access-footer">
                     <span>NEOMEC</span>
-                    <span>Autor - CGTF</span>
+                    <span>Construcción en desarrollo</span>
                 </footer>
             </section>
 
@@ -157,14 +157,13 @@
                 <header class="access-header"><div class="access-brand">NEOMEC</div><p class="access-subtitle">Confirmación de Cuenta Sindical</p></header>
                 <div class="access-content">
                     <h1>Revisa la contratación</h1>
-                    <p class="access-description">Al confirmar, se guardarán en Supabase los datos del sindicato, del solicitante, de la Cuenta Sindical, de la contratación simulada y de los tres dirigentes. En esta etapa no se enviarán invitaciones ni se configurará el acceso a la cuenta.</p>
+                    <p class="access-description">Al confirmar, se guardarán gratuitamente en Supabase los datos del sindicato, del solicitante, de la Cuenta Sindical y de los tres dirigentes. La creación de la cuenta no implica contratar ni pagar un plan. En esta etapa no se enviarán invitaciones ni se configurará el acceso a la cuenta.</p>
                     <div id="unionReviewSummary" class="review-data"></div>
-                    <div class="form-group union-payment-confirm"><label><input type="checkbox" id="unionSimulatedPayment"> Confirmo la contratación y simulo que el servicio está pagado para esta prueba.</label></div>
-                    <div class="welcome-actions"><button type="button" id="editUnionDataButton" class="secondary-button">Volver a editar</button><button type="button" id="confirmUnionCreationButton" class="access-button">Crear Cuenta Sindical y simular pago</button></div>
+                    <div class="welcome-actions"><button type="button" id="editUnionDataButton" class="secondary-button">Volver a editar</button><button type="button" id="confirmUnionCreationButton" class="access-button">Crear Cuenta Sindical gratuitamente</button></div>
                     <div id="unionReviewMessage" class="access-message" aria-live="polite"></div>
                     <button type="button" id="finishUnionCreationButton" class="secondary-button">Volver al inicio</button>
                 </div>
-                <footer class="access-footer"><span>NEOMEC</span><span>Autor - CGTF</span></footer>
+                <footer class="access-footer"><span>NEOMEC</span><span>Construcción en desarrollo</span></footer>
             </section>
 
             <section id="federationAccountFormCard" class="access-card hidden">
@@ -174,7 +173,7 @@
                 </header>
                 <div class="access-content">
                     <h1>Datos de la Federación</h1>
-                    <p class="access-description">Registra la Federación, la persona solicitante y sus tres administradores iniciales: Presidente, Secretario y Tesorero. La contratación será simulada; no se realizará un cobro real ni se enviarán invitaciones.</p>
+                    <p class="access-description">Registra gratuitamente la Federación, la persona solicitante y sus tres administradores iniciales: Presidente, Secretario y Tesorero. Crear la cuenta no significa contratar un plan ni habilitar servicios pagados. No se enviarán invitaciones.</p>
                     <form id="federationAccountForm" class="access-form">
                         <div class="form-group"><label for="federationName">Nombre completo de la Federación</label><input type="text" id="federationName" autocomplete="organization" required></div>
                         <div class="form-group"><label for="federationRegistry">Número de registro de la Federación (si corresponde)</label><input type="text" id="federationRegistry" autocomplete="off" placeholder="Identificador o registro (opcional)"></div>
@@ -207,21 +206,20 @@
                         <div id="federationAccountMessage" class="access-message" aria-live="polite"></div>
                     </form>
                 </div>
-                <footer class="access-footer"><span>NEOMEC</span><span>Autor - CGTF</span></footer>
+                <footer class="access-footer"><span>NEOMEC</span><span>Construcción en desarrollo</span></footer>
             </section>
 
             <section id="federationReviewCard" class="access-card hidden">
                 <header class="access-header"><div class="access-brand">NEOMEC</div><p class="access-subtitle">Confirmación de Cuenta Federación</p></header>
                 <div class="access-content">
                     <h1>Revisa los datos de la Federación</h1>
-                    <p class="access-description">Al confirmar se guardarán la Federación, su Cuenta Federación, la contratación con pago simulado y los tres administradores iniciales. No se creará una cuenta personal, no se enviarán invitaciones y no habrá cobro real.</p>
+                    <p class="access-description">Al confirmar se guardarán gratuitamente la Federación, su Cuenta Federación y los tres administradores iniciales. No se creará una cuenta personal ni se contratará un plan. Tampoco se enviarán invitaciones.</p>
                     <div id="federationReviewSummary" class="review-data"></div>
-                    <div class="form-group union-payment-confirm"><label><input type="checkbox" id="federationSimulatedPayment"> Confirmo la contratación y simulo que el servicio está pagado para esta prueba.</label></div>
-                    <div class="welcome-actions"><button type="button" id="editFederationDataButton" class="secondary-button">Volver a editar</button><button type="button" id="confirmFederationCreationButton" class="access-button">Crear Cuenta Federación y simular pago</button></div>
+                    <div class="welcome-actions"><button type="button" id="editFederationDataButton" class="secondary-button">Volver a editar</button><button type="button" id="confirmFederationCreationButton" class="access-button">Crear Cuenta Federación gratuitamente</button></div>
                     <div id="federationReviewMessage" class="access-message" aria-live="polite"></div>
                     <button type="button" id="finishFederationCreationButton" class="secondary-button">Volver al inicio</button>
                 </div>
-                <footer class="access-footer"><span>NEOMEC</span><span>Autor - CGTF</span></footer>
+                <footer class="access-footer"><span>NEOMEC</span><span>Construcción en desarrollo</span></footer>
             </section>
 
             <section id="accessCard" class="access-card hidden">
@@ -275,7 +273,7 @@
 
                 <footer class="access-footer">
                     <span>NEOMEC</span>
-                    <span>Autor - CGTF</span>
+                    <span>Construcción en desarrollo</span>
                 </footer>
             </section>
 
@@ -381,7 +379,7 @@
 
                 <footer class="access-footer">
                     <span>NEOMEC</span>
-                    <span>Autor - CGTF</span>
+                    <span>Construcción en desarrollo</span>
                 </footer>
             </section>
 
@@ -438,7 +436,7 @@
 
                 <footer class="access-footer">
                     <span>NEOMEC</span>
-                    <span>Autor - CGTF</span>
+                    <span>Construcción en desarrollo</span>
                 </footer>
             </section>
 
@@ -468,7 +466,7 @@
 
                 <footer class="access-footer">
                     <span>NEOMEC</span>
-                    <span>Autor - CGTF</span>
+                    <span>Construcción en desarrollo</span>
                 </footer>
             </section>
 
