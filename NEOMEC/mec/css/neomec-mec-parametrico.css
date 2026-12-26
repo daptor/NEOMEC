@@ -9,29 +9,29 @@
   --nm-mec-border-gray: #e5e7eb;
   --nm-mec-border-muted: #cfd5db;
   --nm-mec-border-strong: #c5d0d7;
-  --nm-mec-border-warm: #d9e1d9;
-  --nm-mec-brand: #247c83;
-  --nm-mec-brand-bright: #43a5a8;
-  --nm-mec-brand-deep: #174b50;
-  --nm-mec-brand-hover: #1b6268;
-  --nm-mec-canvas: #f4f6f7;
-  --nm-mec-color-4e8995: #4e8995;
-  --nm-mec-color-75bfc0: #75bfc0;
+  --nm-mec-border-warm: #dce6f0;
+  --nm-mec-brand: #0878c9;
+  --nm-mec-brand-bright: #12b7d7;
+  --nm-mec-brand-deep: #09264b;
+  --nm-mec-brand-hover: #0866b5;
+  --nm-mec-canvas: #f2f7fc;
+  --nm-mec-color-4e8995: #0878c9;
+  --nm-mec-color-75bfc0: #12b7d7;
   --nm-mec-color-f8faf8: #f8faf8;
   --nm-mec-danger-red: #dc3545;
-  --nm-mec-focus: #b88835;
-  --nm-mec-forest-ink: #28342f;
-  --nm-mec-gold: #e6bd55;
-  --nm-mec-gold-soft: #fbf3d9;
-  --nm-mec-green-pale: #e8f0e9;
-  --nm-mec-ink: #263440;
+  --nm-mec-focus: #12b7d7;
+  --nm-mec-forest-ink: #102747;
+  --nm-mec-gold: #12b7d7;
+  --nm-mec-gold-soft: #e4f7fb;
+  --nm-mec-green-pale: #e5f3fb;
+  --nm-mec-ink: #102747;
   --nm-mec-ink-strong: #242a31;
   --nm-mec-label: #30363d;
   --nm-mec-line-green: #e2e8e2;
   --nm-mec-line-light: #d7dce1;
-  --nm-mec-mec-border-green: #b9cbbd;
-  --nm-mec-mec-border-teal: #d5e2df;
-  --nm-mec-mec-canvas: #f2f4f7;
+  --nm-mec-mec-border-green: #b8dff0;
+  --nm-mec-mec-border-teal: #dce6f0;
+  --nm-mec-mec-canvas: #f2f7fc;
   --nm-mec-mec-deep: #111827;
   --nm-mec-mec-line: #e2e6ea;
   --nm-mec-muted: #5e6b75;
@@ -40,10 +40,10 @@
   --nm-mec-success: #198754;
   --nm-mec-success-soft: #81c784;
   --nm-mec-surface: #f8fafb;
-  --nm-mec-teal-soft: #e6f2f1;
+  --nm-mec-teal-soft: #e4f7fb;
   --nm-mec-terracotta: #b9654a;
   --nm-mec-terracotta-soft: #f6e8e2;
-  --nm-mec-text: #20252b;
+  --nm-mec-text: #102747;
   --nm-mec-warning-amber: #b36b00;
   --nm-mec-warning-orange: #d97706;
   --nm-mec-white: #ffffff;
@@ -61,21 +61,21 @@
   --neo-green-soft: var(--nm-mec-green-pale);
   --neo-yellow-soft: var(--nm-mec-gold-soft);
   --neo-terracotta-soft: var(--nm-mec-terracotta-soft);
-  --neo-paper: #fbfaf6;
+  --neo-paper: #f2f7fc;
   --neo-petrol: var(--nm-mec-brand);
   --neo-petrol-hover: var(--nm-mec-brand);
   --neo-petrol-deep: var(--nm-mec-brand-deep);
-  --neo-petrol-soft: #E5F2F2;
+  --neo-petrol-soft: #e4f7fb;
   --neo-yellow: var(--nm-mec-gold);
   --neo-terracotta: var(--nm-mec-terracotta);
-  --neo-ink: #243431;
+  --neo-ink: #102747;
   --neo-ink-hover: var(--nm-mec-brand);
-  --neo-text: #263633;
+  --neo-text: #102747;
   --neo-muted: #596B68;
   --neo-page: var(--nm-mec-color-f8faf8);
   --neo-surface: var(--nm-mec-white);
   --neo-border: var(--nm-mec-mec-border-teal);
-  --neo-focus: #D7A93F;
+  --neo-focus: #0878C9;
 }
 
 
@@ -1063,7 +1063,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
    Unifica menú, herramientas MEC y botones sindicales; conserva contraste de texto. */
 
 body { background: var(--neo-page) !important; color: var(--neo-text) !important; }
-.neomec-appbar { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; background:linear-gradient(112deg, #174b50 0%, #247c83 68%, #43a5a8 100%) !important; border-bottom:3px solid #e6bd55 !important; color:#fffefa !important; }
+.neomec-appbar { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; background:linear-gradient(112deg, #09264b 0%, #0878c9 68%, #12b7d7 100%) !important; border-bottom:3px solid #12b7d7 !important; color:#fffefa !important; }
 .neomec-appbar-brand small { color: #e4ebf0 !important; }
 .neomec-mark { background:rgba(255,255,255,.09) !important; border-color:rgba(230,189,85,.78) !important; color:#fff8e8 !important; }
 .logo-container h1, h1, h2, h3, h4, .pantalla h1, .pantalla h2, .pantalla h3 { color: var(--neo-petrol-deep) !important; }
@@ -1424,22 +1424,22 @@ html[data-neomec-context="FEDERACION"] #menu-principal > button .mec-menu-icon {
 #pantalla-liquidacion > h2 {
   margin: 0 0 18px !important;
   text-align: left !important;
-  color: #174b50 !important;
+  color: #09264b !important;
   font-size: 17px !important;
   font-weight: 700 !important;
 }
 #pantalla-liquidacion > p:not(.alerta) {
   margin: 0 0 14px !important;
-  color: #263633;
+  color: #102747;
   font-size: 13px;
 }
 #pantalla-liquidacion > .alerta {
   margin: 0 0 30px !important;
   padding: 11px 12px !important;
   min-height: 42px;
-  border-left: 4px solid #e6bd55 !important;
+  border-left: 4px solid #12b7d7 !important;
   border-radius: 9px !important;
-  background: #fbf3d9 !important;
+  background: #e4f7fb !important;
   color: #34342e !important;
   font-size: 13px !important;
 }
@@ -1499,9 +1499,9 @@ html[data-neomec-context="FEDERACION"] #menu-principal > button .mec-menu-icon {
   margin: 0 !important;
   padding: 10px 14px !important;
   border: 0 !important;
-  border-bottom: 3px solid #e6bd55 !important;
+  border-bottom: 3px solid #12b7d7 !important;
   border-radius: 9px !important;
-  background: #247c83 !important;
+  background: #0878c9 !important;
   color: #fffefa !important;
   font-size: 13px !important;
   font-weight: 600 !important;
@@ -1536,7 +1536,7 @@ html[data-neomec-context="FEDERACION"] #menu-principal > button .mec-menu-icon {
 #screen-finiquito > h2 {
   margin: 0 0 18px !important;
   text-align: left !important;
-  color: #263633 !important;
+  color: #102747 !important;
   font-size: 17px !important;
   line-height: 1.3 !important;
   font-weight: 700 !important;
@@ -1549,7 +1549,7 @@ html[data-neomec-context="FEDERACION"] #menu-principal > button .mec-menu-icon {
 }
 #screen-finiquito .finiquito-form-field label {
   margin: 0 0 6px !important;
-  color: #263633 !important;
+  color: #102747 !important;
   font-size: 13px !important;
   font-weight: 600 !important;
 }
@@ -1594,17 +1594,17 @@ html[data-neomec-context="FEDERACION"] #menu-principal > button .mec-menu-icon {
   margin: 0 !important;
   padding: 10px 14px !important;
   border: 0 !important;
-  border-bottom: 3px solid #e6bd55 !important;
+  border-bottom: 3px solid #12b7d7 !important;
   border-radius: 9px !important;
-  background: #247c83 !important;
+  background: #0878c9 !important;
   color: #fffefa !important;
   font-size: 13px !important;
   font-weight: 600 !important;
   box-shadow: none !important;
 }
 #screen-finiquito .finiquito-button-group button:hover {
-  background: #247c83 !important;
-  border-bottom-color: #e6bd55 !important;
+  background: #0878c9 !important;
+  border-bottom-color: #12b7d7 !important;
   filter: brightness(1.04);
 }
 /* El encabezado institucional ya dispone del acceso al menú. */
@@ -1696,9 +1696,9 @@ html[data-neomec-context="FEDERACION"] #menu-principal > button .mec-menu-icon {
   margin: 0 !important;
   padding: 11px 14px !important;
   border: 0 !important;
-  border-bottom: 3px solid #e6bd55 !important;
+  border-bottom: 3px solid #12b7d7 !important;
   border-radius: 9px !important;
-  background: #247c83 !important;
+  background: #0878c9 !important;
   color: #fffefa !important;
   font-size: 13px !important;
   font-weight: 700 !important;
@@ -1720,18 +1720,18 @@ html[data-neomec-context="FEDERACION"] #menu-principal > button .mec-menu-icon {
    #screen-finiquito #refrescarFiniquito definido anteriormente. */
 #screen-finiquito .finiquito-button-group #calcularFiniquito,
 #screen-finiquito .finiquito-button-group #refrescarFiniquito {
-  background: #247c83 !important;
-  background-color: #247c83 !important;
+  background: #0878c9 !important;
+  background-color: #0878c9 !important;
   color: #fffefa !important;
   border: 0 !important;
-  border-bottom: 3px solid #e6bd55 !important;
+  border-bottom: 3px solid #12b7d7 !important;
 }
 #screen-finiquito .finiquito-button-group #calcularFiniquito:hover,
 #screen-finiquito .finiquito-button-group #refrescarFiniquito:hover {
-  background: #247c83 !important;
-  background-color: #247c83 !important;
+  background: #0878c9 !important;
+  background-color: #0878c9 !important;
   color: #fffefa !important;
-  border-bottom-color: #e6bd55 !important;
+  border-bottom-color: #12b7d7 !important;
   filter: brightness(1.04);
 }
 
@@ -1761,10 +1761,10 @@ html[data-neomec-context="FEDERACION"] #menu-principal > button .mec-menu-icon {
    demás pantallas: lienzo institucional gris claro y superficie de contenido clara.
    Se aplica solo cuando el menú principal está activo. */
 body:has(#menu-principal.pantalla-activa) {
-  background: #f4f6f7 !important;
+  background: #f2f7fc !important;
 }
 body:has(#menu-principal.pantalla-activa) #app {
-  background: #f4f6f7 !important;
+  background: #f2f7fc !important;
 }
 body:has(#menu-principal.pantalla-activa) #menu-principal.pantalla-activa {
   background: #fffefa !important;
