@@ -1,0 +1,582 @@
+/* NEOMEC · Tesorería federativa · esqueleto presupuestario inicial */
+.tes-presupuesto-card{width:min(100%,1240px)!important;max-width:1240px!important;padding:0!important;overflow:hidden}
+.tes-presupuesto-shell{padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:22px;color:var(--nm-principal-ink,#102747)}
+.tes-presupuesto-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.tes-eyebrow,.tes-section-kicker{margin:0 0 7px;color:#0878c9;font-size:.72rem;font-weight:800;letter-spacing:.11em}
+.tes-presupuesto-heading h1{margin:0;font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.15;color:#102747}
+.tes-context-line{margin:8px 0 0;color:#52616c;font-weight:650}
+.tes-intro{max-width:760px;margin:10px 0 0;color:#5e6b75;line-height:1.55}
+.tes-draft-state,.tes-source-tag,.tes-summary-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid #dce5e5;border-radius:999px;padding:8px 12px;background:#f7faf9;color:#52616c;font-size:.78rem;font-weight:700}
+.tes-state-dot{width:8px;height:8px;border-radius:50%;background:#c28a36;display:inline-block}
+.tes-reference-panel,.tes-summary-panel{border:1px solid #dfe7e8;border-radius:15px;padding:18px;background:#fbfcfc}
+.tes-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.tes-panel-heading h2{margin:0;font-size:1.08rem;color:#102747}
+.tes-panel-heading p{margin:5px 0 0;color:#687680;font-size:.88rem;line-height:1.45}
+.tes-reference-add label{display:block;margin-bottom:6px;font-size:.82rem;font-weight:700;color:#35434c}
+.tes-inline-add{display:flex;gap:8px;max-width:680px}
+.tes-inline-add input,.tes-budget-table input,.tes-budget-table select{min-width:0;width:100%;border:1px solid #d5dfe1;border-radius:8px;background:white;padding:9px 10px;color:#102747;font:inherit;font-size:.86rem;box-sizing:border-box}
+.tes-inline-add input:focus,.tes-budget-table input:focus,.tes-budget-table select:focus{outline:2px solid #9bcaca;outline-offset:1px}
+.tes-reference-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.tes-reference-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid #dbe5e5;border-radius:9px;background:#fff;color:#40515a;font-size:.82rem}
+.tes-reference-chip button,.tes-row-remove{border:0;background:transparent;color:#9b4c45;cursor:pointer;font-size:1rem;line-height:1;padding:2px 4px}
+.tes-empty{margin:0;color:#7b8790;font-size:.84rem}
+.tes-note{margin:12px 0 0;color:#74818a;font-size:.78rem;line-height:1.5}
+.tes-budget-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.tes-budget-tab{display:flex;align-items:center;gap:11px;text-align:left;padding:13px 14px;border:1px solid #dce4e7;border-radius:12px;background:#fff;color:#3d4c55;cursor:pointer;min-height:58px}
+.tes-budget-tab span{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border-radius:9px;background:#eef3f4;color:#61717a;font-size:.75rem;font-weight:800}
+.tes-budget-tab strong{font-size:.87rem;line-height:1.3}
+.tes-budget-tab.is-active{border-color:#72aeb0;background:#f0f8f7;box-shadow:0 0 0 2px rgba(36,124,131,.08)}
+.tes-budget-tab.is-active span{background:#0878c9;color:white}
+.tes-budget-section{border:1px solid #dfe6e8;border-radius:15px;padding:18px;background:white;min-width:0}
+.tes-section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:15px}
+.tes-section-heading h2{margin:0;color:#102747;font-size:1.22rem}
+.tes-section-heading p:not(.tes-section-kicker){margin:5px 0 0;color:#6b7880;font-size:.87rem;line-height:1.45}
+.tes-section-kicker{font-size:.68rem;margin-bottom:5px}
+.tes-table-wrap{width:100%;overflow-x:auto;border:1px solid #e4e9eb;border-radius:10px}
+.tes-budget-table{width:100%;border-collapse:separate;border-spacing:0;min-width:850px;font-size:.84rem}
+.tes-budget-table th{background:#f3f6f7;color:#52616a;font-size:.72rem;font-weight:800;text-align:left;white-space:nowrap;padding:11px 9px;border-bottom:1px solid #dfe6e8}
+.tes-budget-table td{padding:8px 7px;border-bottom:1px solid #edf0f1;vertical-align:middle}
+.tes-budget-table tr:last-child td{border-bottom:0}
+.tes-budget-table td.tes-number,.tes-budget-table th.tes-number{text-align:right;white-space:nowrap}
+.tes-budget-table .tes-calculated{font-weight:750;color:#294c50;white-space:nowrap;text-align:right}
+.tes-budget-table .tes-row-remove-cell{text-align:center;width:34px}
+.tes-budget-table .tes-row-remove{font-size:1.1rem}
+.tes-section-total{display:flex;justify-content:flex-end;align-items:center;gap:22px;padding:14px 4px 0;color:#42515a;font-size:.9rem;font-weight:700}
+.tes-section-total strong{font-size:1.13rem;color:#09264b;font-variant-numeric:tabular-nums}
+.tes-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tes-summary-grid article{padding:14px;border:1px solid #e1e8e9;border-radius:11px;background:white;min-width:0}
+.tes-summary-grid article span{display:block;color:#687680;font-size:.76rem;line-height:1.35;min-height:2.1em}
+.tes-summary-grid article strong{display:block;margin-top:8px;color:#263b43;font-size:1.18rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tes-result-line{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:13px;padding:14px 15px;border-radius:10px;background:#edf5f3;color:#314c4b;font-weight:750}
+.tes-result-line strong{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.tes-footer-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:2px}
+.tes-footer-actions span{font-size:.78rem;color:#7b6a4d}
+.tes-presupuesto-card .access-footer{margin:0}
+@media(max-width:760px){.tes-budget-tabs{grid-template-columns:1fr}.tes-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tes-section-heading .access-button{width:100%}.tes-inline-add{flex-direction:column}.tes-inline-add button{width:100%}.tes-result-line{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.tes-summary-grid{grid-template-columns:1fr}.tes-presupuesto-shell{padding:15px}.tes-budget-section,.tes-reference-panel,.tes-summary-panel{padding:13px}}
+.tes-period-fields{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.tes-period-fields label{display:flex;flex-direction:column;gap:5px;color:#53616a;font-size:.76rem;font-weight:750;min-width:145px}
+.tes-period-fields input{border:1px solid #d5dfe1;border-radius:8px;padding:9px 10px;background:white;color:#102747;font:inherit;font-size:.84rem;min-width:0}
+.tes-period-fields label:first-child{min-width:220px}
+.tes-section-name-label{display:block;margin:0 0 5px;color:#6b7880;font-size:.75rem;font-weight:700}
+.tes-section-name-input{display:block;width:min(100%,460px);border:1px solid #d5dfe1;border-radius:8px;padding:9px 10px;background:#fff;color:#102747;font:inherit;font-size:1.08rem;font-weight:750;box-sizing:border-box}
+.tes-section-name-input:focus{outline:2px solid #9bcaca;outline-offset:1px}
+
+/* Constructor paramétrico de las secciones presupuestarias */
+.tes-schema-builder{margin:12px 0 16px;border:1px solid var(--border-color,#d9dee7);border-radius:12px;background:var(--surface-soft,#f8fafc);padding:12px 14px}
+.tes-schema-builder>summary{cursor:pointer;font-weight:700;color:var(--text-primary,#263445);padding:3px 0}
+.tes-schema-editor{display:grid;gap:12px;margin-top:14px}
+.tes-schema-columns{display:grid;gap:10px}
+.tes-schema-col{display:grid;grid-template-columns:minmax(130px,1.2fr) minmax(130px,.9fr) minmax(150px,1fr) auto auto;gap:8px;align-items:end;padding:10px;border:1px solid var(--border-color,#d9dee7);border-radius:9px;background:var(--surface,#fff)}
+.tes-schema-col label,.tes-schema-add label{display:grid;gap:5px;font-size:12px;font-weight:650;color:var(--text-secondary,#526174)}
+.tes-schema-col input,.tes-schema-col select,.tes-schema-add input,.tes-schema-add select{width:100%;min-width:0;min-height:36px;border:1px solid var(--border-color,#cbd3df);border-radius:7px;padding:6px 8px;background:var(--surface,#fff);color:var(--text-primary,#263445)}
+.tes-schema-col .tes-total-choice{display:flex;align-items:center;gap:5px;white-space:nowrap;padding-bottom:9px}
+.tes-schema-col .tes-total-choice input{width:auto;min-height:auto}
+.tes-schema-remove{border:0;background:transparent;color:#a33;padding:8px;cursor:pointer}
+.tes-schema-add{display:grid;grid-template-columns:1.2fr .9fr 1fr auto;gap:8px;align-items:end;padding:12px;border:1px dashed var(--border-color,#b8c3d2);border-radius:9px}
+.tes-schema-help,.tes-schema-status{font-size:12px;color:var(--text-secondary,#64748b);line-height:1.5}
+.tes-schema-status{margin-left:8px}
+@media(max-width:760px){.tes-schema-col{grid-template-columns:1fr 1fr}.tes-schema-col .tes-formula-field{grid-column:1/-1}.tes-schema-add{grid-template-columns:1fr 1fr}.tes-schema-add button{grid-column:1/-1}}
+@media(min-width:761px){.tes-schema-add{grid-template-columns:minmax(130px,1.2fr) minmax(120px,.8fr) minmax(150px,1fr) minmax(110px,.7fr) auto}}
+
+/* Constructor paramétrico por concepto: cada fila posee sus propias columnas. */
+.tes-row-config{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--border-color,#d9dee7);border-radius:10px;background:var(--surface-soft,#f8fafc)}
+.tes-row-config>summary{cursor:pointer;font-weight:750;color:var(--text-primary,#263445);padding:3px 0}
+.tes-concept-title-row>th{white-space:normal!important;padding:12px!important;background:#f7f9fa!important}
+.tes-concept-title{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.tes-concept-title>label{display:grid;gap:5px;min-width:min(280px,100%);flex:1;font-size:12px;color:var(--text-secondary,#526174)}
+.tes-concept-title input{max-width:520px}
+.tes-concept-total{white-space:nowrap;color:var(--text-secondary,#526174);font-size:13px}
+.tes-concept-total strong{color:#294c50;font-size:15px}
+.tes-concept-title .tes-row-remove{border:1px solid #e7c9c6;border-radius:7px;padding:8px 10px;background:#fff}
+.tes-concept-columns-row td{min-width:145px;vertical-align:top!important}
+.tes-cell-label{display:grid;gap:6px;font-size:12px;font-weight:700;color:var(--text-secondary,#526174)}
+.tes-empty-cell{padding:16px!important;color:var(--text-secondary,#64748b);font-size:13px}
+.tes-row-config .tes-schema-columns{margin-top:10px}
+.tes-row-config .tes-schema-col{grid-template-columns:minmax(120px,1.2fr) minmax(120px,.9fr) minmax(145px,1fr) minmax(100px,.7fr) auto auto}
+.tes-row-config .tes-schema-add{margin-top:10px}
+@media(max-width:760px){.tes-concept-title{align-items:stretch;flex-direction:column}.tes-row-config .tes-schema-col{grid-template-columns:1fr 1fr}.tes-row-config .tes-schema-col .tes-formula-field{grid-column:1/-1}.tes-row-config .tes-schema-add{grid-template-columns:1fr 1fr}.tes-row-config .tes-schema-add button{grid-column:1/-1}}
+
+/* Secciones presupuestarias dinámicas */
+.tes-sections-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.tes-sections-toolbar h2{margin:0;color:#102747;font-size:1.12rem}
+.tes-sections-toolbar p{margin:5px 0 0;color:#687680;font-size:.85rem}
+.tes-budget-tabs{display:flex;flex-wrap:wrap;gap:9px}
+.tes-budget-tab{flex:1 1 190px;min-width:0}
+.tes-sections-container{display:grid;gap:14px;min-width:0}
+.tes-empty-state{padding:24px;border:1px dashed #cbd8da;border-radius:12px;background:#fbfcfc;color:#687680;text-align:center;font-size:.9rem}
+.tes-section-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tes-section-tools .access-button{white-space:nowrap}
+.tes-section-tools button:disabled{opacity:.4;cursor:not-allowed}
+.tes-section-tools .tes-row-remove{padding:8px 10px;border:1px solid #ead8d6;border-radius:8px;background:#fff;font-size:.8rem}
+.tes-summary-grid{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+.tes-summary-grid article span{min-height:0}
+@media(max-width:760px){.tes-section-tools{width:100%}.tes-section-tools button{flex:1 1 auto}.tes-budget-tab{flex-basis:100%}}
+
+/* Flujo de fabricación y generación del presupuesto */
+.tes-workflow-actions{display:flex;justify-content:flex-end;gap:12px;margin:18px 0;padding:14px 0;border-bottom:1px solid var(--border-color,rgba(128,128,128,.22))}
+.tes-workflow-actions .access-button,.tes-workflow-actions .secondary-button{min-width:220px}
+.tes-generated-section-name{margin:0;font-size:1.2rem;font-weight:750}
+.tes-budget-section .tes-concept-title>strong{font-size:1rem;font-weight:700}
+.tes-presupuesto-card .hidden{display:none!important}
+@media(max-width:640px){.tes-workflow-actions{justify-content:stretch}.tes-workflow-actions button{width:100%;min-width:0}}
+.tes-concept-dialog{position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:18px}
+.tes-concept-dialog.hidden{display:none!important}
+.tes-concept-dialog-card{width:min(100%,480px);background:var(--card-bg,#fff);color:var(--text-color,#222);border-radius:14px;padding:22px;box-shadow:0 18px 55px rgba(0,0,0,.25);display:grid;gap:14px}
+.tes-concept-dialog-card h2{margin:0}.tes-concept-dialog-card label{display:grid;gap:7px}.tes-concept-dialog-card input,.tes-concept-dialog-card select{width:100%;min-height:42px;padding:9px;border:1px solid var(--border-color,#bbb);border-radius:8px;background:transparent;color:inherit}.tes-concept-dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+/* Constructor tabular: columnas compartidas por sección y excepciones por fila. */
+.tes-schema-col{grid-template-columns:repeat(2,minmax(130px,1fr)) minmax(170px,1.3fr) auto auto;}
+.tes-schema-col label{display:grid;gap:5px;}
+.tes-row-overrides{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:10px 0;}
+.tes-row-overrides label{display:grid;gap:5px;font-size:12px;font-weight:650;color:var(--text-secondary,#526174);}
+.tes-row-overrides input{width:100%;min-width:0;min-height:36px;border:1px solid var(--border-color,#cbd3df);border-radius:7px;padding:6px 8px;background:var(--surface,#fff);color:var(--text-primary,#263445);}
+.tes-budget-table thead th{position:sticky;top:0;z-index:1;}
+@media(max-width:760px){.tes-schema-col{grid-template-columns:1fr 1fr}.tes-schema-col label:nth-child(3){grid-column:1/-1}}
+
+/* Resumen ejecutivo y proyección de disponibilidad financiera */
+.tes-summary-panel{overflow:hidden}
+.tes-summary-grid{display:block!important}
+.tes-summary-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 15px}
+.tes-summary-heading h3,.tes-availability-heading h3{margin:4px 0 0;color:#203b48;font-size:1.12rem;letter-spacing:.025em}
+.tes-summary-eyebrow{font-size:.68rem;font-weight:850;letter-spacing:.13em;color:#0878c9}
+.tes-summary-live{font-size:.72rem;font-weight:750;color:#0878c9;background:#edf7f5;border:1px solid #d4e9e5;border-radius:999px;padding:7px 10px}
+.tes-summary-table-wrap{overflow-x:auto;border:1px solid #dfe7e9;border-radius:12px;background:#fff}
+.tes-summary-table{width:100%;border-collapse:collapse;min-width:320px;font-variant-numeric:tabular-nums}
+.tes-summary-table th,.tes-summary-table td{padding:12px 15px;border-bottom:1px solid #edf1f2}
+.tes-summary-table th{text-align:left;color:#43535d;font-size:.82rem;font-weight:700}
+.tes-summary-table td{text-align:right;white-space:nowrap;color:#263b43;font-size:.87rem;font-weight:700}
+.tes-summary-table tr:nth-child(even):not(.tes-summary-total):not(.tes-summary-result){background:#fafcfc}
+.tes-summary-table .tes-summary-total{background:#f0f4f5}
+.tes-summary-table .tes-summary-total th,.tes-summary-table .tes-summary-total td{color:#203b48;font-weight:850;border-top:1px solid #dce5e7}
+.tes-summary-table .tes-summary-total.income{background:#edf6f4}
+.tes-summary-table .tes-summary-result th,.tes-summary-table .tes-summary-result td{font-size:.9rem;font-weight:900;border-bottom:0;padding-top:15px;padding-bottom:15px}
+.tes-summary-result.is-deficit th,.tes-summary-result.is-deficit td,.tes-result-line strong.is-deficit,.tes-availability-metrics strong.is-deficit{color:#bd3038}
+.tes-summary-result.is-surplus th,.tes-summary-result.is-surplus td,.tes-result-line strong.is-surplus,.tes-availability-metrics strong.is-surplus{color:#1769aa}
+.tes-summary-result.is-balanced th,.tes-summary-result.is-balanced td,.tes-result-line strong.is-balanced,.tes-availability-metrics strong.is-balanced{color:#52616a}
+.tes-result-line{background:#f2f5f6;border:1px solid #e0e7e9}
+.tes-result-line strong{font-size:1.28rem}
+.tes-availability-card{margin-top:18px;padding:19px;border:1px solid #dce6e8;border-radius:14px;background:linear-gradient(135deg,#f8fbfb 0%,#f0f6f6 100%)}
+.tes-availability-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.tes-availability-heading p{margin:6px 0 0;color:#687780;font-size:.8rem;line-height:1.5}
+.tes-availability-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#e0efed;color:#0878c9;font-weight:900}
+.tes-opening-balance{display:grid;gap:7px;max-width:430px;margin:16px 0;color:#52616a;font-size:.78rem;font-weight:750}
+.tes-opening-balance input{width:100%;box-sizing:border-box;border:1px solid #cbd9dc;border-radius:9px;background:#fff;padding:11px 12px;color:#203b48;font:inherit;font-size:1rem;font-variant-numeric:tabular-nums}
+.tes-opening-balance input:focus{outline:2px solid #8fc4c2;outline-offset:1px}
+.tes-availability-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tes-availability-metrics article{min-width:0;padding:13px;border:1px solid #e0e8e9;border-radius:10px;background:#fff}
+.tes-availability-metrics span{display:block;color:#687780;font-size:.72rem;line-height:1.4}
+.tes-availability-metrics strong{display:block;margin-top:8px;color:#203b48;font-size:1.08rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tes-availability-note{margin:12px 0 0;color:#75828a;font-size:.72rem;line-height:1.5}
+@media(max-width:640px){.tes-summary-table th,.tes-summary-table td{padding:10px;font-size:.76rem}.tes-availability-metrics{grid-template-columns:1fr}.tes-summary-heading{align-items:flex-start}}
+
+/* Persistencia de presupuestos */
+.tes-saved-budget-bar{margin-top:1rem;padding:1rem;border:1px solid var(--border-color,#d8dee8);border-radius:14px;background:var(--surface-muted,#f7f9fc);max-width:760px}.tes-saved-budget-bar>label{display:block;font-weight:700;margin-bottom:.45rem}.tes-saved-budget-controls{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.tes-saved-budget-controls select{flex:1;min-width:220px;padding:.7rem;border:1px solid #cbd5e1;border-radius:9px;background:white;color:#172033}.tes-saved-budget-bar p{margin:.5rem 0 0;color:#64748b;font-size:.85rem}.tes-presupuesto-card .is-error{color:#b42318}
+
+/* Etapas del proyecto presupuestario */
+.tes-plan-history-panel{margin:12px 0;padding:12px 14px;border:1px solid #dce4e8;border-radius:12px;background:#f8fafb}
+.tes-plan-history-panel summary{cursor:pointer;font-weight:750;color:#344b58}
+#tesPlanHistory{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tes-plan-value{display:inline-block;min-height:1.2em;padding:7px 2px;color:#263d49;font-weight:600;white-space:pre-wrap}
+#tesPlanActions{align-items:center;justify-content:space-between;padding:12px 0}
+#tesGeneratedActions{align-items:center;gap:8px}
+#tesBuilderActions button{max-width:100%}
+@media(max-width:640px){#tesGeneratedActions{align-items:stretch;flex-direction:column}#tesGeneratedActions button{width:100%}}
+
+
+/* ============================================================
+   Tesorería · presentación de planilla real tipo Excel
+   Las secciones de trabajo y el plan definitivo se muestran
+   como tablas completas: una fila por concepto y columnas
+   compartidas con encabezados persistentes.
+   ============================================================ */
+.tes-presupuesto-shell{gap:18px}
+.tes-budget-section{
+  border:1px solid #cbd5dc!important;
+  border-radius:8px!important;
+  padding:0!important;
+  background:#fff!important;
+  overflow:hidden;
+  box-shadow:0 1px 2px rgba(25,45,58,.05);
+}
+.tes-section-heading{
+  margin:0!important;
+  padding:14px 16px!important;
+  background:#eaf0f4;
+  border-bottom:1px solid #cbd5dc;
+}
+.tes-section-heading h2{font-size:1.08rem!important;font-weight:800;letter-spacing:.015em}
+.tes-section-heading p:not(.tes-section-kicker){margin-top:4px}
+.tes-section-kicker{margin-bottom:4px!important;color:#476575!important;font-size:.66rem!important}
+.tes-table-wrap{
+  overflow:auto!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#fff;
+}
+.tes-budget-table{
+  width:100%;
+  min-width:920px;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+  table-layout:auto;
+  font-size:.82rem!important;
+  color:#243746;
+}
+.tes-budget-table thead th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  padding:10px 11px!important;
+  background:#dce6ed!important;
+  color:#263d4c!important;
+  border-right:1px solid #c4d0d8!important;
+  border-bottom:2px solid #9eafb9!important;
+  text-align:left;
+  font-size:.72rem!important;
+  font-weight:800!important;
+  white-space:normal!important;
+  line-height:1.3;
+}
+.tes-budget-table thead th:first-child{min-width:190px}
+.tes-budget-table thead th.tes-number{text-align:right}
+.tes-budget-table th.tes-concept-col{min-width:210px}
+.tes-budget-table th.tes-total-col{min-width:145px}
+.tes-budget-table th.tes-actions-col{width:42px;min-width:42px}
+.tes-budget-table tbody th,
+.tes-budget-table tbody td{
+  padding:7px 9px!important;
+  border-right:1px solid #e0e6ea!important;
+  border-bottom:1px solid #dce3e8!important;
+  vertical-align:middle!important;
+  background:#fff;
+}
+.tes-budget-table tbody tr:nth-child(even) th,
+.tes-budget-table tbody tr:nth-child(even) td{background:#f7f9fa}
+.tes-budget-table tbody tr:hover th,
+.tes-budget-table tbody tr:hover td{background:#eef5f8}
+.tes-budget-table tbody th{
+  text-align:left;
+  font-weight:650;
+  min-width:190px;
+}
+.tes-budget-table td.tes-number,
+.tes-budget-table th.tes-number{text-align:right;font-variant-numeric:tabular-nums}
+.tes-budget-table input,
+.tes-budget-table select{
+  min-width:76px;
+  min-height:34px;
+  padding:6px 8px!important;
+  border:1px solid #cbd5dc!important;
+  border-radius:3px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+  font-size:.82rem!important;
+}
+.tes-budget-table input:focus,
+.tes-budget-table select:focus{
+  outline:2px solid #7ba8c2!important;
+  outline-offset:-1px;
+  border-color:#638fa9!important;
+}
+.tes-concept-cell{display:grid;gap:5px;min-width:170px}
+.tes-concept-cell>strong{font-size:.83rem;font-weight:750;color:#263d4c}
+.tes-concept-name-input{width:100%;font-weight:700}
+.tes-concept-cell-wrap{min-width:190px}
+.tes-row-formula-details{margin-top:2px;font-size:.7rem;font-weight:500}
+.tes-row-formula-details summary{cursor:pointer;color:#526b7a}
+.tes-row-overrides{padding:7px 0!important}
+.tes-row-overrides label{font-size:.7rem!important}
+.tes-calculated,.tes-plan-value{display:inline-block;min-width:70px;padding:5px 2px;color:#263d4c;font-weight:700;font-variant-numeric:tabular-nums}
+.tes-row-total-cell{background:#f0f4f6!important;white-space:nowrap;font-weight:800}
+.tes-row-total-cell strong{color:#1d4656;font-variant-numeric:tabular-nums}
+.tes-row-remove-cell{text-align:center;width:42px}
+.tes-row-remove-cell .tes-row-remove{width:27px;height:27px;border:1px solid #d9b9b5;border-radius:4px;background:#fff;color:#a34840}
+.tes-table-total-row th,.tes-table-total-row td{
+  padding:11px 10px!important;
+  background:#e7eef2!important;
+  border-top:2px solid #aebdc6!important;
+  border-bottom:0!important;
+  color:#243f4e;
+  font-size:.78rem;
+  font-weight:850!important;
+}
+.tes-table-total-row td strong{font-size:.92rem;font-variant-numeric:tabular-nums}
+.tes-add-row-button{margin:12px 14px 14px!important;border-radius:5px!important}
+.tes-section-total{display:none!important}
+.tes-budget-tabs{gap:0!important;border-bottom:1px solid #cbd5dc}
+.tes-budget-tab{
+  flex:0 1 auto!important;
+  min-height:42px!important;
+  padding:9px 14px!important;
+  border:1px solid #cbd5dc!important;
+  border-bottom:0!important;
+  border-radius:5px 5px 0 0!important;
+  background:#edf1f4!important;
+}
+.tes-budget-tab.is-active{background:#fff!important;border-color:#9eafb9!important;box-shadow:inset 0 3px #477b91!important}
+.tes-budget-tab span{border-radius:3px!important}
+.tes-sections-container{gap:18px!important}
+.tes-row-config,.tes-schema-builder{border-radius:5px!important}
+.tes-schema-col,.tes-schema-add{border-radius:4px!important}
+.tes-summary-panel{border-radius:7px!important}
+.tes-summary-table-wrap{border-radius:4px!important}
+.tes-summary-table th,.tes-summary-table td{border-right:1px solid #e0e6ea}
+.tes-summary-table tr:nth-child(even){background:#f7f9fa}
+@media(max-width:760px){
+ .tes-section-heading{padding:12px!important}
+ .tes-budget-table{min-width:760px}
+ .tes-budget-section{border-radius:6px!important}
+}
+
+.tes-plan-history-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.tes-plan-history-item>span{font-size:.82rem;color:#52627a}
+
+/* Tesorería: menú interno */
+.tes-menu-card .tes-menu-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:24px 0}
+.tes-menu-card .context-option{width:100%;text-align:left;min-height:112px}
+
+
+/* Encabezado compacto unificado con CARTOLA */
+.tes-presupuesto-shell{gap:16px}
+.tes-presupuesto-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px;border:1px solid #dce5e8;border-left:4px solid #287c80;border-radius:12px;background:#f2f6f6;box-shadow:0 3px 12px rgba(28,53,61,.045)}
+.tes-presupuesto-heading-copy{min-width:0}
+.tes-presupuesto-heading .tes-eyebrow{margin:0 0 3px;color:#527276;font-size:.62rem;letter-spacing:.14em}
+.tes-presupuesto-heading h1{margin:0;color:#203b43;font-size:clamp(1.2rem,2.3vw,1.65rem);line-height:1.12;letter-spacing:.005em}
+.tes-presupuesto-heading .tes-context-line{margin:3px 0 0;color:#344f55;font-size:.82rem;font-weight:700}
+.tes-presupuesto-heading .tes-intro{max-width:900px;margin:4px 0 0;color:#64747a;font-size:.76rem;line-height:1.4}
+.tes-presupuesto-heading .tes-draft-state{flex:0 0 auto;padding:6px 10px;font-size:.7rem;background:#fff;border-color:#dce5e5}
+.tes-presupuesto-meta{display:grid;gap:9px;padding:0 2px}
+.tes-presupuesto-meta .tes-period-fields{margin-top:0}
+.tes-presupuesto-meta .tes-saved-budget-bar{margin-top:0}
+@media(max-width:640px){.tes-presupuesto-heading{align-items:flex-start;flex-direction:column;padding:12px 14px}.tes-presupuesto-heading .tes-draft-state{align-self:flex-start}}
+
+/* Menú Tesorería: iconografía y paleta institucional del nivel Federación. */
+.tes-menu-card .tesoreria-proceso-option .context-option-icon{background:#F5F0E5!important;color:#0878C9!important;border:1px solid #e6dcc5}
+.tes-menu-card .tesoreria-proceso-option .context-option-icon svg{width:27px;height:27px;display:block}
+.tes-menu-card .tesoreria-proceso-option .tesoreria-proceso-icon-image{display:block;width:34px;height:34px;object-fit:contain;filter:brightness(0) saturate(100%) invert(49%) sepia(27%) saturate(747%) hue-rotate(2deg) brightness(91%) contrast(89%)}
+.tes-menu-card .tesoreria-proceso-option{border-color:#e8dfcd}
+.tes-menu-card .tesoreria-proceso-option:hover{border-color:#c8ad78;background:linear-gradient(110deg,#fff 0%,#fbf8f0 100%)!important}
+
+/* Recuperación de proyectos y reintento seguro de limpieza documental */
+
+/* Lista individual de presupuestos guardados: cada registro se carga o elimina por separado. */
+.tes-saved-budget-list{display:grid;gap:10px;margin-top:12px;max-width:760px}
+.tes-saved-budget-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--border-color,#d8dee8);border-radius:12px;background:var(--surface,#fff)}
+.tes-saved-budget-info{display:grid;gap:4px;min-width:0}
+.tes-saved-budget-info strong{overflow-wrap:anywhere}
+.tes-saved-budget-info span{font-size:.82rem;color:#64748b}
+.tes-saved-budget-item-actions{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}
+@media(max-width:600px){.tes-saved-budget-item{align-items:flex-start;flex-direction:column}.tes-saved-budget-item-actions{width:100%}}
+/* El selector heredado queda como soporte interno; la gestión visible se realiza desde cada fila. */
+#tesSavedBudgetBar .tes-saved-budget-controls{display:none!important}
+
+/* Acción principal visible para crear el primer presupuesto, incluso si no hay registros guardados. */
+.tes-saved-budget-create-wrap{display:flex;justify-content:flex-start;align-items:center;margin:.85rem 0 .25rem}
+.tes-saved-budget-create-wrap .access-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px}
+
+/* Presentación refinada · selector de proyectos guardados */
+#tesSavedBudgetBar.tes-saved-budget-bar{max-width:900px;margin:1.25rem 0 1.5rem;padding:1.15rem 1.25rem;border:1px solid #d9e2e8;border-radius:16px;background:linear-gradient(145deg,#f8fafc 0%,#f2f6f8 100%);box-shadow:0 3px 12px rgba(28,49,63,.045)}
+.tes-saved-budget-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.tes-saved-budget-heading>label{display:block;margin:0;color:#203746;font-size:.98rem;font-weight:800;letter-spacing:.005em}
+.tes-saved-budget-caption{padding:4px 9px;border:1px solid #dce5ea;border-radius:999px;background:#fff;color:#607582;font-size:.68rem;font-weight:700;white-space:nowrap}
+.tes-saved-budget-list{display:grid;gap:9px;margin-top:0;max-width:none}
+.tes-saved-budget-item{min-height:66px;padding:13px 15px;border:1px solid #dce4e9;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(25,45,58,.035);transition:border-color .15s ease,box-shadow .15s ease}
+.tes-saved-budget-item:hover{border-color:#b9cbd5;box-shadow:0 3px 10px rgba(25,45,58,.07)}
+.tes-saved-budget-info strong{color:#243d4b;font-size:.9rem;font-weight:800;line-height:1.35}
+.tes-saved-budget-info span{color:#71818a;font-size:.77rem;font-variant-numeric:tabular-nums}
+.tes-saved-budget-item-actions{gap:7px}
+.tes-saved-budget-item-actions button{min-height:35px;padding:7px 13px;border-radius:8px;font-size:.76rem;font-weight:700}
+.tes-saved-budget-item-actions [data-budget-load]{border-color:#cbd9e0;background:#f7fafb;color:#294b5b}
+.tes-saved-budget-create-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0 0;padding-top:12px;border-top:1px solid #e0e8ec}
+.tes-create-hint{color:#778790;font-size:.76rem}
+.tes-saved-budget-create-wrap .access-button{min-height:40px;padding:9px 16px;border-radius:9px;font-size:.8rem;font-weight:800;box-shadow:0 2px 5px rgba(20,60,80,.12)}
+#tesPresupuestosGuardadosEstado{margin:.65rem 0 0;color:#839099;font-size:.7rem;line-height:1.4}
+#tesSavedBudgetBar .tes-saved-budget-controls{display:none!important}
+@media(max-width:600px){#tesSavedBudgetBar.tes-saved-budget-bar{padding:1rem;border-radius:13px}.tes-saved-budget-heading{align-items:flex-start;flex-direction:column;gap:6px}.tes-saved-budget-item{align-items:stretch;flex-direction:column}.tes-saved-budget-item-actions{width:100%}.tes-saved-budget-item-actions button{flex:1}.tes-saved-budget-create-wrap{align-items:stretch;flex-direction:column}.tes-saved-budget-create-wrap .access-button{width:100%}.tes-create-hint{font-size:.72rem}}
+
+
+/* Distribución de presupuestos guardados · referencia visual aprobada */
+.tes-presupuesto-meta{display:grid;gap:14px}
+.tes-presupuesto-meta .tes-period-fields{display:grid;grid-template-columns:minmax(220px,1.5fr) minmax(120px,.48fr) minmax(120px,.48fr) minmax(220px,1.28fr);gap:10px;align-items:end}
+.tes-period-fields label{min-width:0;gap:6px;color:#46535b;font-size:.76rem;font-weight:700}
+.tes-period-fields label:first-child{min-width:0}
+.tes-period-fields input{height:41px;box-sizing:border-box;border:1px solid #d4d8d8;border-radius:9px;padding:9px 11px;font-size:.82rem}
+.tes-period-fields>.access-button{height:42px;min-height:42px;width:100%;margin:0;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:.82rem;font-weight:600;box-shadow:none}
+#tesSavedBudgetBar.tes-saved-budget-bar{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;align-items:stretch;width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.tes-saved-budget-main{min-width:0;padding:10px 16px 12px;border:1px solid #d9dfe1;border-radius:13px;background:#f7f8fa}
+.tes-saved-budget-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
+.tes-saved-budget-heading>label{margin:0;color:#303c46;font-size:.82rem;font-weight:800;letter-spacing:0}
+.tes-saved-budget-heading p{margin:0;color:#64717b;font-size:.76rem;line-height:1.35;text-align:right}
+.tes-saved-budget-list{display:grid;gap:7px;max-width:none;margin:0}
+.tes-saved-budget-item{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:center;gap:12px;margin:0;padding:0;border:0;background:transparent;box-shadow:none;min-height:44px}
+.tes-saved-budget-item:hover{border:0;box-shadow:none}
+.tes-saved-budget-info{min-height:44px;box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:8px 14px;border:1px solid #d9dfe1;border-radius:10px;background:#fff}
+.tes-saved-budget-info strong{color:#303b44;font-size:.82rem;font-weight:800}
+.tes-saved-budget-info span{color:#66737c;font-size:.75rem}
+.tes-saved-budget-item-actions{display:flex;flex-direction:column;gap:8px;width:100%;padding:0}
+.tes-saved-budget-item-actions button{width:100%;min-height:42px;padding:8px 12px;border:1px solid #d3d8d8;border-radius:10px;background:#fff;color:#28777b;font-size:.78rem;font-weight:600;box-shadow:none}
+.tes-saved-budget-item-actions [data-budget-load]{border-color:#d3d8d8;background:#fff;color:#28777b}
+#tesSavedBudgetBar .tes-saved-budget-controls{display:none!important}
+@media(max-width:760px){.tes-presupuesto-meta .tes-period-fields{grid-template-columns:1fr 1fr}.tes-period-fields label:first-child{grid-column:1/-1}.tes-period-fields>.access-button{grid-column:1/-1}#tesSavedBudgetBar.tes-saved-budget-bar{grid-template-columns:1fr}.tes-saved-budget-item{grid-template-columns:minmax(0,1fr) 112px}.tes-saved-budget-heading{align-items:flex-start;flex-direction:column}.tes-saved-budget-heading p{text-align:left}.tes-saved-budget-item-actions button{min-height:38px}}
+@media(max-width:420px){.tes-presupuesto-meta .tes-period-fields{grid-template-columns:1fr}.tes-period-fields label:first-child,.tes-period-fields>.access-button{grid-column:auto}.tes-saved-budget-item{grid-template-columns:1fr}.tes-saved-budget-item-actions{flex-direction:row}.tes-saved-budget-item-actions button{flex:1}}
+
+/* Ajuste fiel a la referencia: lista a la izquierda y acciones fuera del panel, a la derecha. */
+#tesSavedBudgetBar.tes-saved-budget-bar{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 220px;
+  gap:12px;
+  align-items:stretch;
+  width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;
+  background:transparent;box-shadow:none;
+}
+#tesSavedBudgetBar .tes-saved-budget-main{
+  min-width:0;padding:10px 16px 12px;border:1px solid #d9dfe1;
+  border-radius:13px;background:#f7f8fa;
+}
+#tesSavedBudgetBar .tes-saved-budget-heading{
+  display:flex;flex-direction:row;align-items:center;justify-content:space-between;
+  gap:12px;margin:0 0 8px;
+}
+#tesSavedBudgetBar .tes-saved-budget-heading>label{
+  margin:0;color:#303c46;font-size:.82rem;font-weight:800;white-space:nowrap;
+}
+#tesSavedBudgetBar .tes-saved-budget-heading p{
+  margin:0;color:#64717b;font-size:.68rem;line-height:1.35;text-align:right;
+}
+#tesSavedBudgetBar .tes-saved-budget-list{display:grid;gap:7px;max-width:none;margin:0}
+#tesSavedBudgetBar .tes-saved-budget-item{
+  display:flex;width:100%;min-height:44px;box-sizing:border-box;align-items:center;
+  padding:8px 14px;border:1px solid #d9dfe1;border-radius:10px;
+  background:#fff;text-align:left;box-shadow:none;cursor:pointer;
+}
+#tesSavedBudgetBar .tes-saved-budget-item:hover{border-color:#aebfc2;box-shadow:none}
+#tesSavedBudgetBar .tes-saved-budget-item.is-selected{border-color:#d9dfe1;background:#fff;box-shadow:inset 3px 0 0 #287c80}
+#tesSavedBudgetBar .tes-saved-budget-info{
+  display:flex;min-height:0;align-items:center;flex-wrap:wrap;gap:8px 14px;
+  padding:0;border:0;border-radius:0;background:transparent;
+}
+#tesSavedBudgetBar .tes-saved-budget-info strong{color:#303b44;font-size:.82rem;font-weight:800}
+#tesSavedBudgetBar .tes-saved-budget-info span{color:#66737c;font-size:.72rem}
+#tesSavedBudgetBar .tes-saved-budget-controls{
+  display:flex!important;flex-direction:column;justify-content:center;gap:10px;
+  width:100%;padding:0;background:transparent;border:0;
+}
+#tesSavedBudgetBar .tes-saved-budget-controls select{display:none!important}
+#tesSavedBudgetBar .tes-saved-budget-controls button{
+  display:flex;width:100%;min-height:43px;align-items:center;justify-content:center;
+  margin:0;padding:9px 12px;border:1px solid #d3d8d8;border-radius:10px;
+  background:#fff;color:#28777b;font-size:.78rem;font-weight:600;box-shadow:none;
+}
+#tesSavedBudgetBar .tes-saved-budget-controls button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){
+  #tesSavedBudgetBar.tes-saved-budget-bar{grid-template-columns:minmax(0,1fr)}
+  #tesSavedBudgetBar .tes-saved-budget-heading{align-items:flex-start;flex-direction:column;gap:5px}
+  #tesSavedBudgetBar .tes-saved-budget-heading p{text-align:left}
+  #tesSavedBudgetBar .tes-saved-budget-controls{flex-direction:row}
+  #tesSavedBudgetBar .tes-saved-budget-controls button{flex:1}
+}
+@media(max-width:420px){#tesSavedBudgetBar .tes-saved-budget-controls{flex-direction:column}}
+
+
+/* Ajuste fiel a la captura de referencia: acciones externas al panel. */
+#tesSavedBudgetBar.tes-saved-budget-bar{display:grid!important;grid-template-columns:minmax(0,1fr) 220px!important;gap:12px!important;align-items:center!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#tesSavedBudgetBar .tes-saved-budget-main{min-width:0;padding:10px 16px 12px;border:1px solid #d9dfe1;border-radius:13px;background:#f7f8fa}
+#tesSavedBudgetBar .tes-saved-budget-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
+#tesSavedBudgetBar .tes-saved-budget-heading>label{margin:0;color:#303c46;font-size:.82rem;font-weight:800}
+#tesSavedBudgetBar .tes-saved-budget-heading p{margin:0;color:#64717b;font-size:.68rem;line-height:1.35;text-align:right}
+#tesSavedBudgetBar .tes-saved-budget-list{display:grid;gap:7px;max-width:none;margin:0}
+#tesSavedBudgetBar .tes-saved-budget-item{display:block;width:100%;min-height:44px;margin:0;padding:8px 14px;border:1px solid #d9dfe1;border-radius:10px;background:#fff;box-shadow:none;text-align:left}
+#tesSavedBudgetBar .tes-saved-budget-item:hover{border-color:#c4d0d3;box-shadow:none}
+#tesSavedBudgetBar .tes-saved-budget-item.is-selected{border-color:#d9dfe1;background:#fff;box-shadow:none}
+#tesSavedBudgetBar .tes-saved-budget-info{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;min-height:26px;padding:0;border:0;background:transparent}
+#tesSavedBudgetBar .tes-saved-budget-info strong{color:#303b44;font-size:.82rem;font-weight:800}
+#tesSavedBudgetBar .tes-saved-budget-info span{color:#66737c;font-size:.72rem}
+#tesSavedBudgetBar .tes-saved-budget-controls{display:flex!important;flex-direction:column!important;justify-content:center;gap:10px;width:100%;padding:0;border:0;background:transparent}
+#tesSavedBudgetBar .tes-saved-budget-controls select{display:none!important}
+#tesSavedBudgetBar .tes-saved-budget-controls button{display:flex!important;width:100%;min-height:43px;align-items:center;justify-content:center;margin:0;padding:9px 12px;border:1px solid #d3d8d8;border-radius:10px;background:#fff;color:#28777b;font-size:.78rem;font-weight:600;box-shadow:none}
+#tesSavedBudgetBar .tes-saved-budget-controls button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){#tesSavedBudgetBar.tes-saved-budget-bar{grid-template-columns:minmax(0,1fr)!important}#tesSavedBudgetBar .tes-saved-budget-controls{flex-direction:row!important}#tesSavedBudgetBar .tes-saved-budget-controls button{flex:1}}
+@media(max-width:420px){#tesSavedBudgetBar .tes-saved-budget-controls{flex-direction:column!important}}
+
+/* Acciones individuales de proyectos guardados: cargar o eliminar solo el registro elegido. */
+#tesPresupuestosGuardadosLista .tes-saved-budget-item{display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:10px;width:100%;min-height:52px;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+#tesPresupuestosGuardadosLista .tes-saved-budget-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;width:100%;min-height:48px;padding:8px 12px;border:1px solid #d9dfe1;border-radius:10px;background:#fff;text-align:left;cursor:pointer}
+#tesPresupuestosGuardadosLista .tes-saved-budget-info strong{font-size:.82rem;font-weight:800}
+#tesPresupuestosGuardadosLista .tes-saved-budget-info span{font-size:.72rem;color:#66737c}
+#tesPresupuestosGuardadosLista .tes-saved-budget-item-actions{display:flex;flex-direction:row;gap:7px;width:100%}
+#tesPresupuestosGuardadosLista .tes-saved-budget-item-actions button{flex:1;min-height:40px;padding:7px 9px;border:1px solid #d3d8d8;border-radius:9px;background:#fff;color:#28777b;font-size:.76rem;font-weight:700;cursor:pointer}
+#tesPresupuestosGuardadosLista .tes-saved-budget-item-actions .tes-delete-budget-button{border-color:#d9b7b7;color:#a33b3b;background:#fff}
+#tesPresupuestosGuardadosLista .tes-saved-budget-item-actions button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:600px){#tesPresupuestosGuardadosLista .tes-saved-budget-item{grid-template-columns:minmax(0,1fr)}#tesPresupuestosGuardadosLista .tes-saved-budget-item-actions{width:100%}}
+
+/* Corrección puntual de ancho: el panel de presupuestos guardados ocupa toda la fila. */
+#tesSavedBudgetBar.tes-saved-budget-bar{
+  grid-template-columns:minmax(0,1fr)!important;
+}
+#tesSavedBudgetBar .tes-saved-budget-main{
+  width:100%;
+  box-sizing:border-box;
+}
+#tesSavedBudgetBar .tes-saved-budget-controls{
+  display:none!important;
+}
+
+/* Fondo del contenedor de acciones Cargar / Eliminar · ajuste estético puntual. */
+#tesPresupuestosGuardadosLista .tes-saved-budget-item-actions{
+  box-sizing:border-box;
+  padding:6px;
+  border:1px solid #d9dfe1;
+  border-radius:11px;
+  background:#f7f8fa;
+}
+
+
+/* Tesorería: menú de procesos en dos columnas, con tarjetas del ancho del menú Herramientas. */
+#tesoreriaMenuCard .tes-menu-options{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:14px 16px!important;
+  width:100%!important;
+  margin:24px 0!important;
+}
+#tesoreriaMenuCard .tes-menu-options > .tesoreria-proceso-option{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:14px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:112px!important;
+  height:100%!important;
+  padding:17px 40px 17px 17px!important;
+  text-align:left!important;
+  border-radius:14px!important;
+}
+#tesoreriaMenuCard .tes-menu-options > .tesoreria-proceso-option .context-option-icon{
+  flex:0 0 50px!important;
+  width:50px!important;
+  height:50px!important;
+}
+#tesoreriaMenuCard .tes-menu-options > .tesoreria-proceso-option .context-option-copy{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  gap:5px!important;
+  min-width:0!important;
+}
+#tesoreriaMenuCard .tes-menu-options > .tesoreria-proceso-option .context-option-title{
+  font-size:14px!important;
+  line-height:1.35!important;
+  font-weight:750!important;
+  overflow-wrap:anywhere!important;
+}
+#tesoreriaMenuCard .tes-menu-options > .tesoreria-proceso-option .context-option-description{
+  font-size:12px!important;
+  line-height:1.5!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:640px){
+  #tesoreriaMenuCard .tes-menu-options{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  #tesoreriaMenuCard .tes-menu-options > .tesoreria-proceso-option{min-height:96px!important;padding:14px 36px 14px 14px!important}
+}
